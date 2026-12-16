@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   BarChart3,
   AlertCircle,
@@ -9,9 +9,24 @@ import {
   Users,
   ArrowUpRight,
   Info,
+  Database,
+  Plus,
 } from 'lucide-react';
 import { useInstitutionalData } from '@/context/InstitutionalDataContext';
 import { Student } from '@/types/institutional';
+
+interface VerifiedAttendanceItem {
+  recordKey: string;
+  studentRollNo: string;
+  subjectCode: string;
+  date: string;
+  period: string;
+  status: 'PRESENT' | 'ABSENT' | 'LATE' | 'OD';
+  markedBy: string;
+  markedByName?: string;
+  source: string;
+  semester: 'IV' | 'VI';
+}
 
 interface AttendanceIntelligenceWorkspaceProps {
   onSelectStudentInLocator: (student: Student) => void;
@@ -22,9 +37,80 @@ export const AttendanceIntelligenceWorkspace: React.FC<AttendanceIntelligenceWor
   onSelectStudentInLocator,
   onOpenDetentionModal,
 }) => {
-  const { students, currentUser } = useInstitutionalData();
+  const { students, currentUser, dbConfigured } = useInstitutionalData();
   const [semesterFilter, setSemesterFilter] = useState<'ALL' | 'IV' | 'VI'>('ALL');
   const [standingFilter, setStandingFilter] = useState<'ALL' | 'GOOD' | 'WARNING' | 'CRITICAL'>('ALL');
+  const [verifiedRecords, setVerifiedRecords] = useState<VerifiedAttendanceItem[]>([]);
+  const [verifiedSummary, setVerifiedSummary] = useState<{
+    hasVerifiedData: boolean;
+    totalRecords: number;
+    presentCount: number;
+    absentCount: number;
+  } | null>(null);
+  const [rollInput, setRollInput] = useState('');
+  const [subjectInput, setSubjectInput] = useState('AIML-CORE');
+  const [periodInput, setPeriodInput] = useState<'S1' | 'S2' | 'S3' | 'S4' | 'S5' | 'S6' | 'S7' | 'S8'>('S1');
+  const [statusInput, setStatusInput] = useState<'PRESENT' | 'ABSENT' | 'LATE' | 'OD'>('PRESENT');
+  const [saveMessage, setSaveMessage] = useState<string | null>(null);
+
+  const loadVerifiedAttendance = React.useCallback(async () => {
+    try {
+      const res = await fetch('/api/attendance?limit=25', { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      setVerifiedRecords(data.items || []);
+      setVerifiedSummary(data.summary || null);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadVerifiedAttendance();
+  }, [loadVerifiedAttendance]);
+
+  const handleRecordVerified = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaveMessage(null);
+    const targetStudent = students.find(
+      (s) => s.rollNo.toUpperCase() === rollInput.trim().toUpperCase()
+    );
+    if (!targetStudent) {
+      setSaveMessage('Enter a valid student roll number from IV or VI semester.');
+      return;
+    }
+    const todayIst = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+    try {
+      const res = await fetch('/api/attendance', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          records: [
+            {
+              studentRollNo: targetStudent.rollNo,
+              subjectCode: subjectInput || 'AIML-CORE',
+              date: todayIst,
+              period: periodInput,
+              status: statusInput,
+              source: 'FACULTY_MANUAL',
+              academicYear: targetStudent.academicYear || '2026-27',
+              semester: targetStudent.semester,
+            },
+          ],
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setSaveMessage(data.error || 'Could not save verified attendance.');
+        return;
+      }
+      setSaveMessage(`Verified attendance recorded for ${targetStudent.rollNo}.`);
+      setRollInput('');
+      void loadVerifiedAttendance();
+    } catch {
+      setSaveMessage('Network error communicating with attendance API.');
+    }
+  };
 
   const isProctor = currentUser?.role === 'PROCTOR';
   const wardSet = useMemo(() => new Set(currentUser?.assignedWardRollNos || []), [currentUser]);
@@ -191,6 +277,108 @@ export const AttendanceIntelligenceWorkspace: React.FC<AttendanceIntelligenceWor
             );
           })}
         </div>
+      </div>
+
+      {/* Verified MongoDB Attendance Collection Panel */}
+      <div className="rounded-2xl bg-white dark:bg-[#121317] border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-wider font-mono text-[#004B87] dark:text-aditya-gold flex items-center gap-2">
+              <Database className="w-4 h-4" />
+              <span>Verified Institutional Attendance Records (MongoDB)</span>
+            </h3>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+              Separate from simulated demo percentages above. Only real ERP-synced or faculty-submitted period logs appear here.
+            </p>
+          </div>
+          <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+            {dbConfigured
+              ? `${verifiedSummary?.totalRecords || 0} Verified DB Logs`
+              : 'MongoDB Not Configured (Read-Only Demo)'}
+          </span>
+        </div>
+
+        {dbConfigured && (
+          <form onSubmit={handleRecordVerified} className="grid grid-cols-1 sm:grid-cols-5 gap-2 p-3 rounded-xl bg-slate-50 dark:bg-aditya-navy-950/60 border border-slate-200 dark:border-slate-800">
+            <input
+              type="text"
+              value={rollInput}
+              onChange={(e) => setRollInput(e.target.value)}
+              placeholder="Roll No (e.g. 24B11AI001)"
+              className="px-2.5 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700"
+            />
+            <input
+              type="text"
+              value={subjectInput}
+              onChange={(e) => setSubjectInput(e.target.value)}
+              placeholder="Subject Code"
+              className="px-2.5 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700"
+            />
+            <select
+              value={periodInput}
+              onChange={(e) => setPeriodInput(e.target.value as 'S1' | 'S2' | 'S3' | 'S4' | 'S5' | 'S6' | 'S7' | 'S8')}
+              className="px-2.5 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700"
+            >
+              {(['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8'] as const).map((p) => (
+                <option key={p} value={p}>{p}</option>
+              ))}
+            </select>
+            <select
+              value={statusInput}
+              onChange={(e) => setStatusInput(e.target.value as 'PRESENT' | 'ABSENT' | 'LATE' | 'OD')}
+              className="px-2.5 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700"
+            >
+              <option value="PRESENT">PRESENT</option>
+              <option value="ABSENT">ABSENT</option>
+              <option value="LATE">LATE</option>
+              <option value="OD">OD</option>
+            </select>
+            <button
+              type="submit"
+              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>Record Verified</span>
+            </button>
+          </form>
+        )}
+
+        {saveMessage && (
+          <p className="text-xs font-mono text-[#004B87] dark:text-aditya-gold">{saveMessage}</p>
+        )}
+
+        {verifiedRecords.length > 0 ? (
+          <div className="overflow-x-auto max-h-[220px] border border-slate-200 dark:border-slate-800 rounded-xl">
+            <table className="w-full text-xs text-left">
+              <thead className="bg-slate-100 dark:bg-aditya-navy-950 font-mono text-slate-600 dark:text-slate-300">
+                <tr>
+                  <th className="p-2.5">Date</th>
+                  <th className="p-2.5">Period</th>
+                  <th className="p-2.5">Roll No</th>
+                  <th className="p-2.5">Subject</th>
+                  <th className="p-2.5">Status</th>
+                  <th className="p-2.5">Source / Marked By</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                {verifiedRecords.map((rec) => (
+                  <tr key={rec.recordKey}>
+                    <td className="p-2.5 font-mono">{rec.date}</td>
+                    <td className="p-2.5 font-mono">{rec.period}</td>
+                    <td className="p-2.5 font-mono font-bold">{rec.studentRollNo}</td>
+                    <td className="p-2.5 font-mono">{rec.subjectCode}</td>
+                    <td className="p-2.5 font-bold">{rec.status}</td>
+                    <td className="p-2.5 text-slate-500">{rec.source} • {rec.markedByName || rec.markedBy}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <div className="p-3 rounded-xl bg-slate-50 dark:bg-aditya-navy-950/40 text-xs text-slate-500 font-mono">
+            No verified attendance entries recorded yet. Demo KPIs above remain clearly separated as simulated metrics.
+          </div>
+        )}
       </div>
 
       {/* Filterable Student Attendance Drill-Down */}

@@ -26,10 +26,37 @@ interface DetentionAlertModalProps {
 }
 
 export default function DetentionAlertModal({ isOpen, onClose, targetStudent }: DetentionAlertModalProps) {
-  const { students, currentUser, requestAuthorizedContact, logAuditAction } = useInstitutionalData();
+  const { students, currentUser, dbConfigured, requestAuthorizedContact, logAuditAction } = useInstitutionalData();
   const [searchQuery, setSearchQuery] = useState('');
-  const [sentRecords, setSentRecords] = useState<Record<string, { whatsapp: boolean; sms: boolean }>>({});
+  const [sentRecords, setSentRecords] = useState<Record<string, { whatsapp: boolean; sms: boolean; dbNotice?: string }>>({});
   const [batchDispatched, setBatchDispatched] = useState(false);
+
+  const handleIssueOfficialNotice = async (student: Student) => {
+    try {
+      const res = await fetch('/api/detention-notices', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          studentRollNo: student.rollNo,
+          attendancePercentage: student.overallAttendance,
+          remarks: `Critical attendance detention warning issued by ${currentUser?.name || 'Admin'}`,
+        }),
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      setSentRecords((prev) => ({
+        ...prev,
+        [student.rollNo]: {
+          ...prev[student.rollNo],
+          whatsapp: prev[student.rollNo]?.whatsapp ?? false,
+          sms: prev[student.rollNo]?.sms ?? false,
+          dbNotice: data.notice?.noticeId || 'ISSUED',
+        },
+      }));
+    } catch {
+      // ignore
+    }
+  };
 
   const isProctor = currentUser?.role === 'PROCTOR';
   const wardSet = useMemo(() => new Set(currentUser?.assignedWardRollNos || []), [currentUser]);
@@ -181,7 +208,19 @@ export default function DetentionAlertModal({ isOpen, onClose, targetStudent }: 
                   </p>
                 </div>
 
-                <div className="flex gap-2 shrink-0">
+                <div className="flex gap-2 shrink-0 flex-wrap">
+                  {dbConfigured && (
+                    <button
+                      type="button"
+                      onClick={() => handleIssueOfficialNotice(student)}
+                      className={`px-3 py-1.5 rounded-lg text-white text-xs font-bold flex items-center gap-1 ${
+                        status.dbNotice ? 'bg-indigo-700' : 'bg-[#004B87] hover:bg-[#003B73]'
+                      }`}
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      <span>{status.dbNotice ? `Issued (${status.dbNotice})` : 'Issue Notice'}</span>
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => handleDispatch(student, 'WHATSAPP')}

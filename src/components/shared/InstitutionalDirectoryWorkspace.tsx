@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Database,
   Users,
@@ -11,14 +11,93 @@ import {
   Search,
   FileSpreadsheet,
   Lock,
+  RefreshCw,
+  Play,
 } from 'lucide-react';
 import { useInstitutionalData } from '@/context/InstitutionalDataContext';
 
 export const InstitutionalDirectoryWorkspace: React.FC = () => {
-  const { staffList, proctors, dataQualityReport, auditLogs, currentUser } = useInstitutionalData();
-  const [activeTab, setActiveTab] = useState<'PROCTORS' | 'DATA_QUALITY' | 'AUDIT'>('PROCTORS');
+  const { staffList, proctors, dataQualityReport, auditLogs, currentUser, dbConfigured, refreshAuditLogs } =
+    useInstitutionalData();
+  const [activeTab, setActiveTab] = useState<'PROCTORS' | 'DATA_QUALITY' | 'AUDIT' | 'DB_OPS'>('PROCTORS');
   const [search, setSearch] = useState('');
   const [severityFilter, setSeverityFilter] = useState<'ALL' | 'ERROR' | 'WARNING' | 'INFO'>('ALL');
+  const [dbHealth, setDbHealth] = useState<{
+    connected: boolean;
+    configured: boolean;
+    mode: string;
+    dbName: string;
+    latencyMs: number | null;
+    indexesVerified?: number;
+    collections?: Record<string, number> | null;
+    error?: string;
+  } | null>(null);
+  const [importJobs, setImportJobs] = useState<
+    Array<{
+      importId: string;
+      status: string;
+      importedBy: string;
+      startedAt: string;
+      insertedCount: number;
+      updatedCount: number;
+      skippedCount: number;
+      errorCount: number;
+    }>
+  >([]);
+  const [importBusy, setImportBusy] = useState(false);
+  const [importOutput, setImportOutput] = useState<string | null>(null);
+
+  const loadAdminDbOps = React.useCallback(async () => {
+    if (currentUser?.role !== 'ADMIN') return;
+    try {
+      const [hRes, iRes] = await Promise.all([
+        fetch('/api/admin/health', { cache: 'no-store' }),
+        fetch('/api/admin/imports?limit=15', { cache: 'no-store' }),
+      ]);
+      if (hRes.ok || hRes.status === 503) {
+        setDbHealth(await hRes.json());
+      }
+      if (iRes.ok) {
+        const iData = await iRes.json();
+        setImportJobs(iData.items || []);
+      }
+    } catch {
+      // ignore
+    }
+  }, [currentUser?.role]);
+
+  useEffect(() => {
+    if (activeTab === 'DB_OPS') {
+      void loadAdminDbOps();
+    }
+  }, [activeTab, loadAdminDbOps]);
+
+  const handleRunImport = async (dryRun: boolean) => {
+    setImportBusy(true);
+    setImportOutput(null);
+    try {
+      const res = await fetch('/api/admin/imports', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ dryRun, scope: 'ALL' }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setImportOutput(data.error || 'Import request rejected.');
+      } else {
+        const r = data.report;
+        setImportOutput(
+          `${dryRun ? 'DRY RUN' : 'SYNC COMPLETED'} (${r.importId}): Users +${r.counts.users.inserted}/${r.counts.users.updated}, Staff +${r.counts.staff.inserted}/${r.counts.staff.updated}, Students +${r.counts.students.inserted}/${r.counts.students.updated}, Timetables +${r.counts.timetables.inserted}/${r.counts.timetables.updated}`
+        );
+        void loadAdminDbOps();
+        void refreshAuditLogs();
+      }
+    } catch {
+      setImportOutput('Failed to communicate with import API.');
+    } finally {
+      setImportBusy(false);
+    }
+  };
 
   const filteredProctors = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -103,11 +182,25 @@ export const InstitutionalDirectoryWorkspace: React.FC = () => {
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Audit Trail ({auditLogs.length})</span>
           </button>
+          {currentUser?.role === 'ADMIN' && (
+            <button
+              type="button"
+              onClick={() => setActiveTab('DB_OPS')}
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 ${
+                activeTab === 'DB_OPS'
+                  ? 'bg-[#004B87] dark:bg-aditya-gold text-white dark:text-aditya-navy-950'
+                  : 'bg-slate-100 dark:bg-aditya-navy-900 text-slate-700 dark:text-slate-300'
+              }`}
+            >
+              <Database className="w-3.5 h-3.5" />
+              <span>MongoDB & Imports</span>
+            </button>
+          )}
         </div>
       </div>
 
       {/* Search Bar */}
-      {activeTab !== 'AUDIT' && (
+      {(activeTab === 'PROCTORS' || activeTab === 'DATA_QUALITY') && (
         <div className="relative">
           <Search className="w-4 h-4 text-aditya-gold absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
@@ -273,6 +366,99 @@ export const InstitutionalDirectoryWorkspace: React.FC = () => {
                 </span>
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {activeTab === 'DB_OPS' && currentUser?.role === 'ADMIN' && (
+        <div className="space-y-4">
+          <div className="rounded-2xl bg-white dark:bg-[#121317] border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 className="text-sm font-black text-[#003B73] dark:text-white flex items-center gap-2">
+                  <Database className="w-4 h-4 text-aditya-gold" />
+                  <span>MongoDB Atlas Health & Authorized Master Sync</span>
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Database: <code>{dbHealth?.dbName || 'aditya_aiml_institutional'}</code> • Status:{' '}
+                  <strong>{dbHealth?.mode || (dbConfigured ? 'CHECKING...' : 'MASTER_JSON_READ_ONLY')}</strong>
+                  {dbHealth?.latencyMs !== null && dbHealth?.latencyMs !== undefined && ` (${dbHealth.latencyMs}ms)`}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => void loadAdminDbOps()}
+                  className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-aditya-navy-900 text-xs font-bold flex items-center gap-1"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" />
+                  <span>Refresh Health</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={importBusy}
+                  onClick={() => void handleRunImport(true)}
+                  className="px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/40 text-xs font-bold flex items-center gap-1"
+                >
+                  <Play className="w-3.5 h-3.5" />
+                  <span>Dry-Run Validation</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={importBusy || !dbConfigured}
+                  onClick={() => void handleRunImport(false)}
+                  className="px-3 py-1.5 rounded-xl bg-[#004B87] disabled:opacity-50 text-white text-xs font-bold flex items-center gap-1"
+                >
+                  <Database className="w-3.5 h-3.5" />
+                  <span>Sync to MongoDB</span>
+                </button>
+              </div>
+            </div>
+
+            {importOutput && (
+              <div className="p-3 rounded-xl bg-slate-50 dark:bg-aditya-navy-950 border border-slate-200 dark:border-slate-800 font-mono text-xs text-[#004B87] dark:text-aditya-gold">
+                {importOutput}
+              </div>
+            )}
+
+            {dbHealth?.collections && (
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+                {Object.entries(dbHealth.collections).map(([colName, count]) => (
+                  <div key={colName} className="p-3 rounded-xl bg-slate-50 dark:bg-aditya-navy-950/60 border border-slate-200 dark:border-slate-800">
+                    <span className="text-[10px] font-mono text-slate-500 block">{colName}</span>
+                    <span className="text-lg font-black font-mono text-slate-900 dark:text-white">{count}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="rounded-2xl bg-white dark:bg-[#121317] border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div className="p-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-aditya-navy-900 text-xs font-bold font-mono">
+              Recorded Data Import Jobs ({importJobs.length})
+            </div>
+            {importJobs.length === 0 ? (
+              <div className="p-4 text-xs text-slate-500 font-mono">No MongoDB import jobs recorded yet.</div>
+            ) : (
+              <div className="divide-y divide-slate-100 dark:divide-slate-800 max-h-[300px] overflow-y-auto">
+                {importJobs.map((job) => (
+                  <div key={job.importId} className="p-3.5 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                      <span className="font-mono font-bold text-[#004B87] dark:text-aditya-gold">{job.importId}</span>{' '}
+                      <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-mono text-[10px] font-bold">
+                        {job.status}
+                      </span>
+                      <p className="text-slate-600 dark:text-slate-400 mt-0.5">
+                        +{job.insertedCount} inserted • {job.updatedCount} updated • {job.skippedCount} skipped • {job.errorCount} errors • By {job.importedBy}
+                      </p>
+                    </div>
+                    <span className="text-[10px] font-mono text-slate-400">
+                      {new Date(job.startedAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       )}

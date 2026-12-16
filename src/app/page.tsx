@@ -35,6 +35,7 @@ import {
   loadIcpTickets,
   saveIcpTickets,
   generateNextTicketNumber,
+  mapDbTicketToUiTicket,
 } from '@/data/icpTickets';
 
 export default function Home() {
@@ -42,12 +43,14 @@ export default function Home() {
     currentUser,
     isLoadingAuth,
     isLoadingData,
+    dbConfigured,
     students,
     staffList,
     sections,
     logout,
     switchRole,
     logAuditAction,
+    refreshAuditLogs,
   } = useInstitutionalData();
 
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
@@ -72,10 +75,42 @@ export default function Home() {
   const [isProctorCommModalOpen, setIsProctorCommModalOpen] = useState(false);
   const [proctorCommTargetStudent, setProctorCommTargetStudent] = useState<Student | null>(null);
 
-  // Hydrate ICP tickets safely from localStorage
-  useEffect(() => {
-    setIcpTickets(loadIcpTickets());
+  const fetchSharedIcpTickets = React.useCallback(async () => {
+    try {
+      const res = await fetch('/api/icp/tickets?limit=100', { cache: 'no-store' });
+      const data = await res.json();
+      if (!res.ok) {
+        setActiveToast({
+          id: `toast_${Date.now()}`,
+          type: 'INFO',
+          title: 'Shared ICP Database Unavailable',
+          message: data.error || 'Could not load shared ICP tickets from MongoDB.',
+        });
+        return;
+      }
+      setIcpTickets((data.items || []).map(mapDbTicketToUiTicket));
+    } catch {
+      setActiveToast({
+        id: `toast_${Date.now()}`,
+        type: 'INFO',
+        title: 'ICP Sync Error',
+        message: 'Network error communicating with MongoDB ICP endpoint.',
+      });
+    }
   }, []);
+
+  // Hydrate ICP tickets from MongoDB when configured, or localStorage in read-only demo mode
+  useEffect(() => {
+    if (!currentUser) {
+      setIcpTickets([]);
+      return;
+    }
+    if (dbConfigured) {
+      void fetchSharedIcpTickets();
+    } else {
+      setIcpTickets(loadIcpTickets());
+    }
+  }, [currentUser, dbConfigured, fetchSharedIcpTickets]);
 
   // Sync default selectedStudent & IST live snapshot
   useEffect(() => {
@@ -135,9 +170,58 @@ export default function Home() {
   };
 
   // ICP Ticket Dispatch & Resolution Handlers
-  const handleAddIcpTicket = (
+  const handleAddIcpTicket = async (
     ticketData: Omit<IcpTicket, 'id' | 'ticketNumber' | 'timestamp' | 'createdDate' | 'status'>
   ) => {
+    if (dbConfigured) {
+      try {
+        const res = await fetch('/api/icp/tickets', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            studentRollNo: ticketData.studentRoll,
+            studentNameSnapshot: ticketData.studentName,
+            studentSectionSnapshot: ticketData.studentSection,
+            studentRoomSnapshot: ticketData.studentRoom,
+            assignedProctorEmpId: ticketData.proctorEmpId || undefined,
+            assignedProctorName: ticketData.proctorName,
+            assignedProctorCabin: ticketData.proctorCabin,
+            categories: ticketData.categories,
+            description: ticketData.description,
+            priority: ticketData.urgency,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          setActiveToast({
+            id: `toast_${Date.now()}`,
+            type: 'INFO',
+            title: 'Ticket Creation Rejected',
+            message: data.error || 'Database write rejected.',
+          });
+          return;
+        }
+        const saved = mapDbTicketToUiTicket(data.ticket);
+        setIcpTickets((prev) => [saved, ...prev]);
+        void refreshAuditLogs();
+        setActiveToast({
+          id: `toast_${Date.now()}`,
+          type: 'DISPATCH',
+          title: `Escalation Ticket #${saved.ticketNumber} Saved`,
+          message: `Ticket #${saved.ticketNumber} committed to MongoDB (${data.transactional ? 'ACID transaction' : 'atomic write'}) for ${saved.studentName}.`,
+          ticketNumber: saved.ticketNumber,
+        });
+      } catch {
+        setActiveToast({
+          id: `toast_${Date.now()}`,
+          type: 'INFO',
+          title: 'Database Write Failed',
+          message: 'Failed to reach MongoDB server while creating ticket.',
+        });
+      }
+      return;
+    }
+
     const nextTicketNumber = generateNextTicketNumber(icpTickets);
     const now = new Date();
     const timestamp =
@@ -172,7 +256,50 @@ export default function Home() {
     });
   };
 
-  const handleResolveIcpTicket = (ticketId: string, resolutionRemarks: string) => {
+  const handleResolveIcpTicket = async (ticketId: string, resolutionRemarks: string) => {
+    const existing = icpTickets.find((t) => t.id === ticketId);
+    if (dbConfigured && existing) {
+      try {
+        const res = await fetch(`/api/icp/tickets/${encodeURIComponent(existing.ticketNumber)}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'RESOLVE',
+            expectedVersion: existing.version ?? 1,
+            resolutionRemarks,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          if (res.status === 409) void fetchSharedIcpTickets();
+          setActiveToast({
+            id: `toast_${Date.now()}`,
+            type: 'INFO',
+            title: res.status === 409 ? 'Concurrent Update Detected' : 'Resolution Failed',
+            message: data.error || 'Could not resolve ticket in MongoDB.',
+          });
+          return;
+        }
+        const saved = mapDbTicketToUiTicket(data.ticket);
+        setIcpTickets((prev) => prev.map((t) => (t.id === ticketId ? saved : t)));
+        void refreshAuditLogs();
+        setActiveToast({
+          id: `toast_${Date.now()}`,
+          type: 'RESOLVE',
+          title: 'Proctor Resolution Committed',
+          message: `Proctor resolution recorded in MongoDB for ${saved.studentName}. Awaiting faculty verification.`,
+        });
+      } catch {
+        setActiveToast({
+          id: `toast_${Date.now()}`,
+          type: 'INFO',
+          title: 'Database Write Failed',
+          message: 'Network error saving resolution to MongoDB.',
+        });
+      }
+      return;
+    }
+
     const now = new Date();
     const resolvedAt =
       now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) +
@@ -213,7 +340,51 @@ export default function Home() {
     });
   };
 
-  const handleVerifyIcpTicket = (ticketId: string, facultyVerificationRemarks: string) => {
+  const handleVerifyIcpTicket = async (ticketId: string, facultyVerificationRemarks: string) => {
+    const existing = icpTickets.find((t) => t.id === ticketId);
+    if (dbConfigured && existing) {
+      try {
+        const res = await fetch(`/api/icp/tickets/${encodeURIComponent(existing.ticketNumber)}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'VERIFY',
+            expectedVersion: existing.version ?? 1,
+            verificationRemarks: facultyVerificationRemarks || 'Verified with satisfaction. Case closed.',
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          if (res.status === 409) void fetchSharedIcpTickets();
+          setActiveToast({
+            id: `toast_${Date.now()}`,
+            type: 'INFO',
+            title: res.status === 409 ? 'Concurrent Update Detected' : 'Verification Failed',
+            message: data.error || 'Could not verify ticket in MongoDB.',
+          });
+          return;
+        }
+        const saved = mapDbTicketToUiTicket(data.ticket);
+        setIcpTickets((prev) => prev.map((t) => (t.id === ticketId ? saved : t)));
+        void refreshAuditLogs();
+        setActiveToast({
+          id: `toast_${Date.now()}`,
+          type: 'RESOLVE',
+          title: `Ticket #${saved.ticketNumber} Verified & Closed`,
+          message: `Faculty verification committed in MongoDB for ${saved.studentName}.`,
+          ticketNumber: saved.ticketNumber,
+        });
+      } catch {
+        setActiveToast({
+          id: `toast_${Date.now()}`,
+          type: 'INFO',
+          title: 'Database Write Failed',
+          message: 'Network error verifying ticket in MongoDB.',
+        });
+      }
+      return;
+    }
+
     const now = new Date();
     const verifiedAt =
       now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) +
@@ -256,7 +427,51 @@ export default function Home() {
     });
   };
 
-  const handleReopenIcpTicket = (ticketId: string, reopenReason: string) => {
+  const handleReopenIcpTicket = async (ticketId: string, reopenReason: string) => {
+    const existing = icpTickets.find((t) => t.id === ticketId);
+    if (dbConfigured && existing) {
+      try {
+        const res = await fetch(`/api/icp/tickets/${encodeURIComponent(existing.ticketNumber)}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'REOPEN',
+            expectedVersion: existing.version ?? 1,
+            reopenReason: reopenReason || 'Issue persists; student has not yet fulfilled requirements.',
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          if (res.status === 409) void fetchSharedIcpTickets();
+          setActiveToast({
+            id: `toast_${Date.now()}`,
+            type: 'INFO',
+            title: res.status === 409 ? 'Concurrent Update Detected' : 'Reopen Failed',
+            message: data.error || 'Could not reopen ticket in MongoDB.',
+          });
+          return;
+        }
+        const saved = mapDbTicketToUiTicket(data.ticket);
+        setIcpTickets((prev) => prev.map((t) => (t.id === ticketId ? saved : t)));
+        void refreshAuditLogs();
+        setActiveToast({
+          id: `toast_${Date.now()}`,
+          type: 'DISPATCH',
+          title: `Ticket #${saved.ticketNumber} Reopened`,
+          message: `Ticket #${saved.ticketNumber} reopened in MongoDB and returned to Proctor ${saved.proctorName}.`,
+          ticketNumber: saved.ticketNumber,
+        });
+      } catch {
+        setActiveToast({
+          id: `toast_${Date.now()}`,
+          type: 'INFO',
+          title: 'Database Write Failed',
+          message: 'Network error reopening ticket in MongoDB.',
+        });
+      }
+      return;
+    }
+
     const now = new Date();
     const reopenedAt =
       now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) +

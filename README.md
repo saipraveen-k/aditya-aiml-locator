@@ -3,76 +3,86 @@
 > **Department of Artificial Intelligence & Machine Learning**  
 > **Aditya University • Aditya Knowledge City, Surampalem, Andhra Pradesh**
 
-An institutional command center built with **Next.js 14 (App Router)**, **React 18**, **TypeScript**, and **Tailwind CSS** that integrates real departmental workbooks for **IV & VI Semester students (2,006 records)**, **137 staff members (faculty, leadership, and lab programmers)**, **63 academic/cloud proctors**, semester-aware class/staff timetable resolution (`Asia/Kolkata`), **Free-Hour Intelligence**, **Intensive Care Proctoring (ICP)**, **Attendance Intelligence**, and an audited **Institutional Directory & Data Quality** workspace.
+An institutional command center built with **Next.js 14 (App Router)**, **React 18**, **TypeScript**, **Tailwind CSS**, **Zod**, and **MongoDB Atlas (Official Node.js Driver)** integrating departmental Excel records for **IV & VI Semester students (2,006)**, **137 staff**, **63 proctors**, period-wise timetable & **Free-Hour Intelligence** (`Asia/Kolkata`), **MongoDB-backed Intensive Care Proctoring (ICP)**, verified **Attendance Intelligence & Detention Notices**, and audited **Role-Based Access Control (RBAC)**.
 
 ---
 
 ## Core Workspaces
 
-| # | Workspace | Purpose |
+| # | Workspace | Capabilities |
 |---|---|---|
-| 1 | **Student Locator** (`LOCATOR`) | Multi-semester (`IV` & `VI`) student search by Roll Number, Name, Section, or natural language (`where is ...`), live/simulated weekday & period (`S1`–`S8`) resolution, Academic + Cloud Program proctor badges, scheduled classroom locator, simulated telemetry disclosure, PDF dossier print, and notification modals. |
-| 2 | **Staff Locator** (`STAFF`) | Real-time period-wise status classification (`IN_CLASS`, `FREE_HOUR`, `BREAK`, `IN_MEETING`, `ON_DUTY`, `SCHEDULE_UNKNOWN`, `OFF_DUTY`), smart search across Emp ID / name / designation / subject / section / room / department, dedicated Staff Profile & Monday–Saturday weekly timetable modal, and **Free-Hour Intelligence** (continuous free blocks, upcoming classes, workload distribution). |
-| 3 | **Intensive Care Proctoring** (`ICP`) | Closed-loop escalation ticketing (`OPEN` → `SOLVED` by Proctor → `VERIFIED` or Reopened by Faculty) backed by local persistence and institutional audit logs. |
-| 4 | **Attendance Intelligence** (`ATTENDANCE`) | Role-scoped attendance analytics across IV & VI semesters (full department for HOD/Admin, assigned proctoring wards for Faculty Proctors), standing filters (`Good`, `Low Attendance Alert`, `Critical Shortage`), and detention notice workflow. |
-| 5 | **Institutional Directory** (`DIRECTORY`) | Canonical 63-Proctor ward matrix (separating Academic wards from Microsoft / Google Cloud program wards), Data Quality Report viewer (`404` tracked findings across source spreadsheets), and server Audit Trail. |
+| 1 | **Student Locator** (`LOCATOR`) | Semester-aware (`IV` & `VI`) student search (`Roll No`, Name, Section, natural language), live/simulated period (`S1`–`S8`) class lookup, independent **Academic Proctor** + **Cloud Program Proctor** (Microsoft / Google Cloud) cards, explicit simulated telemetry disclosure, printable dossier, and audited outreach. |
+| 2 | **Staff Locator** (`STAFF`) | 7-state period-wise tracking (`IN_CLASS`, `FREE_HOUR`, `BREAK`, `IN_MEETING`, `ON_DUTY`, `SCHEDULE_UNKNOWN`, `OFF_DUTY`), smart multi-field search, Mon–Sat timetable profile modal with multi-assignment slots, `LOCATION UNKNOWN` on unverified free hours, and **Free-Hour Intelligence**. |
+| 3 | **Intensive Care Proctoring** (`ICP`) | Closed-loop escalations (`OPEN` → `SOLVED` → `VERIFIED` or Reopened) stored in MongoDB `icp_tickets` with transition history, optimistic locking (`409` concurrency check), and atomic/transactional `audit_logs` recording. |
+| 4 | **Attendance Intelligence** (`ATTENDANCE`) | Clearly separates demo-derived attendance metrics from verified MongoDB `attendance_records`, with faculty batch entry (`POST /api/attendance`) and official MongoDB `detention_notices` issuance (`POST /api/detention-notices`). |
+| 5 | **Institutional Directory** (`DIRECTORY`) | 63-Proctor ward matrix, **404-issue Data Quality Report** viewer, paginated server `audit_logs`, and Admin-only **MongoDB Health & Master Sync** console. |
 
 ---
 
-## Key Institutional Dataset Summary (Latest Extraction)
+## Environment Setup & MongoDB Configuration
 
-Extracted from all 9 institutional Excel workbooks in `src/data/` via [`scripts/import-institutional-data.py`](scripts/import-institutional-data.py):
-
-- **Total Unique Staff:** `137` (`125` core/allied staff with verified Employee IDs + `12` external/allied timetable instructors without Employee IDs)
-- **Staff Schedule Coverage:** `106` with verified weekly timetables (`AIML_INDIVIDUALS.xlsx`), `31` without a timetable sheet (`SCHEDULE_UNKNOWN` when active)
-- **Total Students:** `2,006`
-  - **IV Semester:** `1,467`
-  - **VI Semester:** `539`
-- **Total Proctors:** `63` (Academic + Microsoft / Google Cloud mappings preserved independently without overwrite)
-- **Data Quality Report Findings:** `404` tracked records (`1` Error, `389` Warnings, `14` Info) — unresolved records, missing contacts, unmapped proctors (`120` cloud-program students without academic proctor), missing student timetables (`164`), and faculty conflicts are surfaced transparently without fabricating missing records.
+1. Copy `.env.example` to `.env.local` *(never commit `.env.local`)*:
+   ```bash
+   cp .env.example .env.local
+   ```
+2. Configure environment variables:
+   ```env
+   MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/?retryWrites=true&w=majority
+   MONGODB_DB_NAME=aditya_aiml_institutional
+   INSTITUTIONAL_SESSION_SECRET=<replace-with-strong-32-byte-secret>
+   ```
+   *(If `MONGODB_URI` is left blank in local dev, master JSON datasets still serve read-only Locator/Staff/Directory features cleanly, while operational DB write routes explicitly report `HTTP 503` without faking writes.)*
 
 ---
 
-## Quick Start & Commands
+## Installation, Migration & Commands
 
-### Prerequisites
-- **Node.js 18+** & **npm**
-- **Python 3.10+** (only needed if re-running Excel ingestion: `pip install openpyxl xlrd`)
-
-### Installation & Local Development
 ```bash
+# 1. Install dependencies
 npm install
-npm run dev          # Starts Next.js development server on http://localhost:3002
-```
 
-### Verification, Linting & Production Build
+# 2. Extract / update institutional master JSONs from the 9 Excel workbooks (if workbooks change)
+python scripts/import-institutional-data.py
+
+# 3. Preview idempotent MongoDB master sync (dry-run validation, 0 DB writes)
+#    Or execute from Admin Portal -> Institutional Directory -> MongoDB & Imports
+```
+To run CLI migration directly via Node after TypeScript build:
+- Supports `--dry-run`, `--scope=ALL|USERS|STAFF|STUDENTS|TIMETABLES`, and `--batch-size=200`.
+- Uses deterministic identifiers (`empId`, `rollNo`, `sectionKey`) and `bulkWrite` upserts so repeating imports produces zero duplicates and **never imports demo attendance or simulated telemetry into `students`**.
+
 ```bash
+# 4. Run development / build / lint
+npm run dev          # Starts Next.js on http://localhost:3002
 npm run lint         # ESLint check across Next.js App Router & components
-npm run build        # TypeScript check + production build
-npm run start        # Serves production build on http://localhost:3002
+npm run build        # Full TypeScript check & production build
+npm run start        # Production server on http://localhost:3002
 ```
-
-### Optional: Environment Variable for Session Signing
-In production, configure a persistent HMAC secret in `.env.local`:
-```bash
-INSTITUTIONAL_SESSION_SECRET="replace-with-strong-32+-byte-random-secret"
-```
-If omitted in local development, an ephemeral per-process secret is generated automatically via Node `crypto`.
 
 ---
 
-## Security & Data Truthfulness Architecture
+## Protected Backend API Routes (`src/app/api/`)
 
-- **No Bulk PII in Public Bundles:** Institutional student/staff JSON master files remain server-side (`src/data/institutional/*.json`), loaded exclusively inside API routes (`src/lib/data-import/serverInstitutionalStore.ts`). Unauthenticated HTML pages render only the Login Portal.
-- **HMAC-Signed `HttpOnly` Sessions:** Authentication issues an `HttpOnly`, `SameSite=Lax` signed cookie (`aditya_aiml_session`) via `POST /api/auth/session`.
-- **Contact Masking & Audited Reveal:** Bulk bootstrap payloads (`GET /api/institutional/bootstrap`) mask phone numbers and restrict private non-ward student contacts for Proctor accounts. Unmasked phone/email lookup requires an explicit `POST /api/institutional/contact` call that verifies RBAC ward/role scope and records an immutable audit event (`/api/audit`).
-- **Scheduled Assignment vs. Physical Presence:** Staff Free Hours display `LOCATION UNKNOWN` (`isPhysicalLocationVerified: false`) rather than fabricating physical room occupancy. Simulated student Wi-Fi/ERP/attendance telemetry is explicitly flagged `isSimulated: true`.
+| Endpoint | Methods | Access Scope | Description |
+|---|---|---|---|
+| `/api/auth/session` | `GET`, `POST`, `DELETE` | Public (`GET`/`POST`), Session (`DELETE`) | Signed `HttpOnly` cookie sessions validated against MongoDB `users` & roster; rate-limited |
+| `/api/institutional/bootstrap` | `GET` | Authenticated (`ADMIN` / `PROCTOR`) | Serves master datasets with masked bulk phone numbers & proctor ward filtering |
+| `/api/institutional/contact` | `POST` | Authenticated (`ADMIN` / ward `PROCTOR`) | Audited single-record contact unmask (`403` & logged denial for non-ward student lookups) |
+| `/api/icp/tickets` | `GET`, `POST` | Authenticated | Paginated/filtered ICP listing & transactional creation |
+| `/api/icp/tickets/[ticketId]` | `PATCH` | `ADMIN` / authorized `PROCTOR` | Optimistic-locked (`expectedVersion`) `RESOLVE`, `VERIFY`, `REOPEN` state transitions |
+| `/api/attendance` | `GET`, `POST` | `ADMIN` / ward `PROCTOR` | Verified `attendance_records` CRUD & aggregate counts |
+| `/api/detention-notices` & `/[noticeId]` | `GET`, `POST`, `PATCH` | `ADMIN` / ward `PROCTOR` | Official detention notice issuance & acknowledgement (`REVOKED` is `ADMIN`-only) |
+| `/api/audit` | `GET`, `POST` | Authenticated | Append-only immutable audit trail (`ADMIN` sees all; `PROCTOR` sees own actions) |
+| `/api/admin/health` | `GET` | **`ADMIN` only (`403` otherwise)** | Live ping latency, mode, `aditya_aiml_institutional` collection counts & 18 verified indexes |
+| `/api/admin/users` & `/[empId]` | `GET`, `POST`, `PATCH` | **`ADMIN` only (`403` otherwise)** | User account administration with optimistic version locking & duplicate checks |
+| `/api/admin/imports` | `GET`, `POST` | **`ADMIN` only (`403` otherwise)** | Dry-run & batched master import execution + `data_import_jobs` history |
 
 ---
 
 ## Documentation Index
 
-- **[System Architecture](docs/architecture.md)** — Modules, API routes, timezone engine, and staff availability logic
-- **[Features & Role Workflows](docs/features-and-roles.md)** — HOD/Admin & Proctor capabilities, 5 workspaces, ICP lifecycle, and security boundaries
-- **[Institutional Data & Scripts](docs/data-and-scripts.md)** — Mapping of all 9 Excel sources, ETL normalization rules, Data Quality Report breakdown, and test commands
-- **[UI & Theming](docs/ui-and-theming.md)** — Aditya Royal Blue & Sun Gold tokens, light/dark parity, responsive layouts, and interactive feedback
+- **[MongoDB Compass Guide](docs/mongodb-compass-guide.md)** — Connecting Compass to Atlas/local DB, validating all 9 collections with sample queries, inspecting indexes, and troubleshooting
+- **[System Architecture](docs/architecture.md)** — Hybrid JSON + MongoDB design, 18 indexes, transactions vs standalone safety, IST bell schedule, staff status rules, backup & deployment
+- **[Features & Role Workflows](docs/features-and-roles.md)** — `ADMIN` vs `PROCTOR` governance, all 5 workspaces, ICP lifecycle
+- **[Institutional Data & Scripts](docs/data-and-scripts.md)** — 9-Excel mapping, ETL normalization rules, Data Quality Report (`404` findings), verification scripts
+- **[UI & Theming](docs/ui-and-theming.md)** — Aditya Royal Blue & Sun Gold system, light/dark parity, responsive layouts

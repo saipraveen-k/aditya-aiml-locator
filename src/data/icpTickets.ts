@@ -75,6 +75,14 @@ export const ICP_CATEGORIES: Record<IcpTicketCategory, IcpCategoryConfig> = {
   }
 };
 
+export interface IcpTicketHistoryUiItem {
+  fromStatus: IcpStatus | null;
+  toStatus: IcpStatus;
+  actorName: string;
+  reason: string;
+  timestamp: string;
+}
+
 export interface IcpTicket {
   id: string;
   ticketNumber: string;
@@ -83,6 +91,7 @@ export interface IcpTicket {
   studentSection: string;
   studentRoom: string;
   proctorName: string;
+  proctorEmpId?: string;
   proctorCabin: string;
   proctorPhone: string;
   facultyName: string;
@@ -93,6 +102,9 @@ export interface IcpTicket {
   status: IcpStatus;
   timestamp: string;
   createdDate: string;
+  version?: number;
+  isSynced?: boolean;
+  history?: IcpTicketHistoryUiItem[];
   resolutionRemarks?: string;
   resolvedAt?: string;
   resolvedBy?: string;
@@ -104,6 +116,85 @@ export interface IcpTicket {
   reopenedAt?: string;
   reopenedBy?: string;
   reopenReason?: string;
+}
+
+export function mapDbTicketToUiTicket(doc: {
+  ticketId: string;
+  studentRollNo: string;
+  studentNameSnapshot: string;
+  studentSectionSnapshot: string;
+  studentRoomSnapshot: string;
+  assignedProctorEmpId: string;
+  assignedProctorName: string;
+  assignedProctorCabin?: string;
+  createdBy: { name: string; role: string };
+  categories: string[];
+  description: string;
+  priority: IcpUrgency;
+  status: IcpStatus;
+  version: number;
+  createdAt: string | Date;
+  updatedAt?: string | Date;
+  resolution?: { remarks: string; resolvedBy: string; resolvedAt: string | Date } | null;
+  verification?: { remarks: string; verifiedBy: string; verifiedAt: string | Date } | null;
+  reopen?: { reason: string; reopenedBy: string; reopenedAt: string | Date } | null;
+  history?: Array<{
+    fromStatus: IcpStatus | null;
+    toStatus: IcpStatus;
+    actorName: string;
+    reason: string;
+    timestamp: string | Date;
+  }>;
+}): IcpTicket {
+  const fmt = (d?: string | Date | null) => {
+    if (!d) return undefined;
+    const date = new Date(d);
+    if (Number.isNaN(date.getTime())) return String(d);
+    return (
+      date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }) +
+      ' ' +
+      date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' })
+    );
+  };
+
+  return {
+    id: doc.ticketId,
+    ticketNumber: doc.ticketId,
+    studentRoll: doc.studentRollNo,
+    studentName: doc.studentNameSnapshot,
+    studentSection: doc.studentSectionSnapshot,
+    studentRoom: doc.studentRoomSnapshot,
+    proctorName: doc.assignedProctorName,
+    proctorEmpId: doc.assignedProctorEmpId,
+    proctorCabin: doc.assignedProctorCabin || 'AIML Block',
+    proctorPhone: '',
+    facultyName: doc.createdBy?.name || 'Department Faculty',
+    categories: (doc.categories || ['OTHER']) as IcpTicketCategory[],
+    description: doc.description,
+    urgency: doc.priority,
+    status: doc.status,
+    timestamp: fmt(doc.createdAt) || '',
+    createdDate: new Date(doc.createdAt).toISOString(),
+    version: doc.version,
+    isSynced: true,
+    resolutionRemarks: doc.resolution?.remarks,
+    resolvedAt: fmt(doc.resolution?.resolvedAt),
+    resolvedBy: doc.resolution?.resolvedBy,
+    facultyVerified: doc.status === 'VERIFIED',
+    facultyVerifiedBy: doc.verification?.verifiedBy,
+    facultyVerifiedAt: fmt(doc.verification?.verifiedAt),
+    facultyVerificationRemarks: doc.verification?.remarks,
+    reopenedAt: fmt(doc.reopen?.reopenedAt),
+    reopenedBy: doc.reopen?.reopenedBy,
+    reopenReason: doc.reopen?.reason,
+    history: (doc.history || []).map((h) => ({
+      fromStatus: h.fromStatus,
+      toStatus: h.toStatus,
+      actorName: h.actorName,
+      reason: h.reason,
+      timestamp: fmt(h.timestamp) || '',
+    })),
+  };
 }
 
 // Pre-seeded initial tickets reflecting realistic academic operations

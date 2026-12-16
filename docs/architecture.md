@@ -1,10 +1,10 @@
 # System Architecture
 
-The Aditya University AIML Institutional Intelligence Platform runs on a server-backed **Next.js 14 App Router** architecture with strict separation between raw Excel source files, normalized server JSON stores, domain engines, API security boundaries, and React client workspaces.
+The Aditya University AIML Institutional Intelligence Platform runs on a server-backed **Next.js 14 App Router** and **MongoDB Atlas** hybrid architecture with clean separation between institutional master data, database operational persistence, validation schemas, domain logic, and client workspaces.
 
 ---
 
-## High-Level Architecture Diagram
+## High-Level Hybrid Architecture Diagram
 
 ```mermaid
 flowchart TD
@@ -15,128 +15,102 @@ flowchart TD
     X4["AIML(IV&VI).xlsx & Proctor Mappings (3 files)"]
   end
 
-  subgraph ETL["Offline Normalization Pipeline (scripts/import-institutional-data.py)"]
-    P1["Merge & Deduplicate Staff (EmpID + Aliases)"]
-    P2["Preserve Multi-Period Blocks & Newline Multi-Assignments"]
-    P3["Separate Academic Proctor vs Cloud Proctor & Flag Conflicts"]
+  subgraph ETL["Offline Excel Normalization (scripts/import-institutional-data.py)"]
+    P1["Deduplicate Staff (EmpID + Aliases)"]
+    P2["Preserve Multi-Period Blocks & Parallel Slot Entries"]
+    P3["Separate Academic Proctor vs Cloud Proctor & Log Conflicts"]
   end
 
-  subgraph NormalizedStore["Server-Only JSON Master (src/data/institutional/)"]
+  subgraph MasterJSON["Server-Only Master JSONs (src/data/institutional/)"]
     J1["staffMaster.json (137) • proctorsMaster.json (63)"]
-    J2["studentsMaster.json (2006) • timetablesMaster.json"]
+    J2["studentsMaster.json (2006) • timetablesMaster.json (17)"]
     J3["courseAllocations.json • dataQualityReport.json (404 issues)"]
   end
 
-  subgraph ServerLayer["Next.js Route Handlers & Security Layer"]
-    S1["serverInstitutionalStore.ts (RBAC & Masking)"]
-    S2["session.ts (HMAC-SHA256 HttpOnly Cookie)"]
-    A1["/api/auth/session • /api/institutional/bootstrap"]
-    A2["/api/institutional/contact • /api/audit"]
+  subgraph DBCluster["MongoDB Atlas / MongoDB 8.x (aditya_aiml_institutional)"]
+    M1["users • students • staff • timetables"]
+    M2["icp_tickets (Optimistic Locking + History) • audit_logs (Append-Only)"]
+    M3["attendance_records • detention_notices • data_import_jobs"]
   end
 
-  subgraph DomainEngines["Shared Domain Engines (src/lib/)"]
-    E1["timetable/engine.ts (Asia/Kolkata, S1..S8, Sem IV & VI)"]
-    E2["availability/staffAvailability.ts (7 Statuses & Free-Hour Intel)"]
-    E3["search/institutionalSearch.ts (Student & Staff Search)"]
+  subgraph BackendLayer["Repositories, Services & Zod Validation (src/lib/)"]
+    L1["db/mongodb.ts (Pool + Serverless Cache + ACID/Fallback Tx)"]
+    L2["repositories/*Repository.ts (bulkWrite + Projections)"]
+    L3["services/*Service.ts + validation/schemas.ts (Zod + RBAC)"]
+  end
+
+  subgraph APIRoutes["Next.js 14 Route Handlers (src/app/api/)"]
+    A1["/api/auth/session • /api/institutional/bootstrap • /api/institutional/contact"]
+    A2["/api/icp/tickets/* • /api/attendance • /api/detention-notices/* • /api/audit"]
+    A3["/api/admin/health • /api/admin/users/* • /api/admin/imports"]
   end
 
   subgraph ClientUI["Institutional Command Center (React Context & 5 Workspaces)"]
     C1["InstitutionalDataContext.tsx"]
-    W1["Student Locator • Staff Locator • ICP"]
-    W2["Attendance Intelligence • Institutional Directory"]
+    W1["Student Locator • Staff Locator • ICP • Attendance • Directory"]
   end
 
-  SourceData --> ETL --> NormalizedStore --> ServerLayer
-  ServerLayer --> ClientUI
-  DomainEngines --> ClientUI
-  DomainEngines --> ServerLayer
+  SourceData --> ETL --> MasterJSON
+  MasterJSON -->|"Idempotent bulkWrite Migration (Strips Simulated Telemetry)"| DBCluster
+  MasterJSON --> BackendLayer
+  DBCluster <--> BackendLayer <--> APIRoutes <--> ClientUI
 ```
 
 ---
 
-## Directory & Module Map
+## Truthfulness Separation: Genuine vs Schedule-Derived vs Operational vs Simulated
 
-```text
-src/
-├── app/
-│   ├── api/
-│   │   ├── audit/route.ts                     # GET/POST institutional audit logs
-│   │   ├── auth/session/route.ts              # GET catalog/session, POST login/switch, DELETE logout
-│   │   ├── institutional/bootstrap/route.ts   # GET role-scoped masked institutional datasets
-│   │   └── institutional/contact/route.ts     # POST authorized & audited contact reveal
-│   ├── globals.css
-│   ├── layout.tsx                             # ThemeProvider + InstitutionalDataProvider
-│   └── page.tsx                               # Command Center shell & workspace router
-├── components/
-│   ├── Header.tsx                             # 5-workspace nav, IST clock, quick search, day/period sim
-│   ├── LoginPage.tsx                          # Dynamic HOD + 63-Proctor institutional portal
-│   ├── CampusMapPreview.tsx                   # Scheduled location card & simulated telemetry overlay
-│   ├── staff/
-│   │   ├── StaffLocatorWorkspace.tsx          # Staff Intelligence & Free-Hour Intelligence tabs
-│   │   └── StaffProfileModal.tsx              # Mon-Sat schedule, workload summary, audited contact
-│   ├── icp/                                   # Intensive Care Proctoring Console & modals
-│   └── shared/
-│       ├── AttendanceIntelligenceWorkspace.tsx
-│       └── InstitutionalDirectoryWorkspace.tsx
-├── context/
-│   └── InstitutionalDataContext.tsx           # Session auth, bootstrap hydration, audited contact RPC
-├── data/
-│   ├── institutional/                         # Normalized server JSON masters (generated by ETL)
-│   ├── icpTickets.ts                          # ICP ticket schema & localStorage store
-│   └── mockStudents.ts / official*.ts         # Lightweight shared helpers & UI metadata (no PII arrays)
-├── lib/
-│   ├── availability/staffAvailability.ts      # 7-state staff classifier & FreeHourIntelligenceSummary
-│   ├── data-import/serverInstitutionalStore.ts# Cached JSON loader, RBAC filtering & simulated telemetry
-│   ├── messaging.ts                           # WhatsApp / SMS / mailto template helpers
-│   ├── search/institutionalSearch.ts          # Student NL/roll search & multi-filter staff search
-│   ├── security/session.ts                    # HMAC token signing & phone masking helpers
-│   └── timetable/engine.ts                    # Asia/Kolkata wall clock & IV/VI section slot resolver
-└── types/
-    └── institutional.ts                       # Canonical TypeScript interfaces
-```
+| Data Tier | Source | Examples | Rules Enforced |
+|---|---|---|---|
+| **Genuine Institutional Master** | Excel Workbooks → `src/data/institutional/*.json` & MongoDB master mirrors | Student Roll Nos, Names, Sections, 63 Proctors, 137 Staff, Mon–Sat Timetables | Never invented; unmapped or conflicted records preserved and logged in `dataQualityReport.json` (`404` findings) |
+| **Schedule-Derived Status** | `calculateStaffAvailability()` & `detectSemesterStudentPeriod()` (`Asia/Kolkata`) | Staff `IN_CLASS`, `FREE_HOUR`, `BREAK`, `SCHEDULE_UNKNOWN`, `OFF_DUTY` | Free Hours render **`LOCATION UNKNOWN`** (`isPhysicalLocationVerified: false`); missing timetable sheets classify as `SCHEDULE_UNKNOWN`, never `FREE_HOUR` |
+| **Verified Operational Records** | MongoDB Atlas Collections (`icp_tickets`, `attendance_records`, `detention_notices`, `audit_logs`) | Faculty attendance submissions, detention notices, closed-loop ICP tickets, immutable audit events | Optimistic concurrency (`version`), Zod validation, RBAC enforcement, transaction/ordered commit |
+| **Simulated Demo Telemetry** | `serverInstitutionalStore.ts` (`seededFloat`) | Demo student Wi-Fi AP/RSSI/MAC leases, demo ERP/LMS percentages | Explicitly flagged `isSimulated: true`; **stripped completely** before saving to MongoDB `students` |
 
 ---
 
-## Institutional Timetable & Period Engine (`src/lib/timetable/engine.ts`)
+## MongoDB Driver, Connection Reuse & Transaction Strategy
 
-All live clock comparisons evaluate against `INSTITUTIONAL_TIMEZONE = 'Asia/Kolkata'` via `Intl.DateTimeFormat`, ensuring identical behavior regardless of browser or hosting OS timezone.
+### `src/lib/db/mongodb.ts`
+- **Driver:** Official `mongodb` Node.js driver v7 (`MongoClient`) with `maxPoolSize: 10`, `minPoolSize: 1`, `serverSelectionTimeoutMS: 5000`, `connectTimeoutMS: 5000`, `socketTimeoutMS: 15000`.
+- **Serverless Connection Reuse:** Caches connected `MongoClient` & `clientPromise` on `globalThis.__adityaMongoCache` so hot-reloading Next.js dev servers and multi-invocation serverless functions reuse pools without connection leaks.
+- **Environment Validation:** `getValidatedDatabaseEnv()` validates `MONGODB_URI` (`mongodb://` or `mongodb+srv://`) and `MONGODB_DB_NAME` via Zod, throwing `DatabaseConfigError` / `DatabaseUnavailableError` for graceful `HTTP 503` responses without ever pretending failed writes succeeded.
+- **Transactions (`withTransactionSupport`):** Automatically runs real multi-document ACID transactions (`session.withTransaction`) on MongoDB Atlas replica sets and sharded clusters; cleanly detects single-node standalone topologies (`topology.description.type === 'Single'` or error code `20`) to run ordered conditional updates safely.
 
-### Standard Bell Schedule (`S1`–`S8`, Monday–Saturday)
+---
 
-| Slot ID | Time Window (IST) | Notes |
+## MongoDB Collections & Indexes (`src/lib/db/collections.ts`)
+
+| Collection | Primary Identifiers / Unique Indexes | Secondary Query Indexes |
 |---|---|---|
-| `S1` | `09:30 AM - 10:20 AM` | Period 1 |
-| `S2` | `10:20 AM - 11:10 AM` | Period 2 |
-| `Morning Break` | `11:10 AM - 11:20 AM` | Transition Break (`10 mins`) |
-| `S3` | `11:20 AM - 12:10 PM` | Period 3 |
-| `S4` | `12:10 PM - 01:10 PM` | Standard Lunch Break (`BREAK`) for all sections **except** `VI-T5 (THUB)`, which attends class during `S4` and takes lunch during `S5` |
-| `S5` | `01:10 PM - 02:00 PM` | Period 5 (`VI-T5` Lunch Break) |
-| `S6` | `02:00 PM - 02:50 PM` | Period 6 |
-| `Afternoon Break` | `02:50 PM - 03:00 PM` | Transition Break (`10 mins`) |
-| `S7` | `03:00 PM - 03:50 PM` | Period 7 |
-| `S8` | `03:50 PM - 04:30 PM` | Period 8 |
-
-- **Saturday:** Treated as a full working academic day (`Mon`–`Sat`).
-- **Sunday & Outside `09:30–16:30 IST`:** Evaluated as `OFF_DUTY` unless Day/Period simulation is manually active.
+| `users` | `empId` (unique), `normalizedEmail` (unique) | `{ role: 1, isActive: 1 }` |
+| `students` | `rollNo` (unique) | Derived queries from master schema |
+| `staff` | `empId` (unique) | — |
+| `timetables` | `sectionKey` (unique) | `{ academicYear: 1, semester: 1, effectiveFrom: 1 }` |
+| `icp_tickets` | `ticketId` (unique) | `{ status: 1, updatedAt: -1 }`, `{ assignedProctorEmpId: 1, status: 1 }`, `{ studentRollNo: 1, createdAt: -1 }` |
+| `audit_logs` | Append-only (`auditId`) | `{ timestamp: -1 }`, `{ actorId: 1, timestamp: -1 }` |
+| `attendance_records` | `{ studentRollNo: 1, date: 1, period: 1 }` (unique) | Verified attendance summaries |
+| `detention_notices` | `noticeId` (unique) | `{ studentRollNo: 1, status: 1 }` |
+| `data_import_jobs` | `importId` (unique) | `{ startedAt: -1 }` |
 
 ---
 
-## Staff Availability Calculation Logic (`src/lib/availability/staffAvailability.ts`)
+## Backup, Recovery & Cloud Deployment
 
-For every staff member (`Staff`) and target `(day, slotId)`, `calculateStaffAvailability()` computes one of seven strict classifications in deterministic precedence order:
+1. **Master JSON Immutability:** Source Excel files (`src/data/*.xlsx/.xls`) and normalized master JSONs (`src/data/institutional/*.json`) remain versioned in Git and are never deleted or overwritten during database imports. Re-running `migrate-institutional-data` restores/updates `users`, `staff`, `students`, and `timetables` idempotently.
+2. **Atlas Continuous Backups & Point-in-Time Recovery:** Enable Atlas Cloud Backups on M10+ clusters (or scheduled `mongodump --uri="$MONGODB_URI" --db=aditya_aiml_institutional` snapshots on M0/local instances) targeting operational collections (`icp_tickets`, `audit_logs`, `attendance_records`, `detention_notices`, `users`).
+3. **Production Deployment (Vercel / Node.js):**
+   - Set environment variables cleanly in your host secret manager (never commit `.env.local`):
+     - `MONGODB_URI` (Atlas SRV URI with least-privilege DB user)
+     - `MONGODB_DB_NAME=aditya_aiml_institutional`
+     - `INSTITUTIONAL_SESSION_SECRET` (32+ random bytes for HMAC-SHA256 cookies)
+   - After deploying, sign in as `ADMIN` and trigger `POST /api/admin/imports` (or run CLI migration) once, then verify all 18 indexes and collection counts on `/api/admin/health`.
 
-1. **`OFF_DUTY`** — Outside live working hours (`09:30–16:30 IST`) or live Sunday (`!isSimulated && (clock.isSunday || !clock.isWithinWorkingHours && !clock.isTransitionBreak)`).
-2. **`SCHEDULE_UNKNOWN`** — `!staff.hasVerifiedTimetable` (`31` staff who lack an individual sheet in `AIML_INDIVIDUALS.xlsx`). **Crucial safeguard:** a missing timetable is never treated as `FREE_HOUR`.
-3. **`ON_DUTY`** — Slot contains an explicit `ON_DUTY` assignment (`entries.some(e => e.type === 'ON_DUTY')`).
-4. **`IN_MEETING`** — Slot contains an explicit `MEETING` assignment (`entries.some(e => e.type === 'MEETING')`).
-5. **`IN_CLASS`** — Live active teaching, lab support, programmer lab, or re-registered session exists (`activeWorkEntries.length > 0`). All parallel assignments in the same period (e.g., split multiline cells such as `ESIII-IV CA TT-5` + `ESIII-IV TT-9(Microsoft-1)`) are preserved in `currentAssignments`.
-6. **`BREAK`** — Live transition break (`11:10–11:20` / `14:50–15:00`), explicit `BREAK`/`LUNCH` cell, or standard lunch slot `S4` when the staff member has no scheduled class in `S4`.
-7. **`FREE_HOUR`** — Reached **only** when `staff.hasVerifiedTimetable === true`, it is a valid working period, not lunch/break, and `rawEntries.length === 0`. Location displays **`LOCATION UNKNOWN`** (`isPhysicalLocationVerified: false`) so no physical presence is fabricated from timetable gaps.
+---
 
-### Free-Hour Intelligence (`computeFreeHourIntelligence`)
-Aggregates live/simulated availability across all `137` staff to compute:
-- Staff currently on a `FREE_HOUR` (`currentlyFreeHourCount`)
-- Staff with **Continuous Free Blocks** (`continuousFreeBlockLength >= 2` consecutive free periods)
-- Staff with an upcoming class later in the day (`withUpcomingClassStaff`)
-- Free-hour breakdown by **Staff Category** (`LEADERSHIP`, `PROFESSOR`, `ASSOCIATE_PROFESSOR`, `ASSISTANT_PROFESSOR`, `TEACHING_ASST`, `PROGRAMMER`) and **Department**
-- Daily & weekly free periods vs. weekly assigned teaching/lab-support/programmer workload
+## Institutional Bell Schedule & Staff Status Engine
+
+All live period evaluations use `INSTITUTIONAL_TIMEZONE = 'Asia/Kolkata'`:
+- **Slots:** `S1` (`09:30–10:20`), `S2` (`10:20–11:10`), `Morning Break` (`11:10–11:20`), `S3` (`11:20–12:10`), `S4` (`12:10–13:10` Standard Lunch; `VI-T5` class), `S5` (`13:10–14:00`; `VI-T5` Lunch), `S6` (`14:00–14:50`), `Afternoon Break` (`14:50–15:00`), `S7` (`15:00–15:50`), `S8` (`15:50–16:30`).
+- **Monday–Saturday:** Active institutional academic days; **Sunday & outside `09:30–16:30 IST`** evaluate as `OFF_DUTY`.
+- **Staff Status Precedence (`calculateStaffAvailability`):** `OFF_DUTY` → `SCHEDULE_UNKNOWN` (`!hasVerifiedTimetable`) → `ON_DUTY` → `IN_MEETING` → `IN_CLASS` → `BREAK` → `FREE_HOUR`.

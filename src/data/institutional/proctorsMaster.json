@@ -100,11 +100,11 @@
     "totalWards": 38
   },
   {
-    "empId": "",
-    "name": "BSN Ramana Murthy",
-    "designation": "Faculty Proctor",
+    "empId": "5615",
+    "name": "B S N V Ramana Murthy",
+    "designation": "Assistant Professor",
     "department": "Department of AIML",
-    "mobile": "",
+    "mobile": "9989591150",
     "academicWardsVI": [
       "24B11AI099",
       "24B11AI107",
@@ -2283,33 +2283,6 @@
     "totalWards": 19
   },
   {
-    "empId": "",
-    "name": "M.Tanmaye",
-    "designation": "Faculty Proctor",
-    "department": "Department of AIML",
-    "mobile": "",
-    "academicWardsVI": [
-      "24B11AI104",
-      "24B11AI106",
-      "24B11AI109",
-      "24B11AI140",
-      "24B11AI141",
-      "24B11AI142",
-      "24B11AI149",
-      "24B11AI152",
-      "24B11AI154",
-      "24B11AI159",
-      "24B11AI175",
-      "24B11AI197",
-      "24B11AI199",
-      "24B11AI203",
-      "24B11AI204"
-    ],
-    "academicWardsIV": [],
-    "cloudWards": [],
-    "totalWards": 15
-  },
-  {
     "empId": "6823",
     "name": "Mangam Sudheer",
     "designation": "Assistant Professor",
@@ -2358,6 +2331,33 @@
     ],
     "cloudWards": [],
     "totalWards": 38
+  },
+  {
+    "empId": "7069",
+    "name": "Muppana Tanmaya Mahalakshmi",
+    "designation": "Assistant Professor",
+    "department": "Department of AIML",
+    "mobile": "9652511677",
+    "academicWardsVI": [
+      "24B11AI104",
+      "24B11AI106",
+      "24B11AI109",
+      "24B11AI140",
+      "24B11AI141",
+      "24B11AI142",
+      "24B11AI149",
+      "24B11AI152",
+      "24B11AI154",
+      "24B11AI159",
+      "24B11AI175",
+      "24B11AI197",
+      "24B11AI199",
+      "24B11AI203",
+      "24B11AI204"
+    ],
+    "academicWardsIV": [],
+    "cloudWards": [],
+    "totalWards": 15
   },
   {
     "empId": "7092",
@@ -2485,11 +2485,11 @@
     "totalWards": 37
   },
   {
-    "empId": "",
-    "name": "P. Annapurna",
-    "designation": "Faculty Proctor",
+    "empId": "5867",
+    "name": "P.V. B. Annapurna",
+    "designation": "Assistant Professor",
     "department": "Department of AIML",
-    "mobile": "",
+    "mobile": "7981157620",
     "academicWardsVI": [
       "24B11AI215",
       "24B11AI220",

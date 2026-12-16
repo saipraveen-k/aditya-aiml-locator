@@ -43,6 +43,7 @@ interface InstitutionalDataContextValue {
   auditLogs: AuditLogEntry[];
   isLoadingAuth: boolean;
   isLoadingData: boolean;
+  dbConfigured: boolean;
   authError: string | null;
   login: (params: {
     accountId?: string;
@@ -78,6 +79,7 @@ export const InstitutionalDataProvider: React.FC<{ children: React.ReactNode }> 
 
   const [isLoadingAuth, setIsLoadingAuth] = useState(true);
   const [isLoadingData, setIsLoadingData] = useState(false);
+  const [dbConfigured, setDbConfigured] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
 
   const loadBootstrap = useCallback(async () => {
@@ -116,6 +118,7 @@ export const InstitutionalDataProvider: React.FC<{ children: React.ReactNode }> 
         if (!mounted) return;
         setLoginCatalog(data.loginCatalog || []);
         setBootStats(data.stats || null);
+        setDbConfigured(Boolean(data.dbConfigured));
         if (data.authenticated && data.user) {
           setCurrentUser(data.user);
           await loadBootstrap();
@@ -177,10 +180,10 @@ export const InstitutionalDataProvider: React.FC<{ children: React.ReactNode }> 
   const switchRole = useCallback(
     async (targetAccountId?: string) => {
       if (!currentUser) return false;
-      if (targetAccountId) {
+      if (targetAccountId && targetAccountId !== 'ADMIN' && targetAccountId !== 'PROCTOR') {
         return login({ accountId: targetAccountId, isRoleSwitch: true });
       }
-      if (currentUser.role === 'ADMIN') {
+      if (targetAccountId === 'PROCTOR' || (!targetAccountId && currentUser.role === 'ADMIN')) {
         const firstProctor = loginCatalog.find((a) => a.role === 'PROCTOR');
         if (!firstProctor) return false;
         return login({ accountId: firstProctor.id, isRoleSwitch: true });
@@ -255,6 +258,7 @@ export const InstitutionalDataProvider: React.FC<{ children: React.ReactNode }> 
         auditLogs,
         isLoadingAuth,
         isLoadingData,
+        dbConfigured,
         authError,
         login,
         logout,

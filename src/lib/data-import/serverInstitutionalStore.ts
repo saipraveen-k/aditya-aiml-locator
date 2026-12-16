@@ -291,12 +291,13 @@ export function getInstitutionalStore(): InstitutionalCache {
   for (const p of proctors) {
     const wardRolls = [...p.academicWardsVI, ...p.academicWardsIV, ...p.cloudWards.map((w) => w.rollNo)];
     const uniqueWards = Array.from(new Set(wardRolls));
-    const st = staffMap.get(p.empId);
-    const slug = p.name.toLowerCase().replace(/^(dr|prof|mr|mrs|ms)\.?\s*/i, '').replace(/[^a-z0-9]/g, '').slice(0, 14);
-    const email = `${slug}.${p.empId.toLowerCase()}@aditya.ac.in`;
+    const slug = p.name.toLowerCase().replace(/^(dr|prof|mr|mrs|ms)\.?\s*/i, '').replace(/[^a-z0-9]/g, '').slice(0, 14) || 'proctor';
+    const effectiveEmpId = p.empId || `EXT-${slug.toUpperCase()}`;
+    const st = staffMap.get(effectiveEmpId);
+    const email = `${slug}.${effectiveEmpId.toLowerCase()}@aditya.ac.in`;
     accounts.push({
-      id: `usr_${p.empId}`,
-      empId: p.empId,
+      id: `usr_${effectiveEmpId}`,
+      empId: effectiveEmpId,
       name: p.name,
       email,
       role: 'PROCTOR',

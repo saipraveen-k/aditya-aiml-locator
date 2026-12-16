@@ -1,16 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
-import {
-  appendAuditLog,
-  getInstitutionalStore,
-} from '@/lib/data-import/serverInstitutionalStore';
-import { SESSION_COOKIE_NAME, verifySessionToken } from '@/lib/security/session';
+import { getInstitutionalStore } from '@/lib/data-import/serverInstitutionalStore';
+import { checkRateLimit, requireAuthenticatedUser } from '@/lib/security/apiAuth';
+import { operationalService } from '@/lib/services/operationalService';
 
 export async function POST(req: NextRequest) {
-  const token = req.cookies.get(SESSION_COOKIE_NAME)?.value;
-  const session = verifySessionToken(token);
-  if (!session) {
-    return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
-  }
+  const rl = checkRateLimit(req, 'contact_reveal', 45, 60_000);
+  if (rl) return rl;
+
+  const auth = await requireAuthenticatedUser(req);
+  if (!auth.ok) return auth.response;
+
+  const user = auth.ctx.user;
 
   try {
     const body = (await req.json()) as {
@@ -20,17 +20,14 @@ export async function POST(req: NextRequest) {
     };
 
     const store = getInstitutionalStore();
-    const user = store.accounts.find((a) => a.id === session.userId);
-    if (!user) {
-      return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
-    }
 
     if (body.entityType === 'STAFF') {
       const staff = store.staffRaw.find((s) => s.empId === body.entityId);
       if (!staff) {
         return NextResponse.json({ error: 'Staff not found.' }, { status: 404 });
       }
-      appendAuditLog({
+      await operationalService.recordAudit({
+        actorId: user.id,
         actorName: user.name,
         actorRole: user.role,
         action: `AUTHORIZED_STAFF_CONTACT_${body.channel || 'VIEW'}`,
@@ -52,7 +49,8 @@ export async function POST(req: NextRequest) {
       }
       const isWard = user.assignedWardRollNos?.includes(student.rollNo);
       if (user.role !== 'ADMIN' && !isWard) {
-        appendAuditLog({
+        await operationalService.recordAudit({
+          actorId: user.id,
           actorName: user.name,
           actorRole: user.role,
           action: 'DENIED_STUDENT_CONTACT_ACCESS',
@@ -65,7 +63,8 @@ export async function POST(req: NextRequest) {
         );
       }
 
-      appendAuditLog({
+      await operationalService.recordAudit({
+        actorId: user.id,
         actorName: user.name,
         actorRole: user.role,
         action: `AUTHORIZED_STUDENT_CONTACT_${body.channel || 'VIEW'}`,
@@ -80,8 +79,8 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    return NextResponse.json({ error: 'Invalid entityType.' }, { status: 400 });
+    return NextResponse.json({ error: 'Unsupported entityType.' }, { status: 400 });
   } catch {
-    return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 });
+    return NextResponse.json({ error: 'Invalid contact lookup payload.' }, { status: 400 });
   }
 }

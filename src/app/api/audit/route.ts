@@ -1,46 +1,64 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { appendAuditLog, getInstitutionalStore } from '@/lib/data-import/serverInstitutionalStore';
-import { SESSION_COOKIE_NAME, verifySessionToken } from '@/lib/security/session';
+import {
+  checkRateLimit,
+  mapDatabaseErrorToResponse,
+  requireAuthenticatedUser,
+} from '@/lib/security/apiAuth';
+import { operationalService } from '@/lib/services/operationalService';
+import { AuditQuerySchema } from '@/lib/validation/schemas';
 
 export async function GET(req: NextRequest) {
-  const token = req.cookies.get(SESSION_COOKIE_NAME)?.value;
-  const session = verifySessionToken(token);
-  if (!session) {
-    return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
-  }
+  const auth = await requireAuthenticatedUser(req);
+  if (!auth.ok) return auth.response;
 
-  const store = getInstitutionalStore();
-  const user = store.accounts.find((a) => a.id === session.userId);
-  if (!user) {
-    return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
-  }
+  const sp = req.nextUrl.searchParams;
+  const parsed = AuditQuerySchema.safeParse({
+    page: sp.get('page') ?? 1,
+    limit: sp.get('limit') ?? 50,
+    sortOrder: sp.get('sortOrder') ?? 'desc',
+    actorId: sp.get('actorId') || undefined,
+    action: sp.get('action') || undefined,
+    target: sp.get('target') || undefined,
+  });
 
-  const logs =
-    user.role === 'ADMIN'
-      ? store.auditLogs
-      : store.auditLogs.filter((l) => l.actorName === user.name);
-
-  return NextResponse.json({ logs });
-}
-
-export async function POST(req: NextRequest) {
-  const token = req.cookies.get(SESSION_COOKIE_NAME)?.value;
-  const session = verifySessionToken(token);
-  if (!session) {
-    return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: 'Invalid audit query parameters.', issues: parsed.error.issues },
+      { status: 400 }
+    );
   }
 
   try {
-    const body = (await req.json()) as { action: string; target: string; details: string };
-    const entry = appendAuditLog({
-      actorName: session.name,
-      actorRole: session.role,
+    const res = await operationalService.listAuditLogs(auth.ctx.user, parsed.data);
+    // Keep both `logs` (backward-compatible) and `items` (standard paginated envelope)
+    return NextResponse.json({
+      logs: res.items,
+      ...res,
+    });
+  } catch (err) {
+    return mapDatabaseErrorToResponse(err);
+  }
+}
+
+export async function POST(req: NextRequest) {
+  const rl = checkRateLimit(req, 'audit_append', 60, 60_000);
+  if (rl) return rl;
+
+  const auth = await requireAuthenticatedUser(req);
+  if (!auth.ok) return auth.response;
+
+  try {
+    const body = (await req.json()) as { action?: string; target?: string; details?: string };
+    const entry = await operationalService.recordAudit({
+      actorId: auth.ctx.user.id,
+      actorName: auth.ctx.user.name,
+      actorRole: auth.ctx.user.role,
       action: String(body.action || 'ACTION').slice(0, 80),
       target: String(body.target || '').slice(0, 120),
       details: String(body.details || '').slice(0, 300),
     });
-    return NextResponse.json({ entry });
-  } catch {
-    return NextResponse.json({ error: 'Invalid audit payload.' }, { status: 400 });
+    return NextResponse.json({ entry }, { status: 201 });
+  } catch (err) {
+    return mapDatabaseErrorToResponse(err);
   }
 }
