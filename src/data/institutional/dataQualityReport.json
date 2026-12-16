@@ -1,0 +1,4162 @@
+{
+  "generatedAt": "2026-12-16T20:45:10.682029",
+  "summary": {
+    "totalUniqueStaff": 137,
+    "aimlCoreStaffWithEmpId": 125,
+    "staffWithVerifiedTimetable": 106,
+    "staffWithoutTimetable": 31,
+    "totalStudents": 2006,
+    "studentsBySemester": {
+      "IV": 1467,
+      "VI": 539
+    },
+    "totalProctors": 63,
+    "unmappedAcademicProctorStudents": 120,
+    "missingTimetableStudents": 164,
+    "unmatchedFacultyWithoutEmpId": 12,
+    "invalidOrMissingContacts": 24,
+    "totalIssues": 404,
+    "errorsCount": 1,
+    "warningsCount": 389,
+    "infoCount": 14
+  },
+  "issues": [
+    {
+      "id": "DQ-0001",
+      "severity": "WARNING",
+      "category": "CONFLICTING_CONTACT",
+      "entityType": "STAFF",
+      "entityId": "5512",
+      "message": "Conflicting mobile numbers for Kondrapu Dharani (5512): 9390680998 vs 7989555392",
+      "source": "staff list.xlsx/Staff list Updated",
+      "details": {
+        "existing": "9390680998",
+        "incoming": "7989555392"
+      }
+    },
+    {
+      "id": "DQ-0002",
+      "severity": "WARNING",
+      "category": "CONFLICTING_CONTACT",
+      "entityType": "STAFF",
+      "entityId": "5902",
+      "message": "Conflicting mobile numbers for Doosarlapudi Veera Venkata Satish (5902): 7989555392 vs 7661988845",
+      "source": "staff list.xlsx/Staff list Updated",
+      "details": {
+        "existing": "7989555392",
+        "incoming": "7661988845"
+      }
+    },
+    {
+      "id": "DQ-0003",
+      "severity": "WARNING",
+      "category": "CONFLICTING_CONTACT",
+      "entityType": "STAFF",
+      "entityId": "6503",
+      "message": "Conflicting mobile numbers for Yakkala Durga Annapurna (6503): 7661988845 vs 9390495541",
+      "source": "staff list.xlsx/Staff list Updated",
+      "details": {
+        "existing": "7661988845",
+        "incoming": "9390495541"
+      }
+    },
+    {
+      "id": "DQ-0004",
+      "severity": "WARNING",
+      "category": "CONFLICTING_CONTACT",
+      "entityType": "STAFF",
+      "entityId": "6528",
+      "message": "Conflicting mobile numbers for Allam Naga Atchutha (6528): 9381347171 vs 7893397899",
+      "source": "staff list.xlsx/Staff list Updated",
+      "details": {
+        "existing": "9381347171",
+        "incoming": "7893397899"
+      }
+    },
+    {
+      "id": "DQ-0005",
+      "severity": "WARNING",
+      "category": "CONFLICTING_CONTACT",
+      "entityType": "STAFF",
+      "entityId": "5902",
+      "message": "Conflicting mobile numbers for Doosarlapudi Veera Venkata Satish (5902): 7989555392 vs 7661988845",
+      "source": "staff list.xlsx/DevOpsTraining",
+      "details": {
+        "existing": "7989555392",
+        "incoming": "7661988845"
+      }
+    },
+    {
+      "id": "DQ-0006",
+      "severity": "WARNING",
+      "category": "CONFLICTING_CONTACT",
+      "entityType": "STAFF",
+      "entityId": "2237",
+      "message": "Conflicting mobile numbers for Dr.V.Venkata Kumar (2237): 7989313791 vs 9652979003",
+      "source": "Course allocation (1) (3).xls/Sheet1",
+      "details": {
+        "existing": "7989313791",
+        "incoming": "9652979003"
+      }
+    },
+    {
+      "id": "DQ-0007",
+      "severity": "WARNING",
+      "category": "CONFLICTING_CONTACT",
+      "entityType": "STAFF",
+      "entityId": "6528",
+      "message": "Conflicting mobile numbers for Allam Naga Atchutha (6528): staff list=9381347171 vs AIML_INDIVIDUALS=7893397899 (resolved to 7893397899)",
+      "source": "AIML_INDIVIDUALS.xlsx/Sheet1",
+      "details": {
+        "existing": "9381347171",
+        "incoming": "7893397899",
+        "resolvedTo": "7893397899"
+      }
+    },
+    {
+      "id": "DQ-0008",
+      "severity": "WARNING",
+      "category": "CONFLICTING_CONTACT",
+      "entityType": "STAFF",
+      "entityId": "5902",
+      "message": "Conflicting mobile numbers for Doosarlapudi Veera Venkata Satish (5902): staff list=7989555392 vs AIML_INDIVIDUALS=7661988845 (resolved to 7661988845)",
+      "source": "AIML_INDIVIDUALS.xlsx/Sheet1",
+      "details": {
+        "existing": "7989555392",
+        "incoming": "7661988845",
+        "resolvedTo": "7661988845"
+      }
+    },
+    {
+      "id": "DQ-0009",
+      "severity": "WARNING",
+      "category": "CONFLICTING_CONTACT",
+      "entityType": "STAFF",
+      "entityId": "5512",
+      "message": "Conflicting mobile numbers for Kondrapu Dharani (5512): staff list=9390680998 vs AIML_INDIVIDUALS=7989555392 (resolved to 7989555392)",
+      "source": "AIML_INDIVIDUALS.xlsx/Sheet1",
+      "details": {
+        "existing": "9390680998",
+        "incoming": "7989555392",
+        "resolvedTo": "7989555392"
+      }
+    },
+    {
+      "id": "DQ-0010",
+      "severity": "WARNING",
+      "category": "CONFLICTING_CONTACT",
+      "entityType": "STAFF",
+      "entityId": "6503",
+      "message": "Conflicting mobile numbers for Yakkala Durga Annapurna (6503): staff list=7661988845 vs AIML_INDIVIDUALS=9390495541 (resolved to 9390495541)",
+      "source": "AIML_INDIVIDUALS.xlsx/Sheet1",
+      "details": {
+        "existing": "7661988845",
+        "incoming": "9390495541",
+        "resolvedTo": "9390495541"
+      }
+    },
+    {
+      "id": "DQ-0011",
+      "severity": "INFO",
+      "category": "LEGACY_TIMETABLE_SHEET",
+      "entityType": "TIMETABLE",
+      "entityId": "AIML_IVSEM_TIMETABLE_07-12-26.xlsx/III-TT1 (2)",
+      "message": "Skipped legacy III-Semester sheet 'III-TT1 (2)' (W.E.F 29-06-2026) inside IV-Sem workbook.",
+      "source": "AIML_IVSEM_TIMETABLE_07-12-26.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0012",
+      "severity": "INFO",
+      "category": "LEGACY_TIMETABLE_SHEET",
+      "entityType": "TIMETABLE",
+      "entityId": "AIML_IVSEM_TIMETABLE_07-12-26.xlsx/III-TT1 (3)",
+      "message": "Skipped legacy III-Semester sheet 'III-TT1 (3)' (W.E.F 29-06-2026) inside IV-Sem workbook.",
+      "source": "AIML_IVSEM_TIMETABLE_07-12-26.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0013",
+      "severity": "WARNING",
+      "category": "CONFLICTING_FACULTY_SCHEDULE",
+      "entityType": "STAFF",
+      "entityId": "EXT-BKAMESWARASARMA",
+      "message": "B. Kameswara Sarma has multiple rooms in Wed S5: 205, 209",
+      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "details": {
+        "day": "Wed",
+        "slotId": "S5",
+        "assignments": [
+          "ESIII-IV CA TT-5",
+          "ESIII-IV TT-9(Microsoft-1)"
+        ]
+      }
+    },
+    {
+      "id": "DQ-0014",
+      "severity": "WARNING",
+      "category": "CONFLICTING_FACULTY_SCHEDULE",
+      "entityType": "STAFF",
+      "entityId": "EXT-BKAMESWARASARMA",
+      "message": "B. Kameswara Sarma has multiple rooms in Wed S6: 205, 209",
+      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "details": {
+        "day": "Wed",
+        "slotId": "S6",
+        "assignments": [
+          "ESIII-IV CA TT-5",
+          "ESIII-IV TT-9(Microsoft-1)"
+        ]
+      }
+    },
+    {
+      "id": "DQ-0015",
+      "severity": "WARNING",
+      "category": "CONFLICTING_FACULTY_SCHEDULE",
+      "entityType": "STAFF",
+      "entityId": "EXT-BKAMESWARASARMA",
+      "message": "B. Kameswara Sarma has multiple rooms in Wed S7: 205, 209",
+      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "details": {
+        "day": "Wed",
+        "slotId": "S7",
+        "assignments": [
+          "ESIII-IV CA TT-5",
+          "ESIII-IV TT-9(Microsoft-1)"
+        ]
+      }
+    },
+    {
+      "id": "DQ-0016",
+      "severity": "WARNING",
+      "category": "CONFLICTING_FACULTY_SCHEDULE",
+      "entityType": "STAFF",
+      "entityId": "EXT-BKAMESWARASARMA",
+      "message": "B. Kameswara Sarma has multiple rooms in Thu S5: 106, 215",
+      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "details": {
+        "day": "Thu",
+        "slotId": "S5",
+        "assignments": [
+          "ESIII-IV MAD TT-2",
+          "ESIII-IV TT-10(Microsoft-2)"
+        ]
+      }
+    },
+    {
+      "id": "DQ-0017",
+      "severity": "WARNING",
+      "category": "CONFLICTING_FACULTY_SCHEDULE",
+      "entityType": "STAFF",
+      "entityId": "EXT-BKAMESWARASARMA",
+      "message": "B. Kameswara Sarma has multiple rooms in Thu S6: 106, 215",
+      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "details": {
+        "day": "Thu",
+        "slotId": "S6",
+        "assignments": [
+          "ESIII-IV MAD TT-2",
+          "ESIII-IV TT-10(Microsoft-2)"
+        ]
+      }
+    },
+    {
+      "id": "DQ-0018",
+      "severity": "WARNING",
+      "category": "CONFLICTING_FACULTY_SCHEDULE",
+      "entityType": "STAFF",
+      "entityId": "EXT-BKAMESWARASARMA",
+      "message": "B. Kameswara Sarma has multiple rooms in Thu S7: 106, 215",
+      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "details": {
+        "day": "Thu",
+        "slotId": "S7",
+        "assignments": [
+          "ESIII-IV MAD TT-2",
+          "ESIII-IV TT-10(Microsoft-2)"
+        ]
+      }
+    },
+    {
+      "id": "DQ-0019",
+      "severity": "WARNING",
+      "category": "CONFLICTING_FACULTY_SCHEDULE",
+      "entityType": "STAFF",
+      "entityId": "EXT-BKAMESWARASARMA",
+      "message": "B. Kameswara Sarma has multiple rooms in Fri S5: 103, 216",
+      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "details": {
+        "day": "Fri",
+        "slotId": "S5",
+        "assignments": [
+          "ESIII-IV NS TT-1",
+          "ESIII-IV TT-11 (GOOGLE)"
+        ]
+      }
+    },
+    {
+      "id": "DQ-0020",
+      "severity": "WARNING",
+      "category": "CONFLICTING_FACULTY_SCHEDULE",
+      "entityType": "STAFF",
+      "entityId": "EXT-BKAMESWARASARMA",
+      "message": "B. Kameswara Sarma has multiple rooms in Fri S6: 103, 216",
+      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "details": {
+        "day": "Fri",
+        "slotId": "S6",
+        "assignments": [
+          "ESIII-IV NS TT-1",
+          "ESIII-IV TT-11 (GOOGLE)"
+        ]
+      }
+    },
+    {
+      "id": "DQ-0021",
+      "severity": "WARNING",
+      "category": "CONFLICTING_FACULTY_SCHEDULE",
+      "entityType": "STAFF",
+      "entityId": "EXT-BKAMESWARASARMA",
+      "message": "B. Kameswara Sarma has multiple rooms in Fri S7: 103, 216",
+      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "details": {
+        "day": "Fri",
+        "slotId": "S7",
+        "assignments": [
+          "ESIII-IV NS TT-1",
+          "ESIII-IV TT-11 (GOOGLE)"
+        ]
+      }
+    },
+    {
+      "id": "DQ-0022",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI017",
+      "message": "VI-Sem student 24B11AI017 (ARAVA DEEVENA) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0023",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI026",
+      "message": "VI-Sem student 24B11AI026 (BANDAPALLI ARAVIND) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0024",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI059",
+      "message": "VI-Sem student 24B11AI059 (CHAPALA VARSHITA PRAZNA) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0025",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI063",
+      "message": "VI-Sem student 24B11AI063 (CHIMALA JYOTHIKA) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0026",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI096",
+      "message": "VI-Sem student 24B11AI096 (DULI SHAKEENA BHANU) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0027",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI111",
+      "message": "VI-Sem student 24B11AI111 (GAMINI LASYA PRIYA) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0028",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI118",
+      "message": "VI-Sem student 24B11AI118 (GARAGA VEERA VENAKTA SUBHASH) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0029",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI162",
+      "message": "VI-Sem student 24B11AI162 (KANDADAI SRIVALLIKA) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0030",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI171",
+      "message": "VI-Sem student 24B11AI171 (KARRI MANI ARAVIND) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0031",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI186",
+      "message": "VI-Sem student 24B11AI186 (KOKKU POOJITH RAM VENKAT) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0032",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI250",
+      "message": "VI-Sem student 24B11AI250 (MARNI SRAVYA DURGA) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0033",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI351",
+      "message": "VI-Sem student 24B11AI351 (POLNATI VINAY) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0034",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI011",
+      "message": "VI-Sem student 24B11AI011 (AMJURI VIDYA PHANI KIRAN) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0035",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI158",
+      "message": "VI-Sem student 24B11AI158 (KAKARLA SRI SATYA HARI VEERABHADRA) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0036",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI183",
+      "message": "VI-Sem student 24B11AI183 (KODI YASHWANTH) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0037",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI260",
+      "message": "VI-Sem student 24B11AI260 (MOHAMMAD MAHABOOB SHARIF) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0038",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI382",
+      "message": "VI-Sem student 24B11AI382 (SANIPINI SANJAY) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0039",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI425",
+      "message": "VI-Sem student 24B11AI425 (THOTA VEERENDRA) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0040",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI429",
+      "message": "VI-Sem student 24B11AI429 (TRIPURARI SAI MANIKNATA VIGNESH) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0041",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI207",
+      "message": "VI-Sem student 24B11AI207 (KRISHNANDU DAS) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0042",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI333",
+      "message": "VI-Sem student 24B11AI333 (PEDDIREDDY NAGA SATISH) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0043",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI336",
+      "message": "VI-Sem student 24B11AI336 (PEMMANABOYINA HARSHA VARDHAN) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0044",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI342",
+      "message": "VI-Sem student 24B11AI342 (PETTA SHAMINI) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0045",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI357",
+      "message": "VI-Sem student 24B11AI357 (PRATYAY ANIL) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0046",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI362",
+      "message": "VI-Sem student 24B11AI362 (RANJITA) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0047",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI374",
+      "message": "VI-Sem student 24B11AI374 (SAJIPALLI PURUSHOTHAMA NAGA SIDDARDHA) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0048",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI380",
+      "message": "VI-Sem student 24B11AI380 (SAMANTHAKURTHI DEVI SOWMYA) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0049",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI405",
+      "message": "VI-Sem student 24B11AI405 (SRIYANI SINGH) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0050",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI064",
+      "message": "VI-Sem student 25B21AI064 (KUNA SAI SURYA) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0051",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI246",
+      "message": "VI-Sem student 24B11AI246 (MANOHAR VADAPALLI) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0052",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI462",
+      "message": "VI-Sem student 24B11AI462 (YALLA DURGA VENKATA CHAKRADHAR) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0053",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI470",
+      "message": "VI-Sem student 24B11AI470 (YARRAMSETTI DEVI SRI KRISHNA CHAITANYA) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0054",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI003",
+      "message": "VI-Sem student 25B21AI003 (NALLAMILLI SUBHASH) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0055",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI009",
+      "message": "VI-Sem student 25B21AI009 (PALIKA SUMANTH) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0056",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI010",
+      "message": "VI-Sem student 25B21AI010 (MANDELA TEJA SAI DURGA BHAGAVAN) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0057",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI011",
+      "message": "VI-Sem student 25B21AI011 (YALLA SAI GANESH) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0058",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI022",
+      "message": "VI-Sem student 25B21AI022 (CHINTA VARA POORNA PADMAVATHI) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0059",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI037",
+      "message": "VI-Sem student 25B21AI037 (KAKI RAMA SURYA CHARAN) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0060",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI042",
+      "message": "VI-Sem student 25B21AI042 (VADAMODALA SIRIL HARSHITH) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0061",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI043",
+      "message": "VI-Sem student 25B21AI043 (PULAGAM NITHIN SRIHARI REDDY) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0062",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI046",
+      "message": "VI-Sem student 25B21AI046 (PAPPULA PAVAN KOUSHIK) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0063",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI063",
+      "message": "VI-Sem student 25B21AI063 (SAYANA RAMA SAI SIVA NANDU) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0064",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI066",
+      "message": "VI-Sem student 25B21AI066 (PERAPU SATYA) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0065",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI089",
+      "message": "VI-Sem student 24B11AI089 (DIMMALA MANOHAR) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0066",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI109",
+      "message": "VI-Sem student 24B11AI109 (GADDE VARDHAN SAI) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0067",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI149",
+      "message": "VI-Sem student 24B11AI149 (JOMMALA MOUNIKA LAKSHMI PRASANNA) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0068",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI230",
+      "message": "VI-Sem student 24B11AI230 (MAHAMMAD SHAMIM BHANU) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0069",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI261",
+      "message": "VI-Sem student 24B11AI261 (MOHAMMAD YASMEEN) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0070",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI280",
+      "message": "VI-Sem student 24B11AI280 (NADIMENTI SRI PURNA DIVYA) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0071",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI322",
+      "message": "VI-Sem student 24B11AI322 (PAMMI VANISHA) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0072",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI339",
+      "message": "VI-Sem student 24B11AI339 (PENTAPATI ANJALI) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0073",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI350",
+      "message": "VI-Sem student 24B11AI350 (PODILI S V N R L MANIKANTA) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0074",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI482",
+      "message": "VI-Sem student 24B11AI482 (KOVVURI TARUN VANKATA NAGENDRA REDDY) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0075",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI002",
+      "message": "VI-Sem student 24B11AI002 (ADABALA VENKATA MANIKANTA SANTOSHKUMAR) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0076",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI103",
+      "message": "VI-Sem student 24B11AI103 (EETHA NAGARAJU) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0077",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI150",
+      "message": "VI-Sem student 24B11AI150 (KADALI DHANALAKSHMI SAILAJA) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0078",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI173",
+      "message": "VI-Sem student 24B11AI173 (KARRI VENKATA KALYANI) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0079",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI191",
+      "message": "VI-Sem student 24B11AI191 (KOMBATTULA SUVARNA) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0080",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI192",
+      "message": "VI-Sem student 24B11AI192 (KOMMOJU VINEEL SAI) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0081",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI237",
+      "message": "VI-Sem student 24B11AI237 (MALLISETTI GYANVI) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0082",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI330",
+      "message": "VI-Sem student 24B11AI330 (PEDAMALLU RAMA NAGA VEERA SAI RISHITHA) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0083",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI404",
+      "message": "VI-Sem student 24B11AI404 (SRIBHASHYAM DOONDE GANESH VAMSI) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0084",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI055",
+      "message": "VI-Sem student 25B21AI055 (KESANASETTI CHARAN SAI KUMAR) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0085",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI056",
+      "message": "VI-Sem student 25B21AI056 (ANASURI SATYA SIVA) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0086",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI062",
+      "message": "VI-Sem student 25B21AI062 (BANDARU SAI) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0087",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI039",
+      "message": "VI-Sem student 24B11AI039 (BHIMARAJU SAI SRI AKHIL) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0088",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI366",
+      "message": "VI-Sem student 24B11AI366 (REDDY SAI VENKATA NAVADEEP SARVAN) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0089",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI042",
+      "message": "VI-Sem student 24B11AI042 (BODDU SRI LAKSHMI PRASANNA) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0090",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI060",
+      "message": "VI-Sem student 24B11AI060 (CHAPPIDI VENKATA MANINDRA BABU) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0091",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI108",
+      "message": "VI-Sem student 24B11AI108 (GEDELA RAM PRASAD) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0092",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI146",
+      "message": "VI-Sem student 24B11AI146 (JANA AKSHARA HASINI) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0093",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI262",
+      "message": "VI-Sem student 24B11AI262 (MOHAMMED AKMAL KANNA MANGALAM) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0094",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI299",
+      "message": "VI-Sem student 24B11AI299 (NICHENAPUDI RENUKA SRI HASINI) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0095",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_SELECTION",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI319",
+      "message": "VI-Sem student 24B11AI319 (PALIPUDI VENKATA SURYANARAYANA) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0096",
+      "severity": "ERROR",
+      "category": "PROCTOR_MAPPING_CONFLICT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI163",
+      "message": "Conflicting academic proctor for 26B21AI163: Sheet1='G.V.S. Srinivas' vs Sheet2='K. Naga Jyothi'",
+      "source": "IV sem proctoring list_final.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0097",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI001",
+      "message": "Student 25B11AI001 (Atragadda Sasidhar, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0098",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI003",
+      "message": "Student 25B11AI003 (ABBINENI ARADHYA, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0099",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI004",
+      "message": "Student 25B11AI004 (ABHISIKTA JANA, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0100",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI028",
+      "message": "Student 25B11AI028 (ALLAM DHANUSH, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0101",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI030",
+      "message": "Student 25B11AI030 (Bodapati Manikanta Kalki Swaroop, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0102",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI031",
+      "message": "Student 25B11AI031 (ALLU BHANU VENKATA SATYA PAVAN KUMAR, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0103",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI038",
+      "message": "Student 25B11AI038 (Koduri Bhashith Sai Manikanta, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0104",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI044",
+      "message": "Student 25B11AI044 (Aniket Kumar, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0105",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI048",
+      "message": "Student 25B11AI048 (ANISETTI SAGAR PRAJVESH REDDY, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0106",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI050",
+      "message": "Student 25B11AI050 (ANKEM TULASI RAM, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0107",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI055",
+      "message": "Student 25B11AI055 (Anthireddy Sri Sai Mahesh, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0108",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI058",
+      "message": "Student 25B11AI058 (Arabolu Rambabu, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0109",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI065",
+      "message": "Student 25B11AI065 (Gummuluri Gnanendra Venkata Durga Anil, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0110",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI067",
+      "message": "Student 25B11AI067 (ASAR FUZEL BAIG, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0111",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI068",
+      "message": "Student 25B11AI068 (Kshatriya Nayanathara, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0112",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI077",
+      "message": "Student 25B11AI077 (Ayinavilli Divya Prasanna, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0113",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI082",
+      "message": "Student 25B11AI082 (BALJI NITHEESH, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0114",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI086",
+      "message": "Student 25B11AI086 (Bammidi Meghana Maheswari, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0115",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI104",
+      "message": "Student 25B11AI104 (Sonu Kumar, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0116",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI109",
+      "message": "Student 25B11AI109 (Bejjipalli Kishore, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0117",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI112",
+      "message": "Student 25B11AI112 (Bellampudi Sridhar, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0118",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI118",
+      "message": "Student 25B11AI118 (BHASKAR PRABHU KOMMANA, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0119",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI127",
+      "message": "Student 25B11AI127 (Bhupathi Venkata Durga Vara Prasad, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0120",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI134",
+      "message": "Student 25B11AI134 (BOBBA PURNA SURYA RAVI SHEKAR, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0121",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI141",
+      "message": "Student 25B11AI141 (Boddu Sri Manikanta, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0122",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI142",
+      "message": "Student 25B11AI142 (BODIPUDI ADITHYA, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0123",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI143",
+      "message": "Student 25B11AI143 (BOKKA MOHITH SAI, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet2",
+      "details": {}
+    },
+    {
+      "id": "DQ-0124",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI148",
+      "message": "Student 25B11AI148 (Vutukuri Devadhan Kumar, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0125",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI149",
+      "message": "Student 25B11AI149 (BONDADA GEETHIKA, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0126",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI154",
+      "message": "Student 25B11AI154 (Jakkamsetti Sri Rishi Venkata Karthikeya, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0127",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI160",
+      "message": "Student 25B11AI160 (BUDDHA YASWANTHI, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0128",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI169",
+      "message": "Student 25B11AI169 (BYRA CHAITHANYA SAI, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0129",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI170",
+      "message": "Student 25B11AI170 (Byrisetti Dharani Sri, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0130",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI189",
+      "message": "Student 25B11AI189 (CHELIKANI SANJAY, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet2",
+      "details": {}
+    },
+    {
+      "id": "DQ-0131",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI190",
+      "message": "Student 25B11AI190 (Chellaboina Venkata Saivivek, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0132",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI192",
+      "message": "Student 25B11AI192 (Chellu Lakshmi Charan, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0133",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI193",
+      "message": "Student 25B11AI193 (CHENNA RAMA SRIKAR, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0134",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI198",
+      "message": "Student 25B11AI198 (Cheruvu Shishira, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0135",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI205",
+      "message": "Student 25B11AI205 (CHILAKAPATI YOGI, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet2",
+      "details": {}
+    },
+    {
+      "id": "DQ-0136",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI208",
+      "message": "Student 25B11AI208 (Chinni Vaishnavi Sreeya, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0137",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI226",
+      "message": "Student 25B11AI226 (CHITTAJALLU KOUSHIK GOWRI SRINATH, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0138",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI231",
+      "message": "Student 25B11AI231 (Chodagiri Lakshmi Narasimha, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0139",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI233",
+      "message": "Student 25B11AI233 (CHODISETTY YASWANTH BABU, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet2",
+      "details": {}
+    },
+    {
+      "id": "DQ-0140",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI236",
+      "message": "Student 25B11AI236 (Chowdula Jaya Sriram, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0141",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI239",
+      "message": "Student 25B11AI239 (DONGA DIVYA, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0142",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI248",
+      "message": "Student 25B11AI248 (DANGETI AVINASH, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0143",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI253",
+      "message": "Student 25B11AI253 (DARLA CHARAN RAJ, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0144",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI256",
+      "message": "Student 25B11AI256 (MITHLESH SAH, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet2",
+      "details": {}
+    },
+    {
+      "id": "DQ-0145",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI259",
+      "message": "Student 25B11AI259 (Dasari S V V D Swami Charan, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0146",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI264",
+      "message": "Student 25B11AI264 (DEVANAPALLI MAHESWARA SAI DATHU, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0147",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI265",
+      "message": "Student 25B11AI265 (DEVARABHOTLA SURYA SASHANK, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0148",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI278",
+      "message": "Student 25B11AI278 (DULAM VYSHNAV, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0149",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI283",
+      "message": "Student 25B11AI283 (Pendyala Naga Bheema Sai Raj, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0150",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI287",
+      "message": "Student 25B11AI287 (DWARAMPUDI DVNG SANJEEV REDDY, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0151",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI289",
+      "message": "Student 25B11AI289 (EATHA NAGA VENKATA LAKSHMI SUMANA SRI, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0152",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI290",
+      "message": "Student 25B11AI290 (EDALA BHUVANA SRI SAI, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0153",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI296",
+      "message": "Student 25B11AI296 (Eli Pavan, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0154",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI297",
+      "message": "Student 25B11AI297 (Elipe Sushanth Abhinay Das, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0155",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI300",
+      "message": "Student 25B11AI300 (Eswar Venkata Sai Durga Susanth Kotha, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0156",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI302",
+      "message": "Student 25B11AI302 (Gali Manendra Kishore, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0157",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI308",
+      "message": "Student 25B11AI308 (Palishettibhanu Ashok Kumar, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0158",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI315",
+      "message": "Student 25B11AI315 (GANGAM SHIVA REDDY, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0159",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI327",
+      "message": "Student 25B11AI327 (YASWANTH VENKATA MANIKANTA SAI GARAPATI, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0160",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI330",
+      "message": "Student 25B11AI330 (Gatti Krishna Murthy, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0161",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI342",
+      "message": "Student 25B11AI342 (GOBINDA BHANDARI, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0162",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI366",
+      "message": "Student 25B11AI366 (GUDALA HARINI SRI DURGA BHAVANI, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0163",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI368",
+      "message": "Student 25B11AI368 (Guddati Mani Karthik, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0164",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI369",
+      "message": "Student 25B11AI369 (GUDDATI SRAVANI, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0165",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI370",
+      "message": "Student 25B11AI370 (Gude Veera Venkata Ramana, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0166",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI375",
+      "message": "Student 25B11AI375 (Guduri Jashwin Joy, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0167",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI380",
+      "message": "Student 25B11AI380 (GUMMALLA DEEPIKA, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0168",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI382",
+      "message": "Student 25B11AI382 (Guna Siva Rama Swamy, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0169",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI395",
+      "message": "Student 25B11AI395 (GUTHULA JAGAPATHI SAI GANESH NARAYANA, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0170",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI398",
+      "message": "Student 25B11AI398 (GUTTULA HARSHITH RAJKUMAR, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0171",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI409",
+      "message": "Student 25B11AI409 (Indla Nani, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0172",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI411",
+      "message": "Student 25B11AI411 (Injamuri Kirthi, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0173",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI414",
+      "message": "Student 25B11AI414 (Srijoy Tripathy, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0174",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI418",
+      "message": "Student 25B11AI418 (Jami Roshini Sai Deekshitha, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0175",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI421",
+      "message": "Student 25B11AI421 (JANAPAREDDY RAMA LAKSHMI LAVANYA DEEPA, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet2",
+      "details": {}
+    },
+    {
+      "id": "DQ-0176",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI429",
+      "message": "Student 25B11AI429 (JONNADA SIVA SAI SOWJANYA, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0177",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI441",
+      "message": "Student 25B11AI441 (Kaasapu Momitha, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0178",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI443",
+      "message": "Student 25B11AI443 (Sankati Pradeep, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0179",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI444",
+      "message": "Student 25B11AI444 (Kadiyam Satyasai Sanjay Sri Ganesh, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0180",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI450",
+      "message": "Student 25B11AI450 (Yelisetti Veera Venkata Dinesh Tej, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0181",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI451",
+      "message": "Student 25B11AI451 (Kakarla Bhargava Subha Gayatri, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0182",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI452",
+      "message": "Student 25B11AI452 (Kaki Bhavya, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0183",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI456",
+      "message": "Student 25B11AI456 (KALLA JAIDEEP SIDDARTHA, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0184",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI459",
+      "message": "Student 25B11AI459 (KALLU JASWANTH REDDY, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0185",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI462",
+      "message": "Student 25B11AI462 (Kalum Leela Avinash, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0186",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI463",
+      "message": "Student 25B11AI463 (KALUTURI DEEPTHI ABHILASHA, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0187",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI486",
+      "message": "Student 25B11AI486 (Kantamneni Nithn Chowdary, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0188",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI490",
+      "message": "Student 25B11AI490 (Kanuri Subrahmanya Venkata Manikanta Kumar, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0189",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI491",
+      "message": "Student 25B11AI491 (KAPA HEMALATHA, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0190",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI492",
+      "message": "Student 25B11AI492 (Kapeeru Sai Vinay, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0191",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI505",
+      "message": "Student 25B11AI505 (Karri J V S Manikanta, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0192",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI509",
+      "message": "Student 25B11AI509 (Karri Rishitha Varma, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0193",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI513",
+      "message": "Student 25B11AI513 (Gundabolu Naga Satish Kumar, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0194",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI517",
+      "message": "Student 25B11AI517 (Singam Karthik, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0195",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI519",
+      "message": "Student 25B11AI519 (KATIPALLI SANTHOSHIKA, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0196",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI521",
+      "message": "Student 25B11AI521 (Katta Devi Satya Mani Teja, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0197",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI527",
+      "message": "Student 25B11AI527 (Busala Harika, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0198",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI541",
+      "message": "Student 25B11AI541 (KOKKERA BHAGYA SRILEKHA, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0199",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI543",
+      "message": "Student 25B11AI543 (KOTHOLLA GUNA SHEKHAR, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet2",
+      "details": {}
+    },
+    {
+      "id": "DQ-0200",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI550",
+      "message": "Student 25B11AI550 (Kolluri Rahul Chandra, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0201",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI554",
+      "message": "Student 25B11AI554 (Komarthi Uday Dhanraj, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0202",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI555",
+      "message": "Student 25B11AI555 (Kommana Dronam Raju, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0203",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI558",
+      "message": "Student 25B11AI558 (Kona Lalithendra, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0204",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI561",
+      "message": "Student 25B11AI561 (KONALA MEHER SIVA SATISH REDDY, Sem IV) has no academic proctor assigned (has Microsoft proctor: D.Priyanth)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0205",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI565",
+      "message": "Student 25B11AI565 (KONDEPATI ANJANEYA NAGA SURYA SRI, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0206",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI567",
+      "message": "Student 25B11AI567 (KOPALLE VEDAVATI SARANYA, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0207",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI571",
+      "message": "Student 25B11AI571 (Korada Karthik, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0208",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI572",
+      "message": "Student 25B11AI572 (KORADA MOHITH, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0209",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI574",
+      "message": "Student 25B11AI574 (KORIPELLA RAMA SAMHITHA, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0210",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI590",
+      "message": "Student 25B11AI590 (KOTHURU VIJAYA SRI, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet2",
+      "details": {}
+    },
+    {
+      "id": "DQ-0211",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI593",
+      "message": "Student 25B11AI593 (KOTTU NAGENDRA KUMAR, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0212",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI596",
+      "message": "Student 25B11AI596 (KOVVURI RAMA SUPRITHA, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0213",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI597",
+      "message": "Student 25B11AI597 (KOVVURI VAMSI ADI SRI PHANINDRA REDDY, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0214",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI605",
+      "message": "Student 25B11AI605 (Koyya Manesh Kumar, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0215",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI621",
+      "message": "Student 25B11AI621 (KURMADASU VAISHNAVI, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0216",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI627",
+      "message": "Student 25B11AI627 (LAKAMSANI SAI SRI SUMANTH, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0217",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI631",
+      "message": "Student 25B11AI631 (Vasireddy Lakshmi Sai, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0218",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI641",
+      "message": "Student 25B11AI641 (Moturi Vyshnavi Amulya, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0219",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI645",
+      "message": "Student 25B11AI645 (MADABATHULA MOUNIKA, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0220",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI654",
+      "message": "Student 25B11AI654 (MADDU VENKATA SATYA SREE YASWANTH, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0221",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI664",
+      "message": "Student 25B11AI664 (MAHADASU PRAVEEN, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0222",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI665",
+      "message": "Student 25B11AI665 (MAHAMKALI SRI SURYA RAKESH, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0223",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI680",
+      "message": "Student 25B11AI680 (MAMIDANNA ADITYA RISHI, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0224",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI682",
+      "message": "Student 25B11AI682 (Mamidi Samuel Kumar, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0225",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI683",
+      "message": "Student 25B11AI683 (MAMIDI VEERABABU, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0226",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI692",
+      "message": "Student 25B11AI692 (MANDADI NIKHIL KUMAR, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0227",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI693",
+      "message": "Student 25B11AI693 (MANDALA VISHNU SAI, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0228",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI700",
+      "message": "Student 25B11AI700 (MARADAPUDI HEMITH GOWTHAM, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0229",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI703",
+      "message": "Student 25B11AI703 (MARAPATLA SUMANTH RAJU, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0230",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI711",
+      "message": "Student 25B11AI711 (MARUMENU JOY ELISHA, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0231",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI718",
+      "message": "Student 25B11AI718 (MATTAPALLI YUVARAJ, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0232",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI721",
+      "message": "Student 25B11AI721 (MATTAPARTHI JASWITHA, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0233",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI724",
+      "message": "Student 25B11AI724 (MD IMRAN, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0234",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI738",
+      "message": "Student 25B11AI738 (MIDDE VALLI PADMASRI, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet2",
+      "details": {}
+    },
+    {
+      "id": "DQ-0235",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI740",
+      "message": "Student 25B11AI740 (Mirapa Prem Chandu, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0236",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI744",
+      "message": "Student 25B11AI744 (Mittapalli Vivek, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0237",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI760",
+      "message": "Student 25B11AI760 (MOVVA PRAGNA SRI, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0238",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI761",
+      "message": "Student 25B11AI761 (MRINMOY DE, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0239",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI762",
+      "message": "Student 25B11AI762 (MUCHAKARLA SURYA SRI CHANDRA, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0240",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI766",
+      "message": "Student 25B11AI766 (MUDDALA KASI VISWANADH, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0241",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI777",
+      "message": "Student 25B11AI777 (Munnangi Sai Koushik Reddy, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0242",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI779",
+      "message": "Student 25B11AI779 (Murugu Amrutha Varshini, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0243",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI783",
+      "message": "Student 25B11AI783 (MUTYALA LOHITH, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0244",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI789",
+      "message": "Student 25B11AI789 (NAKKA GANGA VARDHAN, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0245",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI790",
+      "message": "Student 25B11AI790 (Nabhodoy Debnath, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0246",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI797",
+      "message": "Student 25B11AI797 (NAKKA BHARATHI, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0247",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI801",
+      "message": "Student 25B11AI801 (NAKKA TARUN VEERA PRASAD, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0248",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI817",
+      "message": "Student 25B11AI817 (NAMBURI SRAVYA, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0249",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI819",
+      "message": "Student 25B11AI819 (NANDIKI KARUNAKAR, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0250",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI826",
+      "message": "Student 25B11AI826 (Gedala Narendra, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0251",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI830",
+      "message": "Student 25B11AI830 (NATTE KARTHIK GANESH VARMA, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0252",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI832",
+      "message": "Student 25B11AI832 (NAYUDU HARI PRASAD, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0253",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI838",
+      "message": "Student 25B11AI838 (NEERUKONDA SURYA KIRAN, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0254",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI842",
+      "message": "Student 25B11AI842 (NELAPOGULA SATYA NAGA PAVAN, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0255",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI852",
+      "message": "Student 25B11AI852 (NIRMAL BASKE, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0256",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI858",
+      "message": "Student 25B11AI858 (OMPOLU SAI KRISHNA, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0257",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI864",
+      "message": "Student 25B11AI864 (PABBINEEDI SURYA BALAJI, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0258",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI865",
+      "message": "Student 25B11AI865 (PABOLU SRI VISWANADHAM, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0259",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI867",
+      "message": "Student 25B11AI867 (PACHIPALA V V S S G SRI KAILASH, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0260",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI870",
+      "message": "Student 25B11AI870 (PADIGAPATI VENKATA KARTHIK REDDY, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0261",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI872",
+      "message": "Student 25B11AI872 (PADYALA HEMANTH KUMAR, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0262",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI903",
+      "message": "Student 25B11AI903 (PARWATI KUMARI, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0263",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI909",
+      "message": "Student 25B11AI909 (PASUPULETI SATHAKSHI, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0264",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI918",
+      "message": "Student 25B11AI918 (CHILAKAMARTHI PAVANA RAJA SRI, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0265",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI920",
+      "message": "Student 25B11AI920 (PEDAPATI LEELA VENKATA MACHARA RAO, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0266",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI932",
+      "message": "Student 25B11AI932 (PENDYALA NAVYA SRI, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0267",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI935",
+      "message": "Student 25B11AI935 (PENKE HARI BABU, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0268",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI939",
+      "message": "Student 25B11AI939 (PENUGANTI LIKHITHA SRIJA, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0269",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI942",
+      "message": "Student 25B11AI942 (BIKASH KUMAR SAH, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0270",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI945",
+      "message": "Student 25B11AI945 (PERABATTULA VAMSI PHANI SAI, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr. Nitta Rahul Pal)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0271",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI947",
+      "message": "Student 25B11AI947 (PETTUM ASHOK, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet2",
+      "details": {}
+    },
+    {
+      "id": "DQ-0272",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI948",
+      "message": "Student 25B11AI948 (PEYYALA MOULYA SRI, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0273",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI955",
+      "message": "Student 25B11AI955 (PILLI LOKESH, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0274",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI963",
+      "message": "Student 25B11AI963 (PITHANI BHARATH MAHESH, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0275",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI964",
+      "message": "Student 25B11AI964 (PITHANI VENKATA SARANYA, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr.M.Venkatesh)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0276",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI967",
+      "message": "Student 25B11AI967 (PODILA ATCHUTHA PRASANNA SRI RAM CHARAN, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr.M.Venkatesh)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0277",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI980",
+      "message": "Student 25B11AI980 (PRASADHULA ANUSHKA, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0278",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI982",
+      "message": "Student 25B11AI982 (TALAGADADEEVI HARIKA, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0279",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI988",
+      "message": "Student 25B11AI988 (PULICHARLA CHANDRA VENKATA KRISHNA REDDY, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0280",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AI989",
+      "message": "Student 25B11AI989 (PULIME SIVAGANESH, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0281",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIA02",
+      "message": "Student 25B11AIA02 (RAJABOYINA SATYANARAYANA, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0282",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIA19",
+      "message": "Student 25B11AIA19 (RAVVA LENIN RAM, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0283",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIA20",
+      "message": "Student 25B11AIA20 (RAYAPALLI INDIRA, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr.M.Venkatesh)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0284",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIA21",
+      "message": "Student 25B11AIA21 (RAYAPATI ASHRITHA SIVAPANI, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr.M.Venkatesh)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0285",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIA23",
+      "message": "Student 25B11AIA23 (RAYAPATI TEJA, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0286",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIA26",
+      "message": "Student 25B11AIA26 (REDDEM VIRAAJ REDDY, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr.M.Venkatesh)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0287",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIA31",
+      "message": "Student 25B11AIA31 (RELANGI JAYASRI AKHIL, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0288",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIA32",
+      "message": "Student 25B11AIA32 (RELLI NAGA LAKSHMI, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr.M.Venkatesh)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0289",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIA40",
+      "message": "Student 25B11AIA40 (ROUTHU JASHNAVI BALA, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0290",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIA46",
+      "message": "Student 25B11AIA46 (SACHIN KUMAR MAHTO, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0291",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIA49",
+      "message": "Student 25B11AIA49 (SAGAR SAMANTA, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0292",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIA52",
+      "message": "Student 25B11AIA52 (SAI TEJA MALLEMPUDI, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0293",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIA55",
+      "message": "Student 25B11AIA55 (SAKALA SRI VENKATA GAYATHRI, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr.M.Venkatesh)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0294",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIA61",
+      "message": "Student 25B11AIA61 (SALADI RUPA SRI LAKSHMI, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr.M.Venkatesh)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0295",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIA62",
+      "message": "Student 25B11AIA62 (SALUNKHE ANUSHKA JITENDRA KUMAR, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr.M.Venkatesh)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0296",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIA76",
+      "message": "Student 25B11AIA76 (SATHULURI ROHIT, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0297",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIA78",
+      "message": "Student 25B11AIA78 (SATYA SAI RAGHUVEER BOBBILI, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr.M.Venkatesh)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0298",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIB08",
+      "message": "Student 25B11AIB08 (SHAIK SHAMA, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0299",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIB19",
+      "message": "Student 25B11AIB19 (SHRUTI MEDHA MISHRA, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0300",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIB22",
+      "message": "Student 25B11AIB22 (SINGAMPALLI JASWANTH, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0301",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIB25",
+      "message": "Student 25B11AIB25 (SINKI SUMAN, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr.M.Venkatesh)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0302",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIB30",
+      "message": "Student 25B11AIB30 (SNEHA KUMARI, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr.M.Venkatesh)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0303",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIB39",
+      "message": "Student 25B11AIB39 (SRI HAMSITH POLINA, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr.M.Venkatesh)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0304",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIB41",
+      "message": "Student 25B11AIB41 (YELISETTI SRI VENKATA TEJA, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0305",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIB42",
+      "message": "Student 25B11AIB42 (SRI VICTORIA ANNAMDEVULA, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0306",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIB45",
+      "message": "Student 25B11AIB45 (SRISAILAPU S V MANIKANTH, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0307",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIB49",
+      "message": "Student 25B11AIB49 (SUKHENDU MANDAL, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0308",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIB53",
+      "message": "Student 25B11AIB53 (SURYA SARKAR, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0309",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIB55",
+      "message": "Student 25B11AIB55 (SUSRITI DAS, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr.M.Venkatesh)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0310",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIB56",
+      "message": "Student 25B11AIB56 (SWAMI SAHASRA, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0311",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIB60",
+      "message": "Student 25B11AIB60 (SAILA HARSHITH, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0312",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIB64",
+      "message": "Student 25B11AIB64 (TADI ROOPESH, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr.M.Venkatesh)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0313",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIB65",
+      "message": "Student 25B11AIB65 (TADI GAYATHRI SRI SAI VENKATA SUJA, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr.M.Venkatesh)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0314",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIB67",
+      "message": "Student 25B11AIB67 (TADISETTI NAVEENA VENKATA SAI SRI LAKSHMI, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr.M.Venkatesh)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0315",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIB82",
+      "message": "Student 25B11AIB82 (TEKI YASHWANTH KUMAR, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr.M.Venkatesh)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0316",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIB89",
+      "message": "Student 25B11AIB89 (TETALI RAMA SATYANARAYANA REDDY, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr.M.Venkatesh)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0317",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIB92",
+      "message": "Student 25B11AIB92 (THALAMSETTI ARAVINDH, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0318",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIC12",
+      "message": "Student 25B11AIC12 (TUMMALAPALLI PRAVEEN, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0319",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIC13",
+      "message": "Student 25B11AIC13 (THUMMEDA NAGA SAI GANESH RAJU, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr.M.Venkatesh)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0320",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIC15",
+      "message": "Student 25B11AIC15 (TUMULA BHARGAVI, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0321",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIC17",
+      "message": "Student 25B11AIC17 (TUTTA MOKSHITH AKHIL SAI, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0322",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIC20",
+      "message": "Student 25B11AIC20 (UDDAMDAM POORNA CHANDRA MANIKANTA, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0323",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIC26",
+      "message": "Student 25B11AIC26 (UPPADA PRANAY VENKATESH, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr.M.Venkatesh)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0324",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIC29",
+      "message": "Student 25B11AIC29 (VANAMADI RAMA VENKATA PAVAN, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0325",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIC45",
+      "message": "Student 25B11AIC45 (VARANASI HARISH, Sem IV) has no academic proctor assigned (has Google Cloud proctor: Katakam Aswithprem)",
+      "source": "2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Google Cloud",
+      "details": {}
+    },
+    {
+      "id": "DQ-0326",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIC51",
+      "message": "Student 25B11AIC51 (VASAMSETTI KARTHIK SRI SATYA CHARAN, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0327",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIC54",
+      "message": "Student 25B11AIC54 (VATTIKUTI DEEKSHITHA, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0328",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIC55",
+      "message": "Student 25B11AIC55 (VECHALAPU GANUSAI, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0329",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIC60",
+      "message": "Student 25B11AIC60 (VEERAMACHANENI NIHARIKA, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr.M.Venkatesh)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0330",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIC62",
+      "message": "Student 25B11AIC62 (VEESAM VEERA VENKATA DHANUMJAY, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0331",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIC69",
+      "message": "Student 25B11AIC69 (VEMPATAPU SATYA DURGESH SAI CHARAN TEJA, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0332",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIC72",
+      "message": "Student 25B11AIC72 (VENGALAPATHI SRI VINAY SUSHANTH, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0333",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIC78",
+      "message": "Student 25B11AIC78 (VIRAJASMITHA PATCHIGOLLA, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr.M.Venkatesh)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0334",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIC82",
+      "message": "Student 25B11AIC82 (DANGETI VEERA VENKATA SAI SAMPATH, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0335",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIC96",
+      "message": "Student 25B11AIC96 (YARRAMSETTI MANIKANTA, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0336",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AIC98",
+      "message": "Student 25B11AIC98 (YEDLA SAI PRANIKSHA, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr.M.Venkatesh)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0337",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AID00",
+      "message": "Student 25B11AID00 (YELISETTI UMA PRAVALLIKA PHANI SREE, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr.M.Venkatesh)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0338",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AID06",
+      "message": "Student 25B11AID06 (YERUBANDI PRATYUSHA, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0339",
+      "severity": "WARNING",
+      "category": "UNMAPPED_ACADEMIC_PROCTOR",
+      "entityType": "STUDENT",
+      "entityId": "25B11AID11",
+      "message": "Student 25B11AID11 (SAI KRISHNA SANDILYA YELESWARAPU, Sem IV) has no academic proctor assigned (has Microsoft proctor: Dr.M.Venkatesh)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), 2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx/Microsoft",
+      "details": {}
+    },
+    {
+      "id": "DQ-0340",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AID13",
+      "message": "Student 25B11AID13 (DUDA TIRUMALA SRINIVAS, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0341",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B11AID14",
+      "message": "Student 25B11AID14 (GATTAM REVANTH KUMAR, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0342",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI006",
+      "message": "Student 26B21AI006 (ANDALURI YASWANTH VIGHNESH, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0343",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI009",
+      "message": "Student 26B21AI009 (BADUGU GOPI PAVANKUMAR, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0344",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI024",
+      "message": "Student 26B21AI024 (CHEJARLA MANOJ KUMAR, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0345",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI034",
+      "message": "Student 26B21AI034 (GEDDAM DISHANTH ESWAR SHANMUKH, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0346",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI042",
+      "message": "Student 26B21AI042 (PENKE NAGASURYA, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0347",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI050",
+      "message": "Student 26B21AI050 (KAMATHAM SRI BHARGAVI, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0348",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI053",
+      "message": "Student 26B21AI053 (PATHI HARSHITH KUMAR, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0349",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI057",
+      "message": "Student 26B21AI057 (KORASIKHA TARUN KUMAR, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0350",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI061",
+      "message": "Student 26B21AI061 (KUPPALA PAVANI PRIYA, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0351",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI062",
+      "message": "Student 26B21AI062 (KURUBA PAVAN, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0352",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI071",
+      "message": "Student 26B21AI071 (SURISETTI THIRUMALA NAGA VEERA GANESH, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0353",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI076",
+      "message": "Student 26B21AI076 (MUTYALA NAVYA SANTHOSHINI, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0354",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI081",
+      "message": "Student 26B21AI081 (NAGIREDDY SWATHI VENKATA ALEKHYA, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0355",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI088",
+      "message": "Student 26B21AI088 (PUJARI SUDHARSHAN, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0356",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI095",
+      "message": "Student 26B21AI095 (PILLA HEMANTH GANESH, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0357",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI100",
+      "message": "Student 26B21AI100 (TALLABHATTU PRASANTHI, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0358",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI110",
+      "message": "Student 26B21AI110 (BOBBADI SIVA KUMAR, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0359",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI112",
+      "message": "Student 26B21AI112 (VALLURI SAI SREE NAVYA, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0360",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI113",
+      "message": "Student 26B21AI113 (Vanamadi Sowmya, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet2",
+      "details": {}
+    },
+    {
+      "id": "DQ-0361",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI114",
+      "message": "Student 26B21AI114 (VANAPARTHI SAI SIVA, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0362",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI115",
+      "message": "Student 26B21AI115 (Vegulla Satya Sri Yoshwitha, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet2",
+      "details": {}
+    },
+    {
+      "id": "DQ-0363",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI118",
+      "message": "Student 26B21AI118 (YARRAMSETTI VENKATA DURGA, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0364",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI127",
+      "message": "Student 26B21AI127 (KOLAPARTHY SAI ADITYA, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0365",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI129",
+      "message": "Student 26B21AI129 (CHIKKALA SAILAJA, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0366",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI133",
+      "message": "Student 26B21AI133 (Jujjavarapu roja, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet2",
+      "details": {}
+    },
+    {
+      "id": "DQ-0367",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI136",
+      "message": "Student 26B21AI136 (ANJURI RAVI SRI KUMAR, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0368",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI137",
+      "message": "Student 26B21AI137 (KATTA TEJESHWAR, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet2",
+      "details": {}
+    },
+    {
+      "id": "DQ-0369",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI138",
+      "message": "Student 26B21AI138 (KANAKA SRINIVAS, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0370",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI142",
+      "message": "Student 26B21AI142 (SEERAM VEERAVENKATA SATYA NARASIMHA NAVEEN, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0371",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI151",
+      "message": "Student 26B21AI151 (VELNATI SATYA SAI, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0372",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI155",
+      "message": "Student 26B21AI155 (VELPURI VIJAY KUMAR, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0373",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI163",
+      "message": "Student 26B21AI163 (SANUMURI CHARAN, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1, IV sem proctoring list_final.xlsx/Sheet2",
+      "details": {}
+    },
+    {
+      "id": "DQ-0374",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI165",
+      "message": "Student 26B21AI165 (MOHAMMAD IRFAN, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0375",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI166",
+      "message": "Student 26B21AI166 (ADIGARLA HEMANTH, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0376",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B21AI167",
+      "message": "Student 26B21AI167 (MANDELA MAHITHA, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0377",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B61AI001",
+      "message": "Student 26B61AI001 (Sadhanala varun teja, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0378",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "26B61AI003",
+      "message": "Student 26B61AI003 (PALLA SUHASINI, Sem IV) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "IV sem proctoring list_final.xlsx/Sheet1",
+      "details": {}
+    },
+    {
+      "id": "DQ-0379",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI171",
+      "message": "Student 24B11AI171 (KARRI MANI ARAVIND, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0380",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI250",
+      "message": "Student 24B11AI250 (MARNI SRAVYA DURGA, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0381",
+      "severity": "WARNING",
+      "category": "INVALID_CONTACT",
+      "entityType": "STAFF",
+      "entityId": "1003",
+      "message": "Staff DR. RAJA SEKHAR REDDY P (1003) has missing or non-10-digit mobile: ''",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(AIML)",
+      "details": {}
+    },
+    {
+      "id": "DQ-0382",
+      "severity": "WARNING",
+      "category": "INVALID_CONTACT",
+      "entityType": "STAFF",
+      "entityId": "21011",
+      "message": "Staff SURENDAR C (21011) has missing or non-10-digit mobile: ''",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS)",
+      "details": {}
+    },
+    {
+      "id": "DQ-0383",
+      "severity": "WARNING",
+      "category": "INVALID_CONTACT",
+      "entityType": "STAFF",
+      "entityId": "21012",
+      "message": "Staff GARIMELLA EASWER CHOWDARY (21012) has missing or non-10-digit mobile: ''",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS)",
+      "details": {}
+    },
+    {
+      "id": "DQ-0384",
+      "severity": "WARNING",
+      "category": "INVALID_CONTACT",
+      "entityType": "STAFF",
+      "entityId": "21013",
+      "message": "Staff MORA VEERANJANEYA REDDY (21013) has missing or non-10-digit mobile: ''",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS)",
+      "details": {}
+    },
+    {
+      "id": "DQ-0385",
+      "severity": "WARNING",
+      "category": "INVALID_CONTACT",
+      "entityType": "STAFF",
+      "entityId": "21014",
+      "message": "Staff AKIL THANGAVEL (21014) has missing or non-10-digit mobile: ''",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS)",
+      "details": {}
+    },
+    {
+      "id": "DQ-0386",
+      "severity": "WARNING",
+      "category": "INVALID_CONTACT",
+      "entityType": "STAFF",
+      "entityId": "5054",
+      "message": "Staff BULUSU KAMESWARA SARMA (5054) has missing or non-10-digit mobile: ''",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(AIML)",
+      "details": {}
+    },
+    {
+      "id": "DQ-0387",
+      "severity": "WARNING",
+      "category": "INVALID_CONTACT",
+      "entityType": "STAFF",
+      "entityId": "6697",
+      "message": "Staff DASARI SEKHAR (6697) has missing or non-10-digit mobile: ''",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(AIML), AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "details": {}
+    },
+    {
+      "id": "DQ-0388",
+      "severity": "WARNING",
+      "category": "INVALID_CONTACT",
+      "entityType": "STAFF",
+      "entityId": "6721",
+      "message": "Staff YADLAPALLI MANIKANTA VENKATA SAI (6721) has missing or non-10-digit mobile: ''",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(AIML), AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "details": {}
+    },
+    {
+      "id": "DQ-0389",
+      "severity": "WARNING",
+      "category": "INVALID_CONTACT",
+      "entityType": "STAFF",
+      "entityId": "6840",
+      "message": "Staff P DURGA RAJA CHOUDHURI (6840) has missing or non-10-digit mobile: ''",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(AIML), AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "details": {}
+    },
+    {
+      "id": "DQ-0390",
+      "severity": "WARNING",
+      "category": "INVALID_CONTACT",
+      "entityType": "STAFF",
+      "entityId": "6847",
+      "message": "Staff EEDA VAMSI (6847) has missing or non-10-digit mobile: ''",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(AIML), AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "details": {}
+    },
+    {
+      "id": "DQ-0391",
+      "severity": "WARNING",
+      "category": "INVALID_CONTACT",
+      "entityType": "STAFF",
+      "entityId": "6974",
+      "message": "Staff SATYAVADA S LAKSHMI SRI HARINI (6974) has missing or non-10-digit mobile: ''",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(AIML), AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "details": {}
+    },
+    {
+      "id": "DQ-0392",
+      "severity": "WARNING",
+      "category": "INVALID_CONTACT",
+      "entityType": "STAFF",
+      "entityId": "7029",
+      "message": "Staff CHEERAM VEERA VENKATA DURGA MAHESH (7029) has missing or non-10-digit mobile: ''",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(AIML), AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "details": {}
+    },
+    {
+      "id": "DQ-0393",
+      "severity": "INFO",
+      "category": "UNMATCHED_FACULTY_EMPID",
+      "entityType": "STAFF",
+      "entityId": "EXT-BKAMESWARASARMA",
+      "message": "Staff 'B. Kameswara Sarma' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
+      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "details": {}
+    },
+    {
+      "id": "DQ-0394",
+      "severity": "INFO",
+      "category": "UNMATCHED_FACULTY_EMPID",
+      "entityType": "STAFF",
+      "entityId": "EXT-CHAITANYAM",
+      "message": "Staff 'Chaitanya M' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
+      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "details": {}
+    },
+    {
+      "id": "DQ-0395",
+      "severity": "INFO",
+      "category": "UNMATCHED_FACULTY_EMPID",
+      "entityType": "STAFF",
+      "entityId": "EXT-CHMANIKANTA",
+      "message": "Staff 'CH.Manikanta' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
+      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "details": {}
+    },
+    {
+      "id": "DQ-0396",
+      "severity": "INFO",
+      "category": "UNMATCHED_FACULTY_EMPID",
+      "entityType": "STAFF",
+      "entityId": "EXT-EEDAVAMSI",
+      "message": "Staff 'E. Vamsi' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
+      "source": "AIML_IVSEM_TIMETABLE_07-12-26.xlsx/CA-TT3",
+      "details": {}
+    },
+    {
+      "id": "DQ-0397",
+      "severity": "INFO",
+      "category": "UNMATCHED_FACULTY_EMPID",
+      "entityType": "STAFF",
+      "entityId": "EXT-GPRUDHVI",
+      "message": "Staff 'G. Prudhvi' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
+      "source": "AIML_IVSEM_TIMETABLE_07-12-26.xlsx/CA-TT7(THUB)",
+      "details": {}
+    },
+    {
+      "id": "DQ-0398",
+      "severity": "INFO",
+      "category": "UNMATCHED_FACULTY_EMPID",
+      "entityType": "STAFF",
+      "entityId": "EXT-GVSKIRANKUMAR",
+      "message": "Staff 'GVS Kiran Kumar' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
+      "source": "AIML_IVSEM_TIMETABLE_07-12-26.xlsx/CA-TT8(SI)",
+      "details": {}
+    },
+    {
+      "id": "DQ-0399",
+      "severity": "INFO",
+      "category": "UNMATCHED_FACULTY_EMPID",
+      "entityType": "STAFF",
+      "entityId": "EXT-KABILESHR",
+      "message": "Staff 'Kabilesh R' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
+      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "details": {}
+    },
+    {
+      "id": "DQ-0400",
+      "severity": "INFO",
+      "category": "UNMATCHED_FACULTY_EMPID",
+      "entityType": "STAFF",
+      "entityId": "EXT-PANDU",
+      "message": "Staff 'Pandu' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
+      "source": "AIML_IVSEM_TIMETABLE_07-12-26.xlsx/III-TT11(GOOGLE)",
+      "details": {}
+    },
+    {
+      "id": "DQ-0401",
+      "severity": "INFO",
+      "category": "UNMATCHED_FACULTY_EMPID",
+      "entityType": "STAFF",
+      "entityId": "EXT-PRAJASEKHARREDDY",
+      "message": "Staff 'Dr. P. Raja Sekhar Reddy' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
+      "source": "AIML_IVSEM_TIMETABLE_07-12-26.xlsx/CA-TT4",
+      "details": {}
+    },
+    {
+      "id": "DQ-0402",
+      "severity": "INFO",
+      "category": "UNMATCHED_FACULTY_EMPID",
+      "entityType": "STAFF",
+      "entityId": "EXT-PVIJAYKUMAR",
+      "message": "Staff 'P. Vijay Kumar' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
+      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "details": {}
+    },
+    {
+      "id": "DQ-0403",
+      "severity": "INFO",
+      "category": "UNMATCHED_FACULTY_EMPID",
+      "entityType": "STAFF",
+      "entityId": "EXT-RAMYASRI",
+      "message": "Staff 'Ramya Sri' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
+      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "details": {}
+    },
+    {
+      "id": "DQ-0404",
+      "severity": "INFO",
+      "category": "UNMATCHED_FACULTY_EMPID",
+      "entityType": "STAFF",
+      "entityId": "EXT-STEJESWARIREDDY",
+      "message": "Staff 'S. Tejeswari Reddy' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
+      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "details": {}
+    }
+  ]
+}

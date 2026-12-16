@@ -1,0 +1,991 @@
+[
+  {
+    "semester": "III (Historical Odd Sem)",
+    "courseCode": "",
+    "courseTitle": "Data Mining-2 0 1 3",
+    "credits": "3.0",
+    "assignments": [
+      {
+        "colIndex": 9,
+        "facultyRaw": "SHREYA PRABALITHA",
+        "facultyId": "6894"
+      },
+      {
+        "colIndex": 10,
+        "facultyRaw": "MERSY JASPER",
+        "facultyId": "6168"
+      },
+      {
+        "colIndex": 11,
+        "facultyRaw": "S.NAGENDRA",
+        "facultyId": "5647"
+      },
+      {
+        "colIndex": 12,
+        "facultyRaw": "A.SOPHIA",
+        "facultyId": "6132"
+      },
+      {
+        "colIndex": 13,
+        "facultyRaw": "REDROWTHU PREETHI",
+        "facultyId": "6948"
+      },
+      {
+        "colIndex": 14,
+        "facultyRaw": "GREESHMA",
+        "facultyId": "6892"
+      },
+      {
+        "colIndex": 15,
+        "facultyRaw": "S.NAGENDRA",
+        "facultyId": "5647"
+      },
+      {
+        "colIndex": 16,
+        "facultyRaw": "CH.RAMYA",
+        "facultyId": "6586"
+      },
+      {
+        "colIndex": 17,
+        "facultyRaw": "ASHWITH PREM",
+        "facultyId": "6943"
+      },
+      {
+        "colIndex": 18,
+        "facultyRaw": "MERSY JASPER",
+        "facultyId": "6168"
+      },
+      {
+        "colIndex": 19,
+        "facultyRaw": "GREESHMA",
+        "facultyId": "6892"
+      },
+      {
+        "colIndex": 20,
+        "facultyRaw": "ASHWITH PREM",
+        "facultyId": "6943"
+      },
+      {
+        "colIndex": 21,
+        "facultyRaw": "CH.RAMYA",
+        "facultyId": "6586"
+      },
+      {
+        "colIndex": 22,
+        "facultyRaw": "SHREYA PRABALITHA",
+        "facultyId": "6894"
+      },
+      {
+        "colIndex": 23,
+        "facultyRaw": "N.DIVYASRI",
+        "facultyId": "6899"
+      },
+      {
+        "colIndex": 24,
+        "facultyRaw": "REDROWTHU PREETHI",
+        "facultyId": "6948"
+      },
+      {
+        "colIndex": 25,
+        "facultyRaw": "A.SOPHIA",
+        "facultyId": "6132"
+      },
+      {
+        "colIndex": 26,
+        "facultyRaw": "B.MANIKYALA RAO",
+        "facultyId": "2209"
+      },
+      {
+        "colIndex": 27,
+        "facultyRaw": "Dr.K NAGA BHARGAVI",
+        "facultyId": "1330"
+      },
+      {
+        "colIndex": 28,
+        "facultyRaw": "N.DIVYASRI",
+        "facultyId": "6899"
+      },
+      {
+        "colIndex": 29,
+        "facultyRaw": "V SHALIM TEJA",
+        "facultyId": "6905"
+      },
+      {
+        "colIndex": 30,
+        "facultyRaw": "V SHALIM TEJA",
+        "facultyId": "6905"
+      },
+      {
+        "colIndex": 31,
+        "facultyRaw": "V SHALIM TEJA",
+        "facultyId": "6905"
+      }
+    ]
+  },
+  {
+    "semester": "III (Historical Odd Sem)",
+    "courseCode": "",
+    "courseTitle": "Java Programming-2 0 2 4",
+    "credits": "4.0",
+    "assignments": [
+      {
+        "colIndex": 9,
+        "facultyRaw": "Dr.D VEERASWAMY",
+        "facultyId": "6043"
+      },
+      {
+        "colIndex": 10,
+        "facultyRaw": "TANMAY MAHALAKSHMI",
+        "facultyId": "7069"
+      },
+      {
+        "colIndex": 11,
+        "facultyRaw": "GOWARISRILAKSHMI",
+        "facultyId": "5990"
+      },
+      {
+        "colIndex": 12,
+        "facultyRaw": "K.RANI",
+        "facultyId": "6932"
+      },
+      {
+        "colIndex": 13,
+        "facultyRaw": "Dr.M VENKATESH",
+        "facultyId": "4891"
+      },
+      {
+        "colIndex": 14,
+        "facultyRaw": "TANMAY MAHALAKSHMI",
+        "facultyId": "7069"
+      },
+      {
+        "colIndex": 15,
+        "facultyRaw": "SHYMALA KALYANI",
+        "facultyId": "6458"
+      },
+      {
+        "colIndex": 16,
+        "facultyRaw": "T.SRINIVASULU",
+        "facultyId": "3945"
+      },
+      {
+        "colIndex": 17,
+        "facultyRaw": "G.SRAVANI",
+        "facultyId": "6922"
+      },
+      {
+        "colIndex": 18,
+        "facultyRaw": "T.VIJAYLAKSHMI",
+        "facultyId": "6792"
+      },
+      {
+        "colIndex": 19,
+        "facultyRaw": "Dr.VAMSI KRISHNA",
+        "facultyId": "5038"
+      },
+      {
+        "colIndex": 20,
+        "facultyRaw": "Dr.M VENKATESH",
+        "facultyId": "4891"
+      },
+      {
+        "colIndex": 21,
+        "facultyRaw": "NARASAMBA",
+        "facultyId": "5249"
+      },
+      {
+        "colIndex": 22,
+        "facultyRaw": "G.SRAVANI",
+        "facultyId": "6922"
+      },
+      {
+        "colIndex": 23,
+        "facultyRaw": "T.VIJAYLAKSHMI",
+        "facultyId": "6792"
+      },
+      {
+        "colIndex": 24,
+        "facultyRaw": "K.RANI",
+        "facultyId": "6932"
+      },
+      {
+        "colIndex": 25,
+        "facultyRaw": "Dr.VAMSI KRISHNA",
+        "facultyId": "5038"
+      },
+      {
+        "colIndex": 26,
+        "facultyRaw": "SHYMALA KALYANI",
+        "facultyId": "6458"
+      },
+      {
+        "colIndex": 27,
+        "facultyRaw": "GOWARISRILAKSHMI",
+        "facultyId": "5990"
+      },
+      {
+        "colIndex": 28,
+        "facultyRaw": "APPALAKONDA",
+        "facultyId": "5222"
+      },
+      {
+        "colIndex": 31,
+        "facultyRaw": "APPALAKONDA",
+        "facultyId": "5222"
+      }
+    ]
+  },
+  {
+    "semester": "III (Historical Odd Sem)",
+    "courseCode": "",
+    "courseTitle": "Operating Systems- 2 0 1 3",
+    "credits": "3.0",
+    "assignments": [
+      {
+        "colIndex": 9,
+        "facultyRaw": "Dr.RAMAKRISHNA REDDY",
+        "facultyId": "6233"
+      },
+      {
+        "colIndex": 10,
+        "facultyRaw": "P.LAKSHMI KANTHAM",
+        "facultyId": "6897"
+      },
+      {
+        "colIndex": 11,
+        "facultyRaw": "NAGA RAJANI",
+        "facultyId": "6140"
+      },
+      {
+        "colIndex": 12,
+        "facultyRaw": "N.NALINI KRUPA",
+        "facultyId": "7092"
+      },
+      {
+        "colIndex": 13,
+        "facultyRaw": "SUDHEER",
+        "facultyId": "6823"
+      },
+      {
+        "colIndex": 14,
+        "facultyRaw": "CH.SRIDIVYA",
+        "facultyId": "6496"
+      },
+      {
+        "colIndex": 15,
+        "facultyRaw": "Dr.SHOWRI RAYALLU",
+        "facultyId": "6680"
+      },
+      {
+        "colIndex": 16,
+        "facultyRaw": "K.NAGA VANI",
+        "facultyId": "7065"
+      },
+      {
+        "colIndex": 17,
+        "facultyRaw": "Dr.KISHORE KUMAR",
+        "facultyId": "6677"
+      },
+      {
+        "colIndex": 18,
+        "facultyRaw": "CH.SRIDIVYA",
+        "facultyId": "6496"
+      },
+      {
+        "colIndex": 19,
+        "facultyRaw": "NAGA RAJANI",
+        "facultyId": "6140"
+      },
+      {
+        "colIndex": 20,
+        "facultyRaw": "Dr.SHOWRI RAYALLU",
+        "facultyId": "6680"
+      },
+      {
+        "colIndex": 21,
+        "facultyRaw": "SUDHEER",
+        "facultyId": "6823"
+      },
+      {
+        "colIndex": 22,
+        "facultyRaw": "VINITHA DEVIKA",
+        "facultyId": "6988"
+      },
+      {
+        "colIndex": 23,
+        "facultyRaw": "P.LAKSHMI KANTHAM",
+        "facultyId": "6897"
+      },
+      {
+        "colIndex": 24,
+        "facultyRaw": "Dr.KISHORE KUMAR",
+        "facultyId": "6677"
+      },
+      {
+        "colIndex": 25,
+        "facultyRaw": "K.NAGA VANI",
+        "facultyId": "7065"
+      },
+      {
+        "colIndex": 26,
+        "facultyRaw": "D.PHANI KUMAR",
+        "facultyId": "6931"
+      },
+      {
+        "colIndex": 27,
+        "facultyRaw": "Dr.RAMAKRISHNA REDDY",
+        "facultyId": "6233"
+      },
+      {
+        "colIndex": 28,
+        "facultyRaw": "PRIYANTH",
+        "facultyId": "6455"
+      },
+      {
+        "colIndex": 31,
+        "facultyRaw": "PRIYANTH",
+        "facultyId": "6455"
+      }
+    ]
+  },
+  {
+    "semester": "III (Historical Odd Sem)",
+    "courseCode": "",
+    "courseTitle": "Web Applications Development uisng MERN Stack- 0 0 2 2",
+    "credits": "2.0",
+    "assignments": [
+      {
+        "colIndex": 9,
+        "facultyRaw": "S.NAGENDRA",
+        "facultyId": "5647"
+      },
+      {
+        "colIndex": 10,
+        "facultyRaw": "GREESHMA",
+        "facultyId": "6892"
+      },
+      {
+        "colIndex": 11,
+        "facultyRaw": "REDROWTHU PREETHI",
+        "facultyId": "6948"
+      },
+      {
+        "colIndex": 12,
+        "facultyRaw": "CH.SRIDIVYA",
+        "facultyId": "6496"
+      },
+      {
+        "colIndex": 13,
+        "facultyRaw": "Dr.KISHORE KUMAR",
+        "facultyId": "6677"
+      },
+      {
+        "colIndex": 14,
+        "facultyRaw": "NAGA RAJANI",
+        "facultyId": "6140"
+      },
+      {
+        "colIndex": 15,
+        "facultyRaw": "VINITHA DEVIKA",
+        "facultyId": "6988"
+      },
+      {
+        "colIndex": 16,
+        "facultyRaw": "MERSY JASPER",
+        "facultyId": "6168"
+      },
+      {
+        "colIndex": 17,
+        "facultyRaw": "K.NAGA VANI",
+        "facultyId": "7065"
+      },
+      {
+        "colIndex": 18,
+        "facultyRaw": "VINITHA DEVIKA",
+        "facultyId": "6988"
+      },
+      {
+        "colIndex": 19,
+        "facultyRaw": "N.NALINI KRUPA",
+        "facultyId": "7092"
+      },
+      {
+        "colIndex": 20,
+        "facultyRaw": "N.NALINI KRUPA",
+        "facultyId": "7092"
+      },
+      {
+        "colIndex": 21,
+        "facultyRaw": "K.RANI",
+        "facultyId": "6932"
+      },
+      {
+        "colIndex": 22,
+        "facultyRaw": "PRIYANTH",
+        "facultyId": "6455"
+      },
+      {
+        "colIndex": 23,
+        "facultyRaw": "CH.RAMYA",
+        "facultyId": "6586"
+      },
+      {
+        "colIndex": 24,
+        "facultyRaw": "Dr.SHOWRI RAYALLU",
+        "facultyId": "6680"
+      },
+      {
+        "colIndex": 25,
+        "facultyRaw": "SHREYA PRABALITHA",
+        "facultyId": "6894"
+      },
+      {
+        "colIndex": 26,
+        "facultyRaw": "SUDHEER",
+        "facultyId": "6823"
+      },
+      {
+        "colIndex": 27,
+        "facultyRaw": "D.PHANI KUMAR",
+        "facultyId": "6931"
+      },
+      {
+        "colIndex": 28,
+        "facultyRaw": "ASHWITH PREM",
+        "facultyId": "6943"
+      },
+      {
+        "colIndex": 31,
+        "facultyRaw": "K SOWJANYA",
+        "facultyId": "6566"
+      }
+    ]
+  },
+  {
+    "semester": "III (Historical Odd Sem)",
+    "courseCode": "",
+    "courseTitle": "Minor Stream - CA:Fundamenttals od Data Science - 2 0 1 3",
+    "credits": "3.0",
+    "assignments": [
+      {
+        "colIndex": 9,
+        "facultyRaw": "Dr.KRKV PRASAD",
+        "facultyId": "778"
+      },
+      {
+        "colIndex": 10,
+        "facultyRaw": "DrN.RAMBABU",
+        "facultyId": ""
+      },
+      {
+        "colIndex": 11,
+        "facultyRaw": "Dr.RAMASUBBANA",
+        "facultyId": "6765"
+      },
+      {
+        "colIndex": 12,
+        "facultyRaw": "M.SUBRAMANYAM",
+        "facultyId": "5971"
+      },
+      {
+        "colIndex": 13,
+        "facultyRaw": "Dr.KRKV PRASAD",
+        "facultyId": "778"
+      },
+      {
+        "colIndex": 14,
+        "facultyRaw": "DrN.RAMBABU",
+        "facultyId": ""
+      },
+      {
+        "colIndex": 15,
+        "facultyRaw": "Dr.RAMASUBBANA",
+        "facultyId": "6765"
+      },
+      {
+        "colIndex": 16,
+        "facultyRaw": "P.SIREESHA",
+        "facultyId": "6898"
+      },
+      {
+        "colIndex": 17,
+        "facultyRaw": "Dr.RAMASUBBANA",
+        "facultyId": "6765"
+      },
+      {
+        "colIndex": 18,
+        "facultyRaw": "P.SIREESHA",
+        "facultyId": "6898"
+      },
+      {
+        "colIndex": 19,
+        "facultyRaw": "DrN.RAJESH",
+        "facultyId": ""
+      },
+      {
+        "colIndex": 27,
+        "facultyRaw": "M.SUBRAMANYAM",
+        "facultyId": "5971"
+      },
+      {
+        "colIndex": 31,
+        "facultyRaw": "DrN.RAJESH",
+        "facultyId": ""
+      }
+    ]
+  },
+  {
+    "semester": "III (Historical Odd Sem)",
+    "courseCode": "",
+    "courseTitle": "Minor Stream NS:Cyber Security Essentials - 2 0 1 3",
+    "credits": "3.0",
+    "assignments": [
+      {
+        "colIndex": 20,
+        "facultyRaw": "G.SANJEEV RAO",
+        "facultyId": "5150"
+      },
+      {
+        "colIndex": 21,
+        "facultyRaw": "K SOWJANYA",
+        "facultyId": "6566"
+      },
+      {
+        "colIndex": 22,
+        "facultyRaw": "Dr.RAMAKRISHNA REDDY",
+        "facultyId": "6233"
+      },
+      {
+        "colIndex": 26,
+        "facultyRaw": "K SOWJANYA",
+        "facultyId": "6566"
+      }
+    ]
+  },
+  {
+    "semester": "III (Historical Odd Sem)",
+    "courseCode": "",
+    "courseTitle": "Minor Stream-MAD:Flutter Fundamentals",
+    "credits": "2.0",
+    "assignments": [
+      {
+        "colIndex": 23,
+        "facultyRaw": "APPALAKONDA",
+        "facultyId": "5222"
+      },
+      {
+        "colIndex": 24,
+        "facultyRaw": "P.SIREESHA",
+        "facultyId": "6898"
+      },
+      {
+        "colIndex": 25,
+        "facultyRaw": "Dr.SHOWRI RAYALLU",
+        "facultyId": "6680"
+      }
+    ]
+  },
+  {
+    "semester": "VI",
+    "courseCode": "",
+    "courseTitle": "Deep Learning",
+    "credits": "4.0",
+    "assignments": [
+      {
+        "colIndex": 9,
+        "facultyRaw": "RAVI TEJA",
+        "facultyId": "6103"
+      },
+      {
+        "colIndex": 10,
+        "facultyRaw": "CHANDRASEKHAR",
+        "facultyId": "6301"
+      },
+      {
+        "colIndex": 11,
+        "facultyRaw": "DEVRAJ NAIK",
+        "facultyId": "6885"
+      },
+      {
+        "colIndex": 12,
+        "facultyRaw": "RAVI TEJA",
+        "facultyId": "6103"
+      },
+      {
+        "colIndex": 13,
+        "facultyRaw": "Dr.SUNEETHA",
+        "facultyId": ""
+      },
+      {
+        "colIndex": 14,
+        "facultyRaw": "DEVRAJ NAIK",
+        "facultyId": "6885"
+      },
+      {
+        "colIndex": 15,
+        "facultyRaw": "MAHENDRA",
+        "facultyId": "6756"
+      },
+      {
+        "colIndex": 16,
+        "facultyRaw": "MAHENDRA",
+        "facultyId": "6756"
+      },
+      {
+        "colIndex": 17,
+        "facultyRaw": "CHANDRASEKHAR",
+        "facultyId": "6301"
+      }
+    ]
+  },
+  {
+    "semester": "VI",
+    "courseCode": "",
+    "courseTitle": "Language Processor",
+    "credits": "3.0",
+    "assignments": [
+      {
+        "colIndex": 9,
+        "facultyRaw": "G.SIVA SANKAR",
+        "facultyId": "5629"
+      },
+      {
+        "colIndex": 10,
+        "facultyRaw": "KSS PRAVEEN KUMAR",
+        "facultyId": "6689"
+      },
+      {
+        "colIndex": 11,
+        "facultyRaw": "Dr.SRAVAN KUMAR",
+        "facultyId": "6946"
+      },
+      {
+        "colIndex": 12,
+        "facultyRaw": "GOVINDARAJULU",
+        "facultyId": "3927"
+      },
+      {
+        "colIndex": 13,
+        "facultyRaw": "G.SIVA SANKAR",
+        "facultyId": "5629"
+      },
+      {
+        "colIndex": 14,
+        "facultyRaw": "KSS PRAVEEN KUMAR",
+        "facultyId": "6689"
+      },
+      {
+        "colIndex": 15,
+        "facultyRaw": "Dr.SRAVAN KUMAR",
+        "facultyId": "6946"
+      },
+      {
+        "colIndex": 16,
+        "facultyRaw": "GOVINDARAJULU",
+        "facultyId": "3927"
+      },
+      {
+        "colIndex": 17,
+        "facultyRaw": "NAGENDRUDU",
+        "facultyId": "5568"
+      }
+    ]
+  },
+  {
+    "semester": "VI",
+    "courseCode": "",
+    "courseTitle": "CI/CD using Devops",
+    "credits": "3.0",
+    "assignments": [
+      {
+        "colIndex": 9,
+        "facultyRaw": "BINDU MADHAVI",
+        "facultyId": "7087"
+      },
+      {
+        "colIndex": 10,
+        "facultyRaw": "BINDU MADHAVI",
+        "facultyId": "7087"
+      },
+      {
+        "colIndex": 11,
+        "facultyRaw": "R.SRIDIVYA",
+        "facultyId": "4925"
+      },
+      {
+        "colIndex": 12,
+        "facultyRaw": "VIJAY NIRMALA",
+        "facultyId": "5671"
+      },
+      {
+        "colIndex": 13,
+        "facultyRaw": "VIJAY NIRMALA",
+        "facultyId": "5671"
+      },
+      {
+        "colIndex": 14,
+        "facultyRaw": "Venkata Ganesh",
+        "facultyId": "6476"
+      },
+      {
+        "colIndex": 15,
+        "facultyRaw": "Venkata Ganesh",
+        "facultyId": "6476"
+      },
+      {
+        "colIndex": 16,
+        "facultyRaw": "D.V.Ravi Kumar",
+        "facultyId": "5613"
+      },
+      {
+        "colIndex": 17,
+        "facultyRaw": "D.V.Ravi Kumar",
+        "facultyId": "5613"
+      }
+    ]
+  },
+  {
+    "semester": "VI",
+    "courseCode": "",
+    "courseTitle": "Internet of Things",
+    "credits": "1.0",
+    "assignments": [
+      {
+        "colIndex": 9,
+        "facultyRaw": "A.CHAITANYA",
+        "facultyId": "6896"
+      },
+      {
+        "colIndex": 10,
+        "facultyRaw": "A.CHAITANYA",
+        "facultyId": "6896"
+      },
+      {
+        "colIndex": 11,
+        "facultyRaw": "M.Naresh",
+        "facultyId": "5285"
+      },
+      {
+        "colIndex": 12,
+        "facultyRaw": "DIVYABHARATI",
+        "facultyId": "6944"
+      },
+      {
+        "colIndex": 13,
+        "facultyRaw": "ANNAPURNA",
+        "facultyId": "5867"
+      },
+      {
+        "colIndex": 14,
+        "facultyRaw": "CH.BHARATHI",
+        "facultyId": "6767"
+      },
+      {
+        "colIndex": 15,
+        "facultyRaw": "GovindaRajulu",
+        "facultyId": "3927"
+      },
+      {
+        "colIndex": 16,
+        "facultyRaw": "Venkata Ganesh",
+        "facultyId": "6476"
+      },
+      {
+        "colIndex": 17,
+        "facultyRaw": "DrN.RAHULPAUL",
+        "facultyId": ""
+      }
+    ]
+  },
+  {
+    "semester": "VI",
+    "courseCode": "",
+    "courseTitle": "NLP&Prompt Engineering",
+    "credits": "3.0",
+    "assignments": [
+      {
+        "colIndex": 9,
+        "facultyRaw": "A.CHAITANYA",
+        "facultyId": "6896"
+      },
+      {
+        "colIndex": 10,
+        "facultyRaw": "DrN.RAHULPAUL",
+        "facultyId": ""
+      },
+      {
+        "colIndex": 11,
+        "facultyRaw": "D.SATYNARAYANA",
+        "facultyId": "4665"
+      },
+      {
+        "colIndex": 12,
+        "facultyRaw": "D.SATYNARAYANA",
+        "facultyId": "4665"
+      },
+      {
+        "colIndex": 13,
+        "facultyRaw": "Dr.KNSL KUMAR",
+        "facultyId": "2248"
+      },
+      {
+        "colIndex": 14,
+        "facultyRaw": "Dr.KNSL KUMAR",
+        "facultyId": "2248"
+      },
+      {
+        "colIndex": 15,
+        "facultyRaw": "CH.BHARATHI",
+        "facultyId": "6767"
+      },
+      {
+        "colIndex": 16,
+        "facultyRaw": "CH.BHARATHI",
+        "facultyId": "6767"
+      },
+      {
+        "colIndex": 17,
+        "facultyRaw": "DrN.RAHULPAUL",
+        "facultyId": ""
+      }
+    ]
+  },
+  {
+    "semester": "VI",
+    "courseCode": "241CS023",
+    "courseTitle": "NS Minor Stream - course 3",
+    "credits": "",
+    "assignments": [
+      {
+        "colIndex": 9,
+        "facultyRaw": "B S N V Ramana Murthy",
+        "facultyId": "5615"
+      }
+    ]
+  },
+  {
+    "semester": "VI",
+    "courseCode": "241CS024",
+    "courseTitle": "NS Minor Stream - course 4",
+    "credits": "",
+    "assignments": [
+      {
+        "colIndex": 9,
+        "facultyRaw": "NAGENDRUDU",
+        "facultyId": "5568"
+      }
+    ]
+  },
+  {
+    "semester": "VI",
+    "courseCode": "",
+    "courseTitle": "MAD Minor Stream- course 3",
+    "credits": "",
+    "assignments": [
+      {
+        "colIndex": 10,
+        "facultyRaw": "B S N V Ramana Murthy",
+        "facultyId": "5615"
+      }
+    ]
+  },
+  {
+    "semester": "VI",
+    "courseCode": "",
+    "courseTitle": "MAD Minor Stream- course 3",
+    "credits": "",
+    "assignments": [
+      {
+        "colIndex": 10,
+        "facultyRaw": "Dr M.NARESH",
+        "facultyId": "5285"
+      }
+    ]
+  },
+  {
+    "semester": "VI",
+    "courseCode": "",
+    "courseTitle": "CA",
+    "credits": "",
+    "assignments": [
+      {
+        "colIndex": 11,
+        "facultyRaw": "ANNAPURNA",
+        "facultyId": "5867"
+      },
+      {
+        "colIndex": 12,
+        "facultyRaw": "ANNAPURNA",
+        "facultyId": "5867"
+      },
+      {
+        "colIndex": 13,
+        "facultyRaw": "NOOR BASHA NAZMA",
+        "facultyId": "6924"
+      },
+      {
+        "colIndex": 14,
+        "facultyRaw": "NOOR BASHA NAZMA",
+        "facultyId": "6924"
+      },
+      {
+        "colIndex": 15,
+        "facultyRaw": "SARATH CHANDRA",
+        "facultyId": ""
+      },
+      {
+        "colIndex": 16,
+        "facultyRaw": "R.RAMYA",
+        "facultyId": "6586"
+      },
+      {
+        "colIndex": 17,
+        "facultyRaw": "R.RAMYA",
+        "facultyId": "6586"
+      }
+    ]
+  },
+  {
+    "semester": "VI",
+    "courseCode": "",
+    "courseTitle": "CA",
+    "credits": "",
+    "assignments": [
+      {
+        "colIndex": 11,
+        "facultyRaw": "DIVYABHARATI",
+        "facultyId": "6944"
+      },
+      {
+        "colIndex": 12,
+        "facultyRaw": "G V S Srinivas",
+        "facultyId": "4720"
+      },
+      {
+        "colIndex": 13,
+        "facultyRaw": "F1",
+        "facultyId": ""
+      },
+      {
+        "colIndex": 14,
+        "facultyRaw": "Ch.D V P KUMARI",
+        "facultyId": "5363"
+      },
+      {
+        "colIndex": 15,
+        "facultyRaw": "KHASIMBEE SHAIK",
+        "facultyId": "5394"
+      },
+      {
+        "colIndex": 16,
+        "facultyRaw": "DIVYABHARATI",
+        "facultyId": "6944"
+      },
+      {
+        "colIndex": 17,
+        "facultyRaw": "KHASIMBEE SHAIK",
+        "facultyId": "5394"
+      }
+    ]
+  }
+]

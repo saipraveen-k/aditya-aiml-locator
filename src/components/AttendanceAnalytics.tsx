@@ -49,7 +49,7 @@ export const AttendanceAnalytics: React.FC<AttendanceAnalyticsProps> = ({
                 Attendance & Standing
               </h3>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                Semester VI • Threshold: 75.0%
+                Semester {student.semester} • Threshold: 75.0%
               </p>
             </div>
           </div>

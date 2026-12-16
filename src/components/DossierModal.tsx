@@ -136,9 +136,9 @@ export const DossierModal: React.FC<DossierModalProps> = ({
             </h3>
             <div className="grid grid-cols-3 gap-3">
               <div className="p-2.5 rounded bg-white dark:bg-aditya-navy-950 border border-slate-200 dark:border-slate-800 shadow-xs">
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 block uppercase font-bold">Scheduled Room</span>
-                <strong className="text-slate-900 dark:text-white font-black">{student.timetable.P3.roomNo}</strong>
-                <span className="text-[10px] text-slate-600 dark:text-slate-400 block font-medium">{student.timetable.P3.building} (Bhaskara Bhavan)</span>
+                <span className="text-[10px] text-slate-500 dark:text-slate-400 block uppercase font-bold">Assigned Home Room</span>
+                <strong className="text-slate-900 dark:text-white font-black">{student.assignedRoom}</strong>
+                <span className="text-[10px] text-slate-600 dark:text-slate-400 block font-medium">{student.building}</span>
               </div>
               <div className="p-2.5 rounded bg-white dark:bg-aditya-navy-950 border border-slate-200 dark:border-slate-800 shadow-xs">
                 <span className="text-[10px] text-slate-500 dark:text-slate-400 block uppercase font-bold">Detected Location</span>

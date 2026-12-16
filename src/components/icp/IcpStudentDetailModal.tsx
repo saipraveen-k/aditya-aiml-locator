@@ -17,9 +17,8 @@ import {
   MessageCircle,
   MessageSquare
 } from 'lucide-react';
-import { Student } from '@/data/mockStudents';
+import { Student } from '@/types/institutional';
 import { IcpTicket, ICP_CATEGORIES } from '@/data/icpTickets';
-import { formatStudentWhatsAppUrl, formatStudentSmsUrl } from '@/data/officialStudentContacts';
 
 interface IcpStudentDetailModalProps {
   isOpen: boolean;
@@ -126,7 +125,7 @@ export const IcpStudentDetailModal: React.FC<IcpStudentDetailModalProps> = ({
               <div className="text-2xl font-black font-mono mt-1 text-[#004B87] dark:text-aditya-gold flex items-center justify-between">
                 <span>{student.cgpa} CGPA</span>
                 <span className="text-xs px-2 py-0.5 rounded-full bg-aditya-gold/15 text-aditya-gold-dark dark:text-aditya-gold font-sans font-bold border border-aditya-gold/30">
-                  Sem VI
+                  Sem {student.semester}
                 </span>
               </div>
               <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2 truncate font-mono">
@@ -279,7 +278,7 @@ export const IcpStudentDetailModal: React.FC<IcpStudentDetailModalProps> = ({
                             </span>
                           </div>
                           <p className="text-emerald-900 dark:text-emerald-200">
-                            "{ticket.resolutionRemarks}"
+                            &ldquo;{ticket.resolutionRemarks}&rdquo;
                           </p>
 
                           {/* Faculty Verification Status & Direct Action */}
@@ -303,7 +302,7 @@ export const IcpStudentDetailModal: React.FC<IcpStudentDetailModalProps> = ({
                               ✓ Formally Verified by Faculty: {ticket.facultyVerifiedBy || ticket.facultyName} ({ticket.facultyVerifiedAt || 'Verified'})
                               {ticket.facultyVerificationRemarks && (
                                 <span className="block font-sans font-normal text-emerald-900 dark:text-emerald-200 mt-0.5">
-                                  "{ticket.facultyVerificationRemarks}"
+                                  &ldquo;{ticket.facultyVerificationRemarks}&rdquo;
                                 </span>
                               )}
                             </div>

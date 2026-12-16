@@ -22,14 +22,14 @@ import {
   ChevronRight,
   Filter
 } from 'lucide-react';
-import { Student, UserAccount, MOCK_STUDENTS } from '@/data/mockStudents';
-import { 
-  formatStudentWhatsAppUrl, 
-  formatStudentSmsUrl, 
+import { Student, UserAccount } from '@/types/institutional';
+import { useInstitutionalData } from '@/context/InstitutionalDataContext';
+import {
+  formatWhatsAppUrl,
+  formatSmsUrl,
   formatStudentEmailUrl,
   generateWardMentorshipMessage,
-  getStudentContact
-} from '@/data/officialStudentContacts';
+} from '@/lib/messaging';
 
 interface ProctorStudentCommModalProps {
   isOpen: boolean;
@@ -48,6 +48,7 @@ export default function ProctorStudentCommModal({
   currentUser,
   onSelectStudent
 }: ProctorStudentCommModalProps) {
+  const { students, requestAuthorizedContact } = useInstitutionalData();
   const [activeStudent, setActiveStudent] = useState<Student | null>(student);
   const [studentSearch, setStudentSearch] = useState('');
   const [selectedTemplate, setSelectedTemplate] = useState<TemplateType>('ATTENDANCE_DETENTION');
@@ -69,9 +70,12 @@ export default function ProctorStudentCommModal({
     }
   }, [student]);
 
-  // Filter students for the switcher
+  const isProctorRole = currentUser.role === 'PROCTOR';
+  const wardSet = useMemo(() => new Set(currentUser.assignedWardRollNos || []), [currentUser.assignedWardRollNos]);
+
+  // Filter students for the switcher (scoped to assigned wards for Proctors)
   const filteredStudents = useMemo(() => {
-    let list = MOCK_STUDENTS;
+    let list = isProctorRole ? students.filter((s) => wardSet.has(s.rollNo)) : students;
     if (filterMode === 'DETAINED') {
       list = list.filter(s => s.overallAttendance < 60);
     } else if (filterMode === 'DISCREPANCY') {
@@ -84,17 +88,14 @@ export default function ProctorStudentCommModal({
       s.name.toLowerCase().includes(q) ||
       s.rollNo.toLowerCase().includes(q) ||
       s.section.toLowerCase().includes(q) ||
-      s.phone.includes(q) ||
-      s.email.toLowerCase().includes(q)
+      s.proctor.name.toLowerCase().includes(q)
     ).slice(0, 100);
-  }, [studentSearch, filterMode]);
+  }, [students, isProctorRole, wardSet, studentSearch, filterMode]);
 
-  const currentTarget = activeStudent || student || MOCK_STUDENTS[0];
+  const currentTarget = activeStudent || student || students[0];
 
-  // Verified contact from official dataset
-  const verifiedContact = currentTarget ? getStudentContact(currentTarget.rollNo) : undefined;
-  const studentPhone = verifiedContact?.phone || currentTarget?.phone || '';
-  const studentEmail = verifiedContact?.email || currentTarget?.email || '';
+  const studentPhone = currentTarget?.phone || '';
+  const studentEmail = currentTarget?.email || '';
   const proctorName = currentTarget?.proctor?.name || 'Faculty Proctor';
 
   // Update default template based on student condition
@@ -123,7 +124,7 @@ export default function ProctorStudentCommModal({
         attendance: currentTarget.overallAttendance,
         room: currentTarget.assignedRoom,
         detectedLoc: currentTarget.discrepancy?.detectedLocation,
-        subject: currentTarget.timetable?.P2?.subjectName || 'Current Lecture'
+        subject: currentTarget.subjects?.[0]?.name || 'Current Lecture'
       }
     );
 
@@ -154,23 +155,30 @@ export default function ProctorStudentCommModal({
     setTimeout(() => setCopiedField(null), 2000);
   };
 
-  const handleDispatch = (channel: 'whatsapp' | 'sms' | 'email') => {
+  const handleDispatch = async (channel: 'whatsapp' | 'sms' | 'email') => {
+    const contact = await requestAuthorizedContact(
+      'STUDENT',
+      currentTarget.rollNo,
+      channel.toUpperCase() as 'WHATSAPP' | 'SMS' | 'EMAIL'
+    );
+    if (!contact) return;
+
     const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-    const target = channel === 'email' ? studentEmail : `+91 ${studentPhone}`;
-    
-    setDispatchHistory(prev => [{ 
-      channel, 
-      timestamp: now, 
+    const target = channel === 'email' ? (contact.email || studentEmail) : (contact.phone || studentPhone);
+
+    setDispatchHistory(prev => [{
+      channel,
+      timestamp: now,
       studentName: currentTarget.name,
-      target 
+      target: target || 'Authorized Contact'
     }, ...prev]);
 
-    if (channel === 'whatsapp') {
-      window.open(formatStudentWhatsAppUrl(studentPhone, customMessage), '_blank');
-    } else if (channel === 'sms') {
-      window.location.href = formatStudentSmsUrl(studentPhone, customMessage);
-    } else if (channel === 'email') {
-      window.location.href = formatStudentEmailUrl(studentEmail, customSubject, customMessage);
+    if (channel === 'whatsapp' && contact.phone) {
+      window.open(formatWhatsAppUrl(contact.phone, customMessage), '_blank', 'noopener,noreferrer');
+    } else if (channel === 'sms' && contact.phone) {
+      window.location.href = formatSmsUrl(contact.phone, customMessage);
+    } else if (channel === 'email' && (contact.email || studentEmail)) {
+      window.location.href = formatStudentEmailUrl(contact.email || studentEmail, customSubject, customMessage);
     }
   };
 
@@ -195,7 +203,7 @@ export default function ProctorStudentCommModal({
                   Proctor ↔ Student Direct Communication Hub
                 </h2>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">
-                  538 Real Contacts Verified
+                  {students.length.toLocaleString()} Institutional Records
                 </span>
               </div>
               <p className="text-xs text-blue-100/80 font-medium mt-0.5">
@@ -223,7 +231,7 @@ export default function ProctorStudentCommModal({
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
-                  placeholder="Search 538 students..."
+                  placeholder={`Search ${students.length} students...`}
                   value={studentSearch}
                   onChange={(e) => setStudentSearch(e.target.value)}
                   className="w-full pl-8 pr-3 py-1.5 bg-white dark:bg-aditya-navy-900 border border-slate-200 dark:border-slate-800 rounded-lg text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-[#004B87]"
@@ -241,7 +249,7 @@ export default function ProctorStudentCommModal({
                       : 'bg-white dark:bg-aditya-navy-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800'
                   }`}
                 >
-                  All ({MOCK_STUDENTS.length})
+                  All ({students.length})
                 </button>
                 <button
                   type="button"
@@ -306,7 +314,7 @@ export default function ProctorStudentCommModal({
                       <p className={`text-[10px] truncate mt-0.5 font-mono ${
                         isSelected ? 'text-blue-100' : 'text-slate-500 dark:text-slate-400'
                       }`}>
-                        Ph: +91 {s.phone}
+                        {s.section} • Sem {s.semester}
                       </p>
                     </div>
                     <ChevronRight className={`w-4 h-4 shrink-0 ${isSelected ? 'text-white' : 'text-slate-400'}`} />

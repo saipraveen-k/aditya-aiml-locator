@@ -37,8 +37,8 @@ export const AgentPipelineModal: React.FC<AgentPipelineModalProps> = ({
       title: 'Digital Timetable Correlation',
       source: 'Dynamic Master Schedule Engine',
       status: currentStepIndex > 1 ? 'done' : currentStepIndex === 1 ? 'processing' : 'pending',
-      description: `Cross-referencing live period (${periodLabel}) with syllabus calendar and room allocation matrix.`,
-      telemetryData: `Slot: ${periodLabel} • Room: ${student.timetable.P3.roomNo} • Building: ${student.timetable.P3.building}`,
+      description: `Cross-referencing live period (${periodLabel}) with Semester ${student.semester} syllabus calendar and room allocation matrix.`,
+      telemetryData: `Slot: ${periodLabel} • Room: ${student.assignedRoom} • Building: ${student.building}`,
     },
     {
       title: 'Captive Wi-Fi Telemetry & Triangulation',

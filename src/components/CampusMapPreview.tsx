@@ -9,6 +9,8 @@ interface CampusMapPreviewProps {
   isAbsentOrDiscrepancy?: boolean;
   detectedBuilding?: string;
   detectedRoom?: string;
+  isScheduledAssignmentOnly?: boolean;
+  isLocationUnknown?: boolean;
 }
 
 interface BuildingInfo {
@@ -31,6 +33,8 @@ export const CampusMapPreview: React.FC<CampusMapPreviewProps> = ({
   isAbsentOrDiscrepancy = false,
   detectedBuilding,
   detectedRoom,
+  isScheduledAssignmentOnly = false,
+  isLocationUnknown = false,
 }) => {
   const { theme } = useTheme();
   const isLight = theme === 'light';
@@ -117,12 +121,20 @@ export const CampusMapPreview: React.FC<CampusMapPreviewProps> = ({
     );
   };
 
-  const activeScheduledBuilding = buildings.find((b) => isBuildingMatch(b, currentBuilding)) || buildings[0];
-  const actualLocationBuilding = detectedBuilding 
+  const activeScheduledBuilding = isLocationUnknown
+    ? undefined
+    : buildings.find((b) => isBuildingMatch(b, currentBuilding)) || buildings[0];
+  const actualLocationBuilding = isLocationUnknown
+    ? undefined
+    : detectedBuilding
     ? buildings.find((b) => isBuildingMatch(b, detectedBuilding))
     : activeScheduledBuilding;
 
-  const targetBuilding = isAbsentOrDiscrepancy && actualLocationBuilding ? actualLocationBuilding : activeScheduledBuilding;
+  const targetBuilding = isLocationUnknown
+    ? undefined
+    : isAbsentOrDiscrepancy && actualLocationBuilding
+    ? actualLocationBuilding
+    : activeScheduledBuilding;
 
   return (
     <div className="rounded-xl bg-slate-50 dark:bg-aditya-navy-950/70 border border-slate-200 dark:border-slate-700/60 p-3.5 flex flex-col transition-colors">
@@ -136,7 +148,11 @@ export const CampusMapPreview: React.FC<CampusMapPreviewProps> = ({
 
         <span className="text-[10px] font-mono text-aditya-gold-dark dark:text-aditya-gold-light bg-aditya-gold/10 border border-aditya-gold/30 px-2 py-0.5 rounded-full flex items-center gap-1">
           <Compass className="w-3 h-3 text-aditya-gold animate-spin-slow" />
-          Real-Time GPS/Wi-Fi Grid
+          {isLocationUnknown
+            ? 'Presence Unverified'
+            : isScheduledAssignmentOnly
+            ? 'Timetable Scheduled Venue'
+            : 'Simulated Telemetry Grid'}
         </span>
       </div>
 
@@ -288,23 +304,31 @@ export const CampusMapPreview: React.FC<CampusMapPreviewProps> = ({
         <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between bg-white/90 dark:bg-aditya-navy-950/90 backdrop-blur border border-slate-200 dark:border-slate-700/80 rounded-lg px-3 py-1.5 text-xs shadow-md">
           <div className="flex items-center gap-2 min-w-0">
             <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${
-              isAbsentOrDiscrepancy ? 'bg-amber-500 animate-pulse' : 'bg-emerald-500 animate-pulse'
+              isLocationUnknown
+                ? 'bg-slate-400'
+                : isAbsentOrDiscrepancy
+                ? 'bg-amber-500 animate-pulse'
+                : 'bg-emerald-500 animate-pulse'
             }`} />
             <span className="text-slate-800 dark:text-slate-200 font-medium truncate">
-              {isAbsentOrDiscrepancy ? (
+              {isLocationUnknown ? (
                 <span>
-                  <strong className="text-amber-600 dark:text-amber-400">Detected:</strong> {detectedRoom || 'Central Library Digital Zone'} ({actualLocationBuilding?.name})
+                  <strong className="text-slate-700 dark:text-slate-300">LOCATION UNKNOWN</strong> • No active class / physical presence unverified
+                </span>
+              ) : isAbsentOrDiscrepancy ? (
+                <span>
+                  <strong className="text-amber-600 dark:text-amber-400">Detected (Simulated):</strong> {detectedRoom || 'Central Library Digital Zone'} ({actualLocationBuilding?.name})
                 </span>
               ) : (
                 <span>
-                  <strong className="text-aditya-gold-dark dark:text-aditya-gold-light">{roomNo}</strong> • {floor} ({activeScheduledBuilding.name})
+                  <strong className="text-aditya-gold-dark dark:text-aditya-gold-light">{roomNo}</strong>{floor ? ` • ${floor}` : ''} ({activeScheduledBuilding?.name || currentBuilding})
                 </span>
               )}
             </span>
           </div>
 
           <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 shrink-0 ml-2">
-            Zone: AP-LEASE
+            {isScheduledAssignmentOnly ? 'TIMETABLE' : 'SIM-TELEMETRY'}
           </span>
         </div>
       </div>
@@ -312,7 +336,13 @@ export const CampusMapPreview: React.FC<CampusMapPreviewProps> = ({
       {/* Building Details Footer */}
       <div className="mt-2 text-[11px] text-slate-500 dark:text-slate-400 flex items-center justify-between">
         <span>📍 Campus: Surampalem Hub</span>
-        <span className="text-aditya-gold-dark dark:text-aditya-gold font-medium">Auto-Triangulated via Wi-Fi AP</span>
+        <span className="text-aditya-gold-dark dark:text-aditya-gold font-medium">
+          {isLocationUnknown
+            ? 'Physical Location Unknown (RTLS Not Connected)'
+            : isScheduledAssignmentOnly
+            ? 'Scheduled Timetable Location (Wi-Fi/RTLS Ready)'
+            : 'Simulated Demo Telemetry (Not Live Hardware)'}
+        </span>
       </div>
     </div>
   );

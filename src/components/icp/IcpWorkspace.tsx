@@ -31,7 +31,8 @@ import {
   FileCheck,
   RotateCcw
 } from 'lucide-react';
-import { Student, UserAccount, MOCK_STUDENTS } from '@/data/mockStudents';
+import { Student, UserAccount } from '@/types/institutional';
+import { useInstitutionalData } from '@/context/InstitutionalDataContext';
 import { 
   IcpTicket, 
   ICP_CATEGORIES, 
@@ -60,6 +61,7 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
   onReopenTicket,
   onSelectStudentInLocator
 }) => {
+  const { students } = useInstitutionalData();
   const isProctor = currentUser.role === 'PROCTOR';
 
   // Dual Workspace Tab Switcher
@@ -111,20 +113,20 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
   const solvedTickets = useMemo(() => tickets.filter(t => t.status === 'SOLVED' || t.status === 'VERIFIED'), [tickets]);
   const urgentTickets = useMemo(() => openTickets.filter(t => t.urgency === 'URGENT'), [openTickets]);
 
-  // Unique Proctors list extracted from mock students
+  // Unique Proctors list extracted from institutional students
   const proctorList = useMemo(() => {
     const map = new Map<string, string>();
-    MOCK_STUDENTS.forEach(s => {
+    students.forEach(s => {
       if (s.proctor?.name) {
         map.set(s.proctor.name, s.proctor.cabin);
       }
     });
     return Array.from(map.entries()).map(([name, cabin]) => ({ name, cabin }));
-  }, []);
+  }, [students]);
 
   // Filtered Students for Faculty Directory View
   const filteredStudents = useMemo(() => {
-    let list = MOCK_STUDENTS;
+    let list = students;
 
     // Quick filter
     if (filterMode === 'HAS_TICKETS') {
@@ -133,13 +135,13 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
     } else if (filterMode === 'ATTENDANCE_SHORTAGE') {
       list = list.filter(s => s.overallAttendance < 75);
     } else if (filterMode === 'SECTION_A') {
-      list = list.filter(s => s.section.includes('A'));
+      list = list.filter(s => s.semester === 'IV');
     } else if (filterMode === 'SECTION_B') {
-      list = list.filter(s => s.section.includes('B'));
+      list = list.filter(s => s.semester === 'VI');
     }
 
     // Search query
-    if (!searchQuery.trim()) return list;
+    if (!searchQuery.trim()) return list.slice(0, 120);
     const q = searchQuery.toLowerCase().trim();
     return list.filter(s =>
       s.name.toLowerCase().includes(q) ||
@@ -147,8 +149,8 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
       s.section.toLowerCase().includes(q) ||
       s.proctor.name.toLowerCase().includes(q) ||
       s.assignedRoom.toLowerCase().includes(q)
-    );
-  }, [searchQuery, filterMode, openTickets]);
+    ).slice(0, 120);
+  }, [students, searchQuery, filterMode, openTickets]);
 
   // Filtered Tickets for Faculty Verification Desk
   const facultyDeskTickets = useMemo(() => {
@@ -611,7 +613,7 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
                             Faculty Incident Observation (Original Complaint):
                           </span>
                           <p className="text-slate-800 dark:text-slate-200 leading-relaxed font-medium">
-                            "{ticket.description}"
+                            &ldquo;{ticket.description}&rdquo;
                           </p>
                         </div>
                       </div>
@@ -629,7 +631,7 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
                             </span>
                           </div>
                           <p className="text-slate-800 dark:text-slate-200 font-medium leading-relaxed pl-5">
-                            "{ticket.resolutionRemarks || 'Counselled and remediated in proctor cabin.'}"
+                            &ldquo;{ticket.resolutionRemarks || 'Counselled and remediated in proctor cabin.'}&rdquo;
                           </p>
                         </div>
                       )}
@@ -758,7 +760,7 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
                             </span>
                           </div>
                           <p className="text-emerald-900 dark:text-emerald-200 mt-0.5 leading-relaxed font-medium pl-5">
-                            "{ticket.facultyVerificationRemarks || 'Student compliance verified; case closed.'}"
+                            &ldquo;{ticket.facultyVerificationRemarks || 'Student compliance verified; case closed.'}&rdquo;
                           </p>
                         </div>
                       )}
@@ -997,7 +999,7 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
                 <div className="p-8 text-center rounded-2xl bg-white dark:bg-aditya-navy-900 border border-slate-200 dark:border-slate-800 space-y-2">
                   <Search className="w-8 h-8 text-slate-400 mx-auto" />
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-                    No students match your query "{searchQuery}"
+                    No students match your query &ldquo;{searchQuery}&rdquo;
                   </h4>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
                     Try searching by roll numbers like 24B11AI005 (Pushpanjali) or reset the filter pill.
@@ -1203,7 +1205,7 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
                       Faculty Incident Observation:
                     </span>
                     <p className="text-slate-800 dark:text-slate-200 leading-relaxed font-medium">
-                      "{ticket.description}"
+                      &ldquo;{ticket.description}&rdquo;
                     </p>
                   </div>
 
@@ -1280,7 +1282,7 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
                           </span>
                         </div>
                         <p className="text-emerald-900 dark:text-emerald-200 mt-0.5 leading-relaxed">
-                          "{ticket.resolutionRemarks || 'Remediated successfully.'}"
+                          &ldquo;{ticket.resolutionRemarks || 'Remediated successfully.'}&rdquo;
                         </p>
                       </div>
 
@@ -1299,7 +1301,7 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
                           <div className="text-[11px] leading-tight">
                             {isVerified ? (
                               <span>
-                                <strong>Verified & Closed by Faculty:</strong> {ticket.facultyVerifiedBy || ticket.facultyName} on {ticket.facultyVerifiedAt || 'Recently'}. Remarks: "{ticket.facultyVerificationRemarks || 'Satisfactory'}"
+                                <strong>Verified & Closed by Faculty:</strong> {ticket.facultyVerifiedBy || ticket.facultyName} on {ticket.facultyVerifiedAt || 'Recently'}. Remarks: &ldquo;{ticket.facultyVerificationRemarks || 'Satisfactory'}&rdquo;
                               </span>
                             ) : (
                               <span>

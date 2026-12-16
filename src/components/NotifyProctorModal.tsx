@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Student } from '@/data/mockStudents';
+import { Student } from '@/types/institutional';
 import { X, Mail, Phone, Send, CheckCircle2, Building2, MessageCircle, MessageSquare } from 'lucide-react';
-import { getFacultyMobile, formatWhatsAppUrl, formatSmsUrl } from '@/data/officialStaffList';
+import { formatWhatsAppUrl, formatSmsUrl } from '@/lib/messaging';
+import { useInstitutionalData } from '@/context/InstitutionalDataContext';
 
 interface NotifyProctorModalProps {
   isOpen: boolean;
@@ -16,9 +17,24 @@ export const NotifyProctorModal: React.FC<NotifyProctorModalProps> = ({
   student,
   currentPeriodLabel,
 }) => {
+  const { requestAuthorizedContact, logAuditAction } = useInstitutionalData();
   const { proctor } = student;
-  const proctorMobile = getFacultyMobile(proctor.name);
+  const proctorMobile = proctor.phone || 'Protected';
   const isAbsent = student.defaultStatus === 'ABSENT' || student.discrepancy.hasDiscrepancy;
+
+  const handleProctorChannel = async (channel: 'WHATSAPP' | 'SMS') => {
+    let phone = '';
+    if (proctor.empId) {
+      const res = await requestAuthorizedContact('STAFF', proctor.empId, channel);
+      phone = res?.mobile || '';
+    }
+    if (!phone) return;
+    if (channel === 'WHATSAPP') {
+      window.open(formatWhatsAppUrl(phone, message), '_blank', 'noopener,noreferrer');
+    } else {
+      window.location.href = formatSmsUrl(phone, message);
+    }
+  };
 
   const defaultSubject = isAbsent
     ? `[URGENT HOD PING] Student ${student.name} (${student.rollNo}) Absent in Scheduled Class - Location Discrepancy`
@@ -72,13 +88,18 @@ export const NotifyProctorModal: React.FC<NotifyProctorModalProps> = ({
 
   const handleSend = () => {
     setStatus('sending');
+    void logAuditAction(
+      'PROCTOR_NOTIFICATION_DISPATCH',
+      `${proctor.name} -> ${student.rollNo}`,
+      `Priority: ${priority}; Subject: ${subject}`
+    );
     setTimeout(() => {
       setStatus('sent');
       setTimeout(() => {
         setStatus('idle');
         onClose();
-      }, 2000);
-    }, 1200);
+      }, 1500);
+    }, 800);
   };
 
   return (
@@ -136,7 +157,7 @@ export const NotifyProctorModal: React.FC<NotifyProctorModalProps> = ({
                 </span>
                 <span className="flex items-center gap-1 font-mono font-bold text-[#004B87] dark:text-aditya-gold">
                   <Phone className="w-3 h-3" />
-                  +91 {proctorMobile}
+                  {proctorMobile}
                 </span>
               </div>
             </div>
@@ -254,25 +275,25 @@ export const NotifyProctorModal: React.FC<NotifyProctorModalProps> = ({
               Cancel
             </button>
 
-            <a
-              href={formatWhatsAppUrl(proctorMobile, message)}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={() => handleProctorChannel('WHATSAPP')}
               className="px-3 py-2 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white flex items-center gap-1.5 transition-all shadow-xs"
               title="Open Direct WhatsApp Chat with Proctor"
             >
               <MessageCircle className="w-3.5 h-3.5" />
               <span>WhatsApp</span>
-            </a>
+            </button>
 
-            <a
-              href={formatSmsUrl(proctorMobile, message)}
+            <button
+              type="button"
+              onClick={() => handleProctorChannel('SMS')}
               className="px-3 py-2 rounded-lg text-xs font-bold bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/60 dark:hover:bg-blue-900/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 flex items-center gap-1.5 transition-all shadow-xs"
               title="Open Direct SMS to Proctor"
             >
               <MessageSquare className="w-3.5 h-3.5" />
               <span>SMS</span>
-            </a>
+            </button>
           </div>
 
           <button
