@@ -1,53 +1,46 @@
-# UI & Theming Guide
+# UI Architecture, Visual Identity & Responsive Theming
 
-The portal implements **Aditya University's** institutional visual identity with full **Light** and **Dark** theme support, custom Tailwind color tokens, an interactive SVG campus map, print styles, and a custom desktop brand cursor.
+## 1. Aditya University Design Identity
 
----
+The platform preserves the signature Aditya University visual system while extending it across five unified Command Center workspaces:
 
-## 1. Tailwind Design Tokens ([`tailwind.config.js`](../tailwind.config.js))
-
-Tailwind is configured with `darkMode: 'class'` and extends the theme under `aditya`:
-
-| Token Group | Values | Usage |
-| --- | --- | --- |
-| `aditya.gold*` | `gold` (`#C59A45`), `gold-bright` (`#D4AF37`), `gold-light` (`#F3E5AB`), `gold-muted` (`#997328`), `gold-dark` (`#7A5A1B`) | Primary accents, active role badges, borders, scrollbars, selection highlights |
-| `aditya.blue*` | `DEFAULT` (`#004B87`), `dark` (`#003B73`), `deep` (`#0F3663`), `navy` (`#0A2540`), `light` (`#EBF3FA`) | Light-mode headings, institutional primary blues |
-| `aditya.navy.*` | `950` (`#101114`) through `500` (`#5c6170`) | Dark-mode charcoal/graphite surfaces and card gradients |
-| Custom Shadows | `gold-sm`, `gold-md`, `gold-lg`, `blue-sm`, `card-glow` | Elevated cards and active buttons |
-| Animations | `pulse-slow` (3s), `spin-slow` (12s) | Live status indicators and decorative motion |
+- **Primary Royal Blue:** `#004B87` (`aditya-navy-*` scale) representing institutional authority and executive governance
+- **Accent Sun Gold:** `#C59A45` / `#D4AF37` (`aditya-gold` tokens) used for primary action indicators, NAAC accreditation badges, active role borders, and timetable highlights
+- **Theme Engine:** Powered by custom `ThemeContext` + Tailwind `class`-based `darkMode`, giving every new and existing component crisp **Light Mode** (`bg-slate-50` / white surfaces) and **Dark Mode** (`#050608` / `#0F1420` navy surfaces) parity without contrast regressions.
 
 ---
 
-## 2. Light & Dark Theme Architecture ([`ThemeContext.tsx`](../src/context/ThemeContext.tsx))
+## 2. Semantic Status Color System (Light & Dark Parity)
 
-- **Default Theme**: `'light'` (set in both `<html className="light">` in `src/app/layout.tsx` and `ThemeProvider` initial state).
-- **Persistence**: Saved to `localStorage` under the key `'aditya-theme'`.
-- **DOM Application**: `applyTheme(t)` toggles `'dark'` and `'light'` classes on `document.documentElement`.
-- **Light Mode Typography & Contrast ([`globals.css`](../src/app/globals.css))**:
-  - Uses a clean `#F8FAFC` background with `#003B73` headings and boosted font weights for legibility on high-DPI displays.
-  - Overrides muted slate utilities (`text-slate-400`–`text-slate-700`) under `html.light` to preserve WCAG-friendly contrast.
-- **Dark Mode**: Uses a charcoal radial gradient (`#22242b` → `#16171b` → `#101114`) with slate borders and gold accents.
-- **Toggle Control**: [`ThemeToggle.tsx`](../src/components/ThemeToggle.tsx) switches between themes from both the login screen and dashboard header.
+### Staff Availability Badges (`STATUS_META` in `src/lib/availability/staffAvailability.ts`)
+| Status | Palette | Usage |
+|---|---|---|
+| `IN_CLASS` | Emerald (`bg-emerald-500/15`, `text-emerald-700 dark:text-emerald-300`) | Active lecture, lab support, or programmer lab session |
+| `FREE_HOUR` | Sky Blue (`bg-sky-500/15`, `text-sky-700 dark:text-sky-300`) | Verified free working period (`LOCATION UNKNOWN` displayed cleanly) |
+| `BREAK` | Amber (`bg-amber-500/15`, `text-amber-700 dark:text-amber-300`) | Standard `S4` Lunch, `VI-T5` shifted `S5` lunch, or short transition recess |
+| `IN_MEETING` | Indigo (`bg-indigo-500/15`, `text-indigo-700 dark:text-indigo-300`) | Recorded departmental or faculty meeting |
+| `ON_DUTY` | Purple (`bg-purple-500/15`, `text-purple-700 dark:text-purple-300`) | Recorded university duty or examination squad assignment |
+| `SCHEDULE_UNKNOWN` | Neutral Slate (`bg-slate-500/15`) | Missing timetable sheet (`31` staff); visually distinct from Free Hour |
+| `OFF_DUTY` | Muted Zinc (`bg-zinc-500/15`) | Outside `09:30–16:30 IST` working hours or Sunday |
 
----
-
-## 3. Custom Brand Cursor ([`CustomCursor.tsx`](../src/components/CustomCursor.tsx))
-
-On desktop devices with fine pointers (`@media (pointer: fine)` and excluding `(pointer: coarse)`):
-
-- [`globals.css`](../src/app/globals.css) sets a fallback PNG cursor (`/aditya-cursor-gold-32.png`) and hides the native pointer over interactive elements (`cursor: none !important`).
-- [`CustomCursor.tsx`](../src/components/CustomCursor.tsx) tracks mouse coordinates with `translate3d` and renders `/aditya-cursor-gold.png` (`36×36px`) centered on the cursor hotspot.
-- Hovering interactive targets (`button`, `a`, `input`, `select`, `textarea`, `[role="button"]`, `.cursor-pointer`) scales the emblem (`scale-125`) with a pulsing gold halo; clicking scales it down (`scale-90`).
-
-### Public Image Assets (`public/`)
-
-| Asset | Purpose |
-| --- | --- |
-| `aditya-cursor.png` | Source emblem image used by `scripts/generate-gold-cursor.js` |
-| `aditya-cursor-gold.png`, `aditya-cursor-gold-32.png` | Gold-themed cursor and brand emblem assets rendered by `CustomCursor`, `AdityaLogo`, and CSS cursor fallback |
+### Institutional Telemetry & Feedback
+- **Simulated Student Telemetry:** Tagged explicitly with amber/slate `"SIMULATED TELEMETRY"` indicators so ERP/Wi-Fi mock values are never mistaken for live hardware connections.
+- **ICP Escalations:** Color-coded urgency chips (`LOW`, `MEDIUM`, `URGENT`) and closed-loop state badges (`OPEN` Rose, `SOLVED / Awaiting Verification` Amber, `VERIFIED` Emerald).
 
 ---
 
-## 4. Print & Academic Dossier Styling
+## 3. Multi-Device Responsive Architecture
 
-[`globals.css`](../src/app/globals.css) includes `@media print` rules that force a white background, black foreground text, restore standard cursor rendering, and hide `<header>`, `<form>`, and `.no-print` elements so [`DossierModal.tsx`](../src/components/DossierModal.tsx) produces clean printable PDF reports via `window.print()`.
+- **Desktop (`lg`+):** Persistent 5-workspace top navigation bar, global quick-search box (jumping straight to matching Student or Staff records), inline Day (`Mon`–`Sat`) and Period (`S1`–`S8` + Live IST) controls, and 12-column split analytical grids.
+- **Tablet (`md`):** Responsive 2-column summary grids, compact header controls, and adaptive workspace tabs.
+- **Mobile (`sm` / `< 640px`):**
+  - Scrollable compact workspace tabs without horizontal page overflow
+  - Responsive stacked staff/student KPI cards
+  - Horizontally scrollable Monday–Saturday timetable tables (`overflow-x-auto`) inside both `TimetableModal.tsx` and `StaffProfileModal.tsx`
+  - Accessible touch targets and modal scroll containers (`max-h-[90vh] overflow-y-auto`)
+
+---
+
+## 4. Custom Micro-Interactions
+- **Dynamic Custom Pointer (`CustomCursor.tsx`):** Preserved branded Aditya gold/navy cursor ring and pointer feedback on interactive controls.
+- **Live IST Wall Clock:** Header displays synchronized `Asia/Kolkata` time and academic period status, with instant toggle between **LIVE (Auto IST)** and manual **Day/Period Simulation**.

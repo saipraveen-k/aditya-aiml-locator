@@ -1,548 +1,65 @@
-# Data Model & Scripts
+# Institutional Data Pipeline & Quality Report
 
-This document describes the TypeScript data structures, static datasets in `src/data/`, and dataset build/verification scripts in `scripts/`.
+## 1. Source Workbooks & Integration Mapping (`src/data/`)
 
----
+All nine institutional spreadsheets located in `src/data/` are parsed and normalized by [`scripts/import-institutional-data.py`](../scripts/import-institutional-data.py) into six canonical JSON datasets inside `src/data/institutional/`. No workbook or sheet is silently ignored.
 
-## 1. Datasets in `src/data/`
-
-| File | Primary Exports | Summary |
-| --- | --- | --- |
-| [`mockStudents.ts`](../src/data/mockStudents.ts) | `MOCK_STUDENTS`, `MOCK_USERS`, `PERIODS_CONFIG`, `findStudent` | **538** student records (B.Tech AIML V Semester), **19** official faculty proctors + `admin` (+ 2 legacy alias keys), 8 daily period slots, and search resolver. Contact fields (`phone`, `email`, `gender`) are synchronized at module load from `STUDENT_CONTACT_MAP`. |
-| [`officialTimetables.ts`](../src/data/officialTimetables.ts) | `OFFICIAL_PERIOD_TIMINGS`, `SUBJECT_TITLES`, `TIMETABLE_T1`–`TIMETABLE_T6`, `getSectionTimetable`, `detectStudentCurrentPeriod` | Mon–Sat schedules (`09:30 AM`–`04:20 PM`) across all 6 tracks, room-specific `T3`/`T4` schedule resolvers, and real-time/simulated period detection engine. |
-| [`officialStaffList.ts`](../src/data/officialStaffList.ts) | `OFFICIAL_STAFF_LIST`, `getFacultyMobile`, `getProctorMobile`, `formatWhatsAppUrl`, `formatSmsUrl`, `generateDetentionAlertMessage`, `generateFacultyScheduleMessage` | **91** staff records (`sNo` 1–91) across Leadership, Professors, Associate/Assistant Professors, Teaching Assistants, and Programmers, plus phone lookup and messaging helpers. |
-| [`officialStudentContacts.ts`](../src/data/officialStudentContacts.ts) | `OFFICIAL_STUDENT_CONTACTS`, `STUDENT_CONTACT_MAP`, `getStudentContact`, WhatsApp/SMS/Email helpers | Verified student phone numbers, institutional emails, and gender metadata mapped by roll number. |
-| [`icpTickets.ts`](../src/data/icpTickets.ts) | `ICP_CATEGORIES`, `INITIAL_ICP_TICKETS`, `loadIcpTickets`, `saveIcpTickets`, `generateNextTicketNumber` | 5 infraction category definitions, 4 pre-seeded tickets (`TK-2026-001` to `TK-2026-004`), and `localStorage` CRUD utilities. |
-| [`realStudentRoster.json`](../src/data/realStudentRoster.json) | Raw JSON array | Source roster of **538** students used by dataset build and audit scripts. |
-
----
-
-## 2. Section Breakdown (538 Students)
-
-As verified in [`scripts/verify-all-data.js`](../scripts/verify-all-data.js):
-
-| Section Code | Student Count |
-| --- | ---: |
-| `T1(NS)` | 59 |
-| `T2(MAD)` | 63 |
-| `T3(CA1)` | 138 |
-| `T4(CA2)` | 123 |
-| `T5(T-HUB)` | 94 |
-| `T6(CA3)` | 61 |
-| **Total** | **538** |
+| # | Source Workbook | Sheets Parsed | Extracted Entities & Normalization Role |
+|---|---|---|---|
+| 1 | `staff list.xlsx` | `Staff list Updated` | Authoritative faculty & programmer master (`Emp ID`, Name, Designation, Category, Mobile). Cross-checked for mobile shifts. |
+| 2 | `AIML_INDIVIDUALS.xlsx` | `INDIVIDUALS`, `Sheet1`, `VI-T1..T6`, `IV-T1..T11` | Individual Monday–Saturday staff & programmer timetables (preserving `\n` multi-assignments & shaded lab-support cells), cross-referenced faculty contacts, and room/subject lookup matrices. |
+| 3 | `Course allocation (1) (3).xls` | `Sheet1` | Legacy BIFF `.xls` faculty course & mathematics allocations (`411`, `2850`, etc.) merged into staff duties. |
+| 4 | `AIML_IVSEM_TIMETABLE_07-12-26.xlsx` | `IV-T1`..`IV-T11` *(skips 2 legacy `III-TT1` sheets as INFO)* | Normalized IV Semester section timetables (`11` sections: `TT-1`..`TT-11`), merged multi-period blocks, classrooms, and course-to-faculty maps. |
+| 5 | `AIML_VISEM_TIMETABLES_07-12-26.xlsx` | `VI-T1`..`VI-T6` | Normalized VI Semester section timetables (`6` sections: `TT-1`..`TT-6`, including `VI-T5 THUB` shifted `S5` lunch). |
+| 6 | `AIML(IV&VI).xlsx` | `VI-SEM`, `IV-SEM(AIML)`, `IV-SEM(MS)` | Master student enrollment rosters (`2,006` students across Semesters `IV` & `VI`), home room/section mappings, and course-faculty allocations per roll number. |
+| 7 | `IV sem proctoring list_final.xlsx` | `Sheet1`, `Sheet2` | Authoritative IV Semester Academic Proctor assignments (`63` total institutional proctors; flags conflicting mapping on `26B21AI163`). |
+| 8 | `2026-27_VI sem Proctoring Mapping.xlsx` | Section / Proctor sheets | Authoritative VI Semester Academic Proctor assignments (`AIML-1`..`AIML-6`, `539` students). |
+| 9 | `2026-27_IV_Microsoft_Google Cloud_Proctor mapping.xlsx` | `Microsoft`, `Google Cloud` | Industry certification cloud-program mentors (`cloudProgramProctor`) stored separately so they **never overwrite** `academicProctor`. |
 
 ---
 
-## 3. Data Architecture Diagrams
+## 2. Generated Datasets (`src/data/institutional/`)
 
-### Entity-Relationship Diagram
-
-```mermaid
-erDiagram
-    STUDENT_ROSTER ||--|| STUDENTS : "generates"
-    STUDENT_CONTACTS ||--|| STUDENTS : "hydrates phone/email/gender"
-    STAFF_DIRECTORY ||--o{ USER_ACCOUNTS : "maps staff empId"
-    USER_ACCOUNTS ||--o{ STUDENTS : "assignedWardRollNos"
-    PROCTORS ||--o{ STUDENTS : "mentors"
-    STUDENTS ||--o{ SUBJECT_ATTENDANCE : "has"
-    STUDENTS ||--|| DIGITAL_TELEMETRY : "reports"
-    STUDENTS ||--|| ATTENDANCE_DISCREPANCIES : "audited by"
-    STUDENTS ||--o{ ICP_TICKETS : "escalated in"
-    STUDENTS }o--|| SECTION_TIMETABLES : "follows section"
-    PERIOD_TIMINGS ||--o{ SECTION_TIMETABLES : "defines slots"
-
-    STUDENT_ROSTER {
-        number sNo
-        string rollNo PK
-        string name
-        string timetableCode
-        string facultyName
-        string facultyId FK
-        string classCode
-        string roomNo
-        string floor
-        string building
-    }
-
-    STUDENTS {
-        string rollNo PK
-        string name
-        enum gender
-        string branch
-        string degree
-        string year
-        string semester
-        string section
-        string classCode
-        string assignedRoom
-        string building
-        string floor
-        number cgpa
-        string email
-        string phone
-        number overallAttendance
-        number totalClassesConducted
-        number totalClassesAttended
-        enum attendanceStatus
-        enum defaultStatus
-        string networkLocation
-        string networkTime
-    }
-
-    STUDENT_CONTACTS {
-        number sNo
-        string rollNo PK
-        string name
-        enum gender
-        string phone
-        string email
-    }
-
-    STAFF_DIRECTORY {
-        number sNo
-        string empId PK
-        string name
-        string designation
-        string mobile
-        enum category
-        string department
-        string duties
-        string email
-    }
-
-    USER_ACCOUNTS {
-        string id PK
-        string empId FK
-        string name
-        string email
-        enum role
-        string title
-        string department
-        string cabin
-        string phone
-        array assignedWardRollNos
-    }
-
-    PROCTORS {
-        string email PK
-        string name
-        string designation
-        string department
-        string cabin
-        string phone
-    }
-
-    SUBJECT_ATTENDANCE {
-        string rollNo FK
-        string code
-        string name
-        string faculty
-        number conducted
-        number attended
-        number percentage
-        string color
-    }
-
-    PERIOD_TIMINGS {
-        string id PK
-        string label
-        string timeRange
-        string start
-        string end
-        boolean isBreak
-    }
-
-    SECTION_TIMETABLES {
-        string section
-        enum day
-        string periodId FK
-        string subjectCode
-        string subjectName
-        string facultyName
-        string facultyCabin
-        string roomNo
-        string building
-        string floor
-        enum roomType
-        boolean isBreak
-        boolean isDoublePeriod
-    }
-
-    DIGITAL_TELEMETRY {
-        string rollNo FK
-        string wifiApId
-        string wifiApLocation
-        number signalStrengthDbm
-        string macAddress
-        string dhcpLeaseTime
-        boolean erpAttendanceMarked
-        string erpTimestamp
-        enum lmsStatus
-        string lmsLastActive
-        number confidenceScore
-    }
-
-    ATTENDANCE_DISCREPANCIES {
-        string rollNo FK
-        boolean hasDiscrepancy
-        enum type
-        string title
-        string description
-        string detectedLocation
-        string scheduledLocation
-        string timeDetected
-        string recommendedAction
-    }
-
-    ICP_TICKETS {
-        string id PK
-        string ticketNumber
-        string studentRoll FK
-        string studentName
-        string studentSection
-        string studentRoom
-        string proctorName
-        string facultyName
-        array categories
-        string description
-        enum urgency
-        enum status
-        string createdDate
-        string resolvedAt
-        boolean facultyVerified
-        string facultyVerifiedAt
-        string reopenedAt
-    }
-```
-
-### Data Build & Runtime Integration Flow
-
-```mermaid
-flowchart LR
-    roster["realStudentRoster.json (538 students)"] --> scripts["scripts/build-full-database.js & generate-mock-students.js"]
-    scripts --> mock["src/data/mockStudents.ts (MOCK_STUDENTS & MOCK_USERS)"]
-    contacts["src/data/officialStudentContacts.ts (STUDENT_CONTACT_MAP)"] -->|Module-load sync| mock
-    timetables["src/data/officialTimetables.ts (Mon-Sat T1-T6)"] --> periodEngine["detectStudentCurrentPeriod()"]
-    mock --> app["src/app/page.tsx (Locator & Dashboards)"]
-    periodEngine --> app
-    staff["src/data/officialStaffList.ts (91 Staff)"] --> app
-    icpSeed["src/data/icpTickets.ts (INITIAL_ICP_TICKETS)"] --> localStore["Browser localStorage (aditya_aiml_icp_tickets_v1)"]
-    localStore <--> app
-```
-
-### ICP Ticket Lifecycle (`IcpTicket.status`)
-
-```mermaid
-stateDiagram-v2
-    [*] --> OPEN : Faculty raises ticket
-    OPEN --> SOLVED : Proctor marks solved with remarks
-    SOLVED --> VERIFIED : Faculty verifies & closes
-    SOLVED --> OPEN : Faculty reopens with reason
-    VERIFIED --> [*]
-```
+| Output File | Count / Contents | Notes |
+|---|---|---|
+| `staffMaster.json` | **137 Staff** | `125` Emp-ID holders + `12` external timetable faculty (`EXT-*`). Merged via Emp ID + verified name aliases (e.g., `5054 BULUSU KAMESWARA SARMA`, `6974 SATYAVADA S LAKSHMI SRI HARINI`). |
+| `studentsMaster.json` | **2,006 Students** | `1,467` IV Sem (`25B11AI...` / `26B21AI...`) + `539` VI Sem (`24B11AI...`), each carrying independent `academicProctor`, optional `cloudProgramProctor`, `proctorConflicts`, and `courseAllocations`. |
+| `proctorsMaster.json` | **63 Proctors** | Linked by Emp ID with separated `academicWardsIV`, `academicWardsVI`, and `cloudWards`. |
+| `timetablesMaster.json` | **17 Section Schedules** | 11 IV-Sem + 6 VI-Sem `AcademicSection` objects, using canonical 8-slot `S1`..`S8` IST bell timings (`W.E.F. 07-12-2026`). |
+| `courseAllocations.json` | Course Allocation Index | Student-to-subject faculty mappings extracted from `AIML(IV&VI).xlsx`. |
+| `dataQualityReport.json` | **404 Quality Issues** | Full machine-readable log of unresolved/conflicting institutional records. |
 
 ---
 
-## 4. Tabular Schema Reference (Tables & Column Names)
+## 3. Data Quality Report Summary (Latest Run)
 
-### `student_roster` (`src/data/realStudentRoster.json`)
-
-| Column Name | Type | Description |
-| --- | --- | --- |
-| `sNo` | `number` | Serial number |
-| `rollNo` | `string` | Unique student roll number (e.g., `24B11AI005`) |
-| `name` | `string` | Student full name |
-| `timetableCode` | `string` | Section/track code (`T1(NS)`–`T6(CA3)`) |
-| `facultyName` | `string` | Assigned faculty proctor name |
-| `facultyId` | `string` | Assigned proctor employee ID |
-| `classCode` | `string` | Class/batch code (e.g., `C1`) |
-| `roomNo` | `string` | Assigned homeroom number |
-| `floor` | `string` | Building floor |
-| `building` | `string` | Campus building name |
-
-### `student_contacts` (`StudentContact` in `src/data/officialStudentContacts.ts`)
-
-| Column Name | Type | Description |
-| --- | --- | --- |
-| `sNo` | `number` | Serial number |
-| `rollNo` | `string` | Student roll number (primary/foreign key) |
-| `name` | `string` | Student full name |
-| `gender` | `'M' \| 'F'` | Student gender |
-| `phone` | `string` | 10-digit mobile number |
-| `email` | `string` | Institutional or personal email address |
-
-### `students` (`Student` in `src/data/mockStudents.ts`)
-
-| Column Name | Type | Description |
-| --- | --- | --- |
-| `rollNo` | `string` | Primary key (unique roll number) |
-| `name` | `string` | Student full name |
-| `gender` | `'M' \| 'F'` (optional) | Student gender (synced from `STUDENT_CONTACT_MAP`) |
-| `branch` | `string` | Department/branch |
-| `degree` | `string` | Degree program |
-| `year` | `string` | Academic year |
-| `semester` | `string` | Current semester |
-| `section` | `string` | Section / timetable track |
-| `classCode` | `string` | Class code |
-| `assignedRoom` | `string` | Default classroom number |
-| `building` | `string` | Assigned campus building |
-| `floor` | `string` | Assigned floor |
-| `cgpa` | `number` | Cumulative GPA |
-| `email` | `string` | Student email (synced from `STUDENT_CONTACT_MAP`) |
-| `phone` | `string` | Student phone (synced from `STUDENT_CONTACT_MAP`) |
-| `avatarUrl` | `string` | Profile image URL |
-| `proctor` | `ProctorInfo` | Nested assigned proctor object |
-| `overallAttendance` | `number` | Aggregate attendance percentage |
-| `totalClassesConducted` | `number` | Total classes conducted |
-| `totalClassesAttended` | `number` | Total classes attended |
-| `attendanceStatus` | `'Good Standing' \| 'Low Attendance Alert' \| 'Critical Shortage'` | Attendance standing tier |
-| `subjects` | `SubjectAttendance[]` | Per-subject attendance records |
-| `timetable` | `Record<string, TimetableSlot>` | Student period slots |
-| `defaultStatus` | `'PRESENT' \| 'ABSENT'` | Current presence state |
-| `discrepancy` | `DiscrepancyInfo` | Scheduled vs. network discrepancy audit |
-| `networkLocation` | `string` | Latest network-detected location |
-| `networkTime` | `string` | Timestamp of latest network ping |
-| `telemetry` | `DigitalTelemetry` | Wi-Fi AP, DHCP, ERP, and LMS telemetry |
-
-### `staff_directory` (`StaffMember` in `src/data/officialStaffList.ts`)
-
-| Column Name | Type | Description |
-| --- | --- | --- |
-| `sNo` | `number` | Serial number |
-| `empId` | `string` | Unique employee ID |
-| `name` | `string` | Staff member full name |
-| `designation` | `string` | Academic/administrative title |
-| `mobile` | `string` | Contact mobile number |
-| `category` | `'LEADERSHIP' \| 'PROFESSOR' \| 'ASSOCIATE_PROFESSOR' \| 'ASSISTANT_PROFESSOR' \| 'TEACHING_ASST' \| 'PROGRAMMER'` | Staff role tier |
-| `department` | `string` | Department name |
-| `duties` | `string` (optional) | Special departmental duties |
-| `email` | `string` (optional) | Staff email address |
-
-### `user_accounts` (`UserAccount` in `src/data/mockStudents.ts`)
-
-| Column Name | Type | Description |
-| --- | --- | --- |
-| `id` | `string` | Account ID (e.g., `usr_admin`, `usr_2237`) |
-| `name` | `string` | Display name |
-| `email` | `string` | Login email |
-| `role` | `'ADMIN' \| 'PROCTOR'` | Portal access role |
-| `title` | `string` | Official title |
-| `department` | `string` | Department name |
-| `cabin` | `string` | Faculty cabin location |
-| `avatarUrl` | `string` | Avatar URL |
-| `assignedWardRollNos` | `string[]` (optional) | Assigned student `rollNo` list |
-| `phone` | `string` (optional) | Contact phone |
-| `empId` | `string` (optional) | Employee ID |
-
-### `proctors` (`ProctorInfo` in `src/data/mockStudents.ts`)
-
-| Column Name | Type | Description |
-| --- | --- | --- |
-| `name` | `string` | Proctor name |
-| `designation` | `string` | Proctor designation |
-| `department` | `string` | Department |
-| `cabin` | `string` | Cabin room & building |
-| `phone` | `string` | Proctor phone |
-| `email` | `string` | Proctor email |
-| `avatarUrl` | `string` | Avatar URL |
-
-### `subject_attendance` (`SubjectAttendance` in `src/data/mockStudents.ts`)
-
-| Column Name | Type | Description |
-| --- | --- | --- |
-| `code` | `string` | Subject code (e.g., `CN`, `ML`, `OOAD`) |
-| `name` | `string` | Full subject title |
-| `faculty` | `string` | Teaching faculty name |
-| `conducted` | `number` | Classes conducted |
-| `attended` | `number` | Classes attended |
-| `percentage` | `number` | Attendance percentage |
-| `color` | `string` | UI color token/hex |
-
-### `period_timings` (`OFFICIAL_PERIOD_TIMINGS` in `src/data/officialTimetables.ts`)
-
-| Column Name | Type | Description |
-| --- | --- | --- |
-| `id` | `string` | Period ID (`P1`–`P7`, `LUNCH`) |
-| `label` | `string` | Display label (`Period 1`, `Lunch Break`) |
-| `timeRange` | `string` | Formatted interval (`09:30 AM - 10:20 AM`) |
-| `start` | `string` | 24-hour start (`09:30`) |
-| `end` | `string` | 24-hour end (`10:20`) |
-| `isBreak` | `boolean` (optional) | Break indicator |
-
-### `section_timetables` (`DaySchedule`, `OfficialPeriodSlot`, `TimetableSlot`)
-
-| Column Name | Type | Description |
-| --- | --- | --- |
-| `day` | `'Mon' \| 'Tue' \| 'Wed' \| 'Thu' \| 'Fri' \| 'Sat'` | Day of week (`DaySchedule`) |
-| `dayName` | `string` | Full day name (`DaySchedule`) |
-| `periodId` | `string` | Period key (`P1`–`P7`, `LUNCH`) |
-| `periodNumber` | `number \| string` | Numeric period or `'Break'` |
-| `label` | `string` | Period display label (`OfficialPeriodSlot`) |
-| `timeRange` | `string` | Formatted time window |
-| `startTime` | `string` | Start time (`HH:MM`, `OfficialPeriodSlot`) |
-| `endTime` | `string` | End time (`HH:MM`, `OfficialPeriodSlot`) |
-| `subjectCode` | `string` | Subject code |
-| `subjectName` | `string` | Subject title |
-| `facultyName` / `facultyInCharge` | `string` | Assigned faculty name |
-| `facultyCabin` | `string` | Faculty cabin location |
-| `roomNo` | `string` | Classroom/lab number |
-| `building` | `string` | Building name |
-| `floor` | `string` | Floor |
-| `roomType` | `'Lecture Hall' \| 'Computer Lab' \| 'Seminar Hall' \| 'Library' \| 'Cafeteria'` | Room classification (`TimetableSlot`) |
-| `isBreak` | `boolean` (optional) | Break indicator |
-| `isDoublePeriod` | `boolean` (optional) | Lab/double-period flag (`OfficialPeriodSlot`) |
-
-### `digital_telemetry` (`DigitalTelemetry` in `src/data/mockStudents.ts`)
-
-| Column Name | Type | Description |
-| --- | --- | --- |
-| `wifiApId` | `string` | Aruba Wi-Fi Access Point ID |
-| `wifiApLocation` | `string` | Physical AP location |
-| `signalStrengthDbm` | `number` | Signal strength (dBm) |
-| `macAddress` | `string` | Device MAC address |
-| `dhcpLeaseTime` | `string` | DHCP lease timestamp/duration |
-| `erpAttendanceMarked` | `boolean` | Whether ERP attendance is marked |
-| `erpTimestamp` | `string` | ERP mark time |
-| `lmsStatus` | `'Active Session' \| 'Idle' \| 'Logged Off'` | LMS session status |
-| `lmsLastActive` | `string` | Last LMS activity timestamp |
-| `confidenceScore` | `number` | Computed presence confidence score |
-
-### `attendance_discrepancies` (`DiscrepancyInfo` in `src/data/mockStudents.ts`)
-
-| Column Name | Type | Description |
-| --- | --- | --- |
-| `hasDiscrepancy` | `boolean` | Discrepancy flag |
-| `type` | `'SCHEDULED_ABSENT_BUT_CAMPUS_ONLINE' \| 'CLASS_ABSENT_NO_SIGNAL' \| 'WRONG_LOCATION' \| 'NONE'` | Discrepancy classification |
-| `title` | `string` | Short alert title |
-| `description` | `string` | Detailed explanation |
-| `detectedLocation` | `string` | Actual detected campus location |
-| `scheduledLocation` | `string` | Expected classroom from timetable |
-| `timeDetected` | `string` | Detection timestamp |
-| `recommendedAction` | `string` | Suggested proctor/HOD action |
-
-### `icp_tickets` (`IcpTicket` in `src/data/icpTickets.ts`)
-
-| Column Name | Type | Description |
-| --- | --- | --- |
-| `id` | `string` | Internal ticket ID (e.g., `tk_2026_001`) |
-| `ticketNumber` | `string` | Human-readable ticket number (`TK-2026-001`) |
-| `studentRoll` | `string` | Student roll number |
-| `studentName` | `string` | Student full name |
-| `studentSection` | `string` | Student section |
-| `studentRoom` | `string` | Student classroom |
-| `proctorName` | `string` | Assigned proctor name |
-| `proctorCabin` | `string` | Proctor cabin |
-| `proctorPhone` | `string` | Proctor phone |
-| `facultyName` | `string` | Reporting faculty name |
-| `facultyDesignation` | `string` (optional) | Reporting faculty designation |
-| `categories` | `IcpTicketCategory[]` | `'RECORD_PENDING' \| 'IRREGULAR_ATTENDANCE' \| 'PROJECT_NOT_COMPLETED' \| 'RASH_BEHAVIOUR' \| 'OTHER'` |
-| `description` | `string` | Incident/infraction description |
-| `urgency` | `'LOW' \| 'MEDIUM' \| 'URGENT'` | Escalation priority |
-| `status` | `'OPEN' \| 'SOLVED' \| 'VERIFIED'` | Ticket workflow state |
-| `timestamp` | `string` | Formatted display timestamp |
-| `createdDate` | `string` | ISO creation timestamp |
-| `resolutionRemarks` | `string` (optional) | Proctor resolution notes |
-| `resolvedAt` | `string` (optional) | Resolution timestamp |
-| `resolvedBy` | `string` (optional) | Resolver name |
-| `facultyVerified` | `boolean` (optional) | Closed-loop faculty verification flag |
-| `facultyVerifiedBy` | `string` (optional) | Verifying faculty name |
-| `facultyVerifiedAt` | `string` (optional) | Verification timestamp |
-| `facultyVerificationRemarks` | `string` (optional) | Verification notes |
-| `reopenedAt` | `string` (optional) | Reopen timestamp |
-| `reopenedBy` | `string` (optional) | Faculty who reopened the ticket |
-| `reopenReason` | `string` (optional) | Reason for reopening |
+| Metric | Value | Meaning / Resolution Handling |
+|---|---|---|
+| Total Unique Staff | `137` | Canonical profiles after Emp ID + alias deduplication |
+| Staff With Verified Timetable | `106` | Active weekly grid in `AIML_INDIVIDUALS.xlsx` |
+| Staff Without Timetable Sheet | `31` | Classified strictly as `SCHEDULE_UNKNOWN` (never `FREE_HOUR`) |
+| Unmatched Faculty Without Emp ID | `12` | External/T-Hub instructors flagged `WARNING` (`EXT-*`) |
+| Total Students (IV / VI) | `2,006` (`1,467` / `539`) | Zero duplicate roll numbers |
+| Total Canonical Proctors | `63` | Academic & Cloud mappings kept cleanly separated |
+| Unmapped Academic Proctor Students | `120` | `85` Microsoft + `35` Google Cloud students lacking an academic proctor row in `IV sem proctoring list_final.xlsx`; reported transparently |
+| Missing Student Timetable Assignments | `164` | Cloud-track or unsectioned students with no section row in `AIML(IV&VI).xlsx`; flagged cleanly |
+| Invalid or Missing Contacts | `24` | Includes shifted programmer mobile sequence (`5512`–`6528`) cross-checked between `staff list.xlsx` & `AIML_INDIVIDUALS.xlsx` (`CONFLICTING_CONTACT`) and missing numbers |
+| Proctor Mapping Error (`ERROR`) | `1` | Roll `26B21AI163` mapped to `G.V.S. Srinivas` in `Sheet1` and `K. Naga Jyothi` in `Sheet2` of `IV sem proctoring list_final.xlsx` — preserved in `proctorConflicts` for manual HOD review |
+| Skipped Legacy Sheets (`INFO`) | `2` | Legacy `III-TT1 (2)` and `III-TT1 (3)` (`W.E.F 29-06-2026`) inside `AIML_IVSEM_TIMETABLE_07-12-26.xlsx` logged & excluded from IV-sem resolution |
 
 ---
 
-## 5. Key TypeScript Interfaces
+## 4. Re-Running Ingestion & Verification Scripts
 
-### `Student` (`src/data/mockStudents.ts`)
-
-```ts
-export interface Student {
-  rollNo: string;
-  name: string;
-  gender?: 'M' | 'F';
-  branch: string;
-  degree: string;
-  year: string;
-  semester: string;
-  section: string;
-  classCode: string;
-  assignedRoom: string;
-  building: string;
-  floor: string;
-  cgpa: number;
-  email: string;
-  phone: string;
-  avatarUrl: string;
-  proctor: ProctorInfo;
-  overallAttendance: number;
-  totalClassesConducted: number;
-  totalClassesAttended: number;
-  attendanceStatus: 'Good Standing' | 'Low Attendance Alert' | 'Critical Shortage';
-  subjects: SubjectAttendance[];
-  timetable: Record<string, TimetableSlot>;
-  defaultStatus: 'PRESENT' | 'ABSENT';
-  discrepancy: DiscrepancyInfo;
-  networkLocation: string;
-  networkTime: string;
-  telemetry: DigitalTelemetry;
-}
+### Re-Ingest Excel Workbooks
+```bash
+python -m pip install openpyxl xlrd
+python scripts/import-institutional-data.py
 ```
 
-### `UserAccount` (`src/data/mockStudents.ts`)
-
-```ts
-export interface UserAccount {
-  id: string;
-  name: string;
-  email: string;
-  role: 'ADMIN' | 'PROCTOR';
-  title: string;
-  department: string;
-  cabin: string;
-  avatarUrl: string;
-  assignedWardRollNos?: string[];
-  phone?: string;
-  empId?: string;
-}
-```
-
-### `IcpTicket` (`src/data/icpTickets.ts`)
-
-```ts
-export type IcpTicketCategory =
-  | 'RECORD_PENDING'
-  | 'IRREGULAR_ATTENDANCE'
-  | 'PROJECT_NOT_COMPLETED'
-  | 'RASH_BEHAVIOUR'
-  | 'OTHER';
-
-export type IcpUrgency = 'LOW' | 'MEDIUM' | 'URGENT';
-export type IcpStatus = 'OPEN' | 'SOLVED' | 'VERIFIED';
-```
-
-Each `IcpTicket` captures student details, assigned proctor metadata, reporting faculty info, `categories[]`, `description`, `urgency`, `status`, resolution fields (`resolutionRemarks`, `resolvedAt`, `resolvedBy`), and closed-loop verification/reopen fields (`facultyVerified`, `facultyVerifiedBy`, `facultyVerifiedAt`, `facultyVerificationRemarks`, `reopenedAt`, `reopenedBy`, `reopenReason`).
-
----
-
-## 6. Utility & Build Scripts (`scripts/`)
-
-### Dataset Construction & Mapping
-
-| Script | Purpose |
-| --- | --- |
-| `build-roster.js` | Builds initial student roster data from parsed timetable pages. |
-| `build-complete-538-dataset.js` | Combines timetable selection lists (`TT_PAGES`) across all 6 sections into the complete 538-student dataset. |
-| `build-full-database.js` | Reads `src/data/realStudentRoster.json`, maps the 19 official proctors, and deterministically generates student telemetry, attendance, and timetable fields. |
-| `generate-mock-students.js` | Generates `src/data/mockStudents.ts` from `src/data/realStudentRoster.json` using seeded PRNG values. |
-| `test-room-mapping.js` | Enriches `src/data/realStudentRoster.json` with `classCode`, `roomNo`, `floor`, and `building` mappings across all 6 tracks. |
-
-### Verification & Asset Scripts
-
-| Script | Purpose |
-| --- | --- |
-| `verify-all-data.js` | Audits `src/data/realStudentRoster.json` to assert 538 total students, exact section counts (`T1(NS)`–`T6(CA3)`), and 19 proctor assignments. |
-| `process-cursor.js` | Pure Node.js PNG decoder/encoder (with CRC32 and `zlib`) for processing transparent cursor PNGs. |
-| `generate-gold-cursor.js` | Generates metallic gold Aditya "A" cursor assets in `public/` from `public/aditya-cursor.png`. |
+### Verification & Test Suites
+1. **Unit, Data Consistency & Availability Engine Suite** ([`scripts/verify-institutional-platform.ts`](../scripts/verify-institutional-platform.ts)):
+   Covers all 9 workbooks consistency, proctor separation & conflict retention, session HMAC verification, RBAC contact masking & ward isolation, IV & VI semester timetable resolution (including `VI-T5` shifted lunch), staff search & profile, all 7 staff status classifications (`IN_CLASS`, `FREE_HOUR`, `BREAK`, `IN_MEETING`, `ON_DUTY`, `SCHEDULE_UNKNOWN`, `OFF_DUTY` Sunday & after-hours), multi-section & multiline multi-assignments, programmer schedules, Free-Hour Intelligence, and ICP ticket lifecycle.
+2. **Live Server API & Security Integration Suite** ([`scripts/verify-api-and-security.mjs`](../scripts/verify-api-and-security.mjs)):
+   Runs against `next start` to verify zero unauthenticated PII in SSR HTML, HTTP `401` gating on private endpoints, `HttpOnly` session cookies, audited `/api/institutional/contact` reveal, HTTP `403` Proctor non-ward contact isolation, and cookie cleanup on logout.
+3. **Classroom / Building Mapping Test** ([`scripts/test-room-mapping.js`](../scripts/test-room-mapping.js)): Verifies campus building & floor mapping helpers.

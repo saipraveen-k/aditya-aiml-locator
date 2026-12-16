@@ -1,120 +1,78 @@
-# Aditya University — AIML Student Presence & Locator Portal
+# Aditya University AIML Institutional Intelligence Platform
 
-An **Agentic AI Student Presence, Spatial Locator & Intensive Care Proctoring (ICP)** web application built with **Next.js 14**, **React 18**, **TypeScript**, and **Tailwind CSS** for the **Department of Artificial Intelligence & Machine Learning (AIML)** at **Aditya University**.
+> **Department of Artificial Intelligence & Machine Learning**  
+> **Aditya University • Aditya Knowledge City, Surampalem, Andhra Pradesh**
 
-The portal enables the Head of Department (HOD) and 19 official Faculty Proctors to track real-time scheduled vs. network-detected student presence across **538 student records**, **6 academic sections**, and **91 department staff profiles**, manage attendance interventions, and run closed-loop **Intensive Care Proctoring (ICP)** escalation workflows.
-
----
-
-## Key Capabilities
-
-- **Role-Based Institutional Access (`ADMIN` & `PROCTOR`)**
-  - **HOD / Admin Portal (`ADMIN`)**: Campus-wide visibility across all 538 students, 6 sections (`T1(NS)`–`T6(CA3)`), discrepancy audits, critical detention rosters (`< 60%`), and faculty staff directory.
-  - **Faculty Proctor Portal (`PROCTOR`)**: Personalized mentorship dashboard for 19 official faculty proctors with ward-specific attendance health metrics, quick ward selection, and direct communication tools.
-- **Zero-Hardware Spatial Locator & Live Timetable Engine (`LOCATOR` Workspace)**
-  - Supports roll-number, name, section, and natural-language search queries (e.g., *"Where is 24B11AI005 right now?"*).
-  - Automatically resolves the active class period (`P1`–`P7` and `LUNCH`) against official Mon–Sat section timetables, with manual day/period simulation controls.
-  - Displays interactive campus building previews (`Bhaskara Bhavan`, `Cotton Bhavan`, `Central Library`, `Ramanujan Bhavan`, `Newton Bhavan`) and simulated Aruba Wi-Fi AP / DHCP / ERP / LMS telemetry.
-- **Attendance Analytics & Detention Management**
-  - Interactive SVG Donut/Pie attendance breakdowns (`≥ 75%` Good Standing, `65%–74.9%` Condonation Alert, `60%–64.9%` Detention Shortage, `< 60%` Critical Detention).
-  - Dedicated **Critical Detention List** modal with batch and per-proctor WhatsApp/SMS alert dispatch.
-- **Intensive Care Proctoring (`ICP` Workspace)**
-  - Closed-loop academic infraction and mentorship ticketing (`OPEN` → `SOLVED` → `VERIFIED`, with faculty reopen support).
-  - Five infraction categories (`RECORD_PENDING`, `IRREGULAR_ATTENDANCE`, `PROJECT_NOT_COMPLETED`, `RASH_BEHAVIOUR`, `OTHER`), urgency levels (`LOW`, `MEDIUM`, `URGENT`), real-time toasts, and `localStorage` persistence.
-- **Multi-Channel Faculty & Student Communication + Official Dossier Export**
-  - Pre-formatted WhatsApp (`wa.me`), SMS (`sms:`), and Email (`mailto:`) outreach for proctors, teaching faculty, and wards.
-  - Print/PDF-ready **Official Academic Dossier** (`DossierModal`).
+An institutional command center built with **Next.js 14 (App Router)**, **React 18**, **TypeScript**, and **Tailwind CSS** that integrates real departmental workbooks for **IV & VI Semester students (2,006 records)**, **137 staff members (faculty, leadership, and lab programmers)**, **63 academic/cloud proctors**, semester-aware class/staff timetable resolution (`Asia/Kolkata`), **Free-Hour Intelligence**, **Intensive Care Proctoring (ICP)**, **Attendance Intelligence**, and an audited **Institutional Directory & Data Quality** workspace.
 
 ---
 
-## Tech Stack
+## Core Workspaces
 
-| Layer | Technology |
-| --- | --- |
-| Framework | Next.js `14.2.15` (App Router) |
-| UI Library | React `18.3.1` |
-| Language | TypeScript `5.6.3` (`strict` mode) |
-| Styling | Tailwind CSS `3.4.14`, PostCSS, custom light/dark themes |
-| Icons & Motion | `lucide-react`, `framer-motion` |
-| Utilities | `clsx`, `tailwind-merge` |
+| # | Workspace | Purpose |
+|---|---|---|
+| 1 | **Student Locator** (`LOCATOR`) | Multi-semester (`IV` & `VI`) student search by Roll Number, Name, Section, or natural language (`where is ...`), live/simulated weekday & period (`S1`–`S8`) resolution, Academic + Cloud Program proctor badges, scheduled classroom locator, simulated telemetry disclosure, PDF dossier print, and notification modals. |
+| 2 | **Staff Locator** (`STAFF`) | Real-time period-wise status classification (`IN_CLASS`, `FREE_HOUR`, `BREAK`, `IN_MEETING`, `ON_DUTY`, `SCHEDULE_UNKNOWN`, `OFF_DUTY`), smart search across Emp ID / name / designation / subject / section / room / department, dedicated Staff Profile & Monday–Saturday weekly timetable modal, and **Free-Hour Intelligence** (continuous free blocks, upcoming classes, workload distribution). |
+| 3 | **Intensive Care Proctoring** (`ICP`) | Closed-loop escalation ticketing (`OPEN` → `SOLVED` by Proctor → `VERIFIED` or Reopened by Faculty) backed by local persistence and institutional audit logs. |
+| 4 | **Attendance Intelligence** (`ATTENDANCE`) | Role-scoped attendance analytics across IV & VI semesters (full department for HOD/Admin, assigned proctoring wards for Faculty Proctors), standing filters (`Good`, `Low Attendance Alert`, `Critical Shortage`), and detention notice workflow. |
+| 5 | **Institutional Directory** (`DIRECTORY`) | Canonical 63-Proctor ward matrix (separating Academic wards from Microsoft / Google Cloud program wards), Data Quality Report viewer (`404` tracked findings across source spreadsheets), and server Audit Trail. |
 
 ---
 
-## Getting Started
+## Key Institutional Dataset Summary (Latest Extraction)
+
+Extracted from all 9 institutional Excel workbooks in `src/data/` via [`scripts/import-institutional-data.py`](scripts/import-institutional-data.py):
+
+- **Total Unique Staff:** `137` (`125` core/allied staff with verified Employee IDs + `12` external/allied timetable instructors without Employee IDs)
+- **Staff Schedule Coverage:** `106` with verified weekly timetables (`AIML_INDIVIDUALS.xlsx`), `31` without a timetable sheet (`SCHEDULE_UNKNOWN` when active)
+- **Total Students:** `2,006`
+  - **IV Semester:** `1,467`
+  - **VI Semester:** `539`
+- **Total Proctors:** `63` (Academic + Microsoft / Google Cloud mappings preserved independently without overwrite)
+- **Data Quality Report Findings:** `404` tracked records (`1` Error, `389` Warnings, `14` Info) — unresolved records, missing contacts, unmapped proctors (`120` cloud-program students without academic proctor), missing student timetables (`164`), and faculty conflicts are surfaced transparently without fabricating missing records.
+
+---
+
+## Quick Start & Commands
 
 ### Prerequisites
+- **Node.js 18+** & **npm**
+- **Python 3.10+** (only needed if re-running Excel ingestion: `pip install openpyxl xlrd`)
 
-- **Node.js** `18+` (verified with Node `v22.14.0`)
-- **npm** `9+` (verified with npm `10.9.2`)
-
-### Installation
-
+### Installation & Local Development
 ```bash
 npm install
+npm run dev          # Starts Next.js development server on http://localhost:3002
 ```
 
-### Running the Application
-
-Start the development server (configured on port `3002`):
-
+### Verification, Linting & Production Build
 ```bash
-npm run dev
+npm run lint         # ESLint check across Next.js App Router & components
+npm run build        # TypeScript check + production build
+npm run start        # Serves production build on http://localhost:3002
 ```
 
-Open [http://localhost:3002](http://localhost:3002) in your browser.
-
-### Other Available Scripts
-
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Starts Next.js development server on port `3002` |
-| `npm run build` | Builds the production bundle |
-| `npm run start` | Runs the production server on port `3002` |
-| `npm run lint` | Runs `next lint` |
-
----
-
-## Demo Login Credentials & Quick Profiles
-
-The login screen ([`LoginPage.tsx`](src/components/LoginPage.tsx)) supports selecting **HOD / Admin Portal** or any of the **19 Faculty Proctors**, plus **1-Click Instant Evaluation Logins**:
-
-- **HOD / Admin**: `hod_aiml@aditya.ac.in` (Dr. Kovvuri Naga Bhargavi — full 538-student view)
-- **Sample Faculty Proctors**:
-  - `venkatakumar.2237@aditya.ac.in` (Dr. Vinnakota Venkata Kumar — 30 wards)
-  - `lakshmanakumar.2248@aditya.ac.in` (Dr. K. N. S. Lakshmana Kumar — 30 wards)
-  - `rajesh.2347@aditya.ac.in` (Dr. Nekkanti Rajesh — 30 wards)
-  - Plus 16 additional official proctors selectable from the login dropdown.
-
-> **Note:** Authentication and telemetry/notification feeds run client-side against curated institutional datasets in `src/data/` for demonstration and evaluation without external backend dependencies.
-
----
-
-## Project Structure
-
-```text
-aditya-aiml-locator/
-├── docs/                       # Project documentation
-│   ├── architecture.md         # App architecture, state flow & component map
-│   ├── features-and-roles.md   # Roles, Locator, ICP workflow & modals
-│   ├── data-and-scripts.md     # Data models, dataset stats & scripts/
-│   └── ui-and-theming.md       # Tailwind theme, light/dark mode & custom cursor
-├── public/                     # Institutional logo and custom cursor PNG assets
-├── scripts/                    # Dataset builders, auditors & cursor asset tools
-└── src/
-    ├── app/                    # Next.js App Router (layout, globals.css, page.tsx)
-    ├── components/             # UI components, modals & ICP workspace
-    │   └── icp/                # Intensive Care Proctoring sub-components
-    ├── context/                # ThemeContext (light/dark persistence)
-    └── data/                   # Typed student, timetable, staff, contact & ICP data
+### Optional: Environment Variable for Session Signing
+In production, configure a persistent HMAC secret in `.env.local`:
+```bash
+INSTITUTIONAL_SESSION_SECRET="replace-with-strong-32+-byte-random-secret"
 ```
+If omitted in local development, an ephemeral per-process secret is generated automatically via Node `crypto`.
 
 ---
 
-## Documentation
+## Security & Data Truthfulness Architecture
 
-Detailed technical documentation is available in [`docs/`](docs/):
+- **No Bulk PII in Public Bundles:** Institutional student/staff JSON master files remain server-side (`src/data/institutional/*.json`), loaded exclusively inside API routes (`src/lib/data-import/serverInstitutionalStore.ts`). Unauthenticated HTML pages render only the Login Portal.
+- **HMAC-Signed `HttpOnly` Sessions:** Authentication issues an `HttpOnly`, `SameSite=Lax` signed cookie (`aditya_aiml_session`) via `POST /api/auth/session`.
+- **Contact Masking & Audited Reveal:** Bulk bootstrap payloads (`GET /api/institutional/bootstrap`) mask phone numbers and restrict private non-ward student contacts for Proctor accounts. Unmasked phone/email lookup requires an explicit `POST /api/institutional/contact` call that verifies RBAC ward/role scope and records an immutable audit event (`/api/audit`).
+- **Scheduled Assignment vs. Physical Presence:** Staff Free Hours display `LOCATION UNKNOWN` (`isPhysicalLocationVerified: false`) rather than fabricating physical room occupancy. Simulated student Wi-Fi/ERP/attendance telemetry is explicitly flagged `isSimulated: true`.
 
-- **[Architecture Overview](docs/architecture.md)** — Application entry point, state management, workspace switching, and modal orchestration.
-- **[Features & Role Portals](docs/features-and-roles.md)** — HOD vs. Proctor capabilities, search engine, live period detection, attendance analytics, and the closed-loop ICP workflow.
-- **[Data Model & Scripts](docs/data-and-scripts.md)** — TypeScript interfaces, section/proctor/staff dataset breakdown, and `scripts/` build & audit utilities.
-- **[UI & Theming Guide](docs/ui-and-theming.md)** — Aditya University color tokens, light/dark mode mechanics, `CustomCursor`, `CampusMapPreview`, and print styling.
+---
+
+## Documentation Index
+
+- **[System Architecture](docs/architecture.md)** — Modules, API routes, timezone engine, and staff availability logic
+- **[Features & Role Workflows](docs/features-and-roles.md)** — HOD/Admin & Proctor capabilities, 5 workspaces, ICP lifecycle, and security boundaries
+- **[Institutional Data & Scripts](docs/data-and-scripts.md)** — Mapping of all 9 Excel sources, ETL normalization rules, Data Quality Report breakdown, and test commands
+- **[UI & Theming](docs/ui-and-theming.md)** — Aditya Royal Blue & Sun Gold tokens, light/dark parity, responsive layouts, and interactive feedback

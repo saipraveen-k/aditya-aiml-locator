@@ -1,114 +1,142 @@
-# Architecture Overview
+# System Architecture
 
-The **Aditya University AIML Student Presence & Locator Portal** is implemented as a client-driven **Next.js 14 App Router** application. All application state, role switching, period resolution, search, and Intensive Care Proctoring (ICP) workflows run in the browser against typed datasets in `src/data/`, with client-side persistence in `localStorage`.
+The Aditya University AIML Institutional Intelligence Platform runs on a server-backed **Next.js 14 App Router** architecture with strict separation between raw Excel source files, normalized server JSON stores, domain engines, API security boundaries, and React client workspaces.
 
 ---
 
-## High-Level Runtime Flow
+## High-Level Architecture Diagram
 
-```text
-RootLayout (src/app/layout.tsx)
- └── ThemeProvider (src/context/ThemeContext.tsx)
-      └── Home (src/app/page.tsx)
-           ├── [currentUser === null] → CustomCursor + LoginPage
-           └── [currentUser !== null]
-                ├── CustomCursor
-                ├── IcpToast
-                ├── Header (Period/Day controls, Workspace switcher, Hubs menu)
-                ├── RoleDashboardBanner (HOD vs. Proctor metrics & quick actions)
-                ├── Workspace View:
-                │    ├── activeWorkspace === 'LOCATOR'
-                │    │    ├── ICP Quick-Access Hero Banner
-                │    │    ├── SearchCommandCenter
-                │    │    ├── DiscrepancyCard (conditional on absence/discrepancy)
-                │    │    ├── LocationCard + CampusMapPreview
-                │    │    └── AttendanceAnalytics + AttendanceChart
-                │    └── activeWorkspace === 'ICP'
-                │         └── IcpWorkspace
-                │              ├── IcpRaiseTicketModal
-                │              └── IcpStudentDetailModal
-                ├── Floating Quick-Logout Badge
-                └── Global Modals (NotifyProctor, Timetable, ClassSnapshot,
-                                    Dossier, StaffDirectory, DetentionAlert,
-                                    ProctorStudentComm)
+```mermaid
+flowchart TD
+  subgraph SourceData["Source Layer (9 Excel Workbooks in src/data/)"]
+    X1["staff list.xlsx & Course allocation.xls"]
+    X2["AIML_INDIVIDUALS.xlsx"]
+    X3["AIML_IVSEM & AIML_VISEM Timetables"]
+    X4["AIML(IV&VI).xlsx & Proctor Mappings (3 files)"]
+  end
+
+  subgraph ETL["Offline Normalization Pipeline (scripts/import-institutional-data.py)"]
+    P1["Merge & Deduplicate Staff (EmpID + Aliases)"]
+    P2["Preserve Multi-Period Blocks & Newline Multi-Assignments"]
+    P3["Separate Academic Proctor vs Cloud Proctor & Flag Conflicts"]
+  end
+
+  subgraph NormalizedStore["Server-Only JSON Master (src/data/institutional/)"]
+    J1["staffMaster.json (137) • proctorsMaster.json (63)"]
+    J2["studentsMaster.json (2006) • timetablesMaster.json"]
+    J3["courseAllocations.json • dataQualityReport.json (404 issues)"]
+  end
+
+  subgraph ServerLayer["Next.js Route Handlers & Security Layer"]
+    S1["serverInstitutionalStore.ts (RBAC & Masking)"]
+    S2["session.ts (HMAC-SHA256 HttpOnly Cookie)"]
+    A1["/api/auth/session • /api/institutional/bootstrap"]
+    A2["/api/institutional/contact • /api/audit"]
+  end
+
+  subgraph DomainEngines["Shared Domain Engines (src/lib/)"]
+    E1["timetable/engine.ts (Asia/Kolkata, S1..S8, Sem IV & VI)"]
+    E2["availability/staffAvailability.ts (7 Statuses & Free-Hour Intel)"]
+    E3["search/institutionalSearch.ts (Student & Staff Search)"]
+  end
+
+  subgraph ClientUI["Institutional Command Center (React Context & 5 Workspaces)"]
+    C1["InstitutionalDataContext.tsx"]
+    W1["Student Locator • Staff Locator • ICP"]
+    W2["Attendance Intelligence • Institutional Directory"]
+  end
+
+  SourceData --> ETL --> NormalizedStore --> ServerLayer
+  ServerLayer --> ClientUI
+  DomainEngines --> ClientUI
+  DomainEngines --> ServerLayer
 ```
 
 ---
 
-## Core Modules
+## Directory & Module Map
 
-### 1. Application Entry & Layout (`src/app/`)
-
-- [`src/app/layout.tsx`](../src/app/layout.tsx): Configures page metadata (`Aditya University • AIML Student Presence & Locator Portal`), loads global CSS (`globals.css`), defaults `<html className="light">`, and wraps the app in `ThemeProvider`.
-- [`src/app/page.tsx`](../src/app/page.tsx): Acts as the central orchestrator (`'use client'`), managing:
-  - **Authentication state**: `currentUser` (`UserAccount | null`), login/logout handlers, and instant `ADMIN` ↔ `PROCTOR` role toggling (`handleToggleRole`).
-  - **Student & Timetable state**: `selectedStudent` (defaults to `MOCK_STUDENTS[0]` or the first assigned ward on proctor login), `selectedDay`, `currentPeriodId`, and `isLiveAutoMode`.
-  - **Workspace state**: `activeWorkspace` (`'LOCATOR' | 'ICP'`).
-  - **ICP ticket state**: `icpTickets` loaded from and saved to `localStorage`, plus `activeToast` notifications for ticket dispatch, resolution, verification, and reopening.
-  - **Modal visibility state**: Controls 7 global modals across the locator and communication workflows.
-
-### 2. Live Period Resolution (`src/data/officialTimetables.ts`)
-
-`detectStudentCurrentPeriod(sectionCode, roomNo, options)` computes the active or simulated `RunningPeriodResult` for the selected student:
-
-1. Maps `sectionCode` (`T1`–`T6`) and `roomNo` (for room-specific `T3`/`T4` schedules) via `getSectionTimetable`.
-2. Resolves the target weekday (`Mon`–`Sat`, falling back to `Mon` on Sundays) unless `simulatedDay` is supplied.
-3. Matches the current local time against `OFFICIAL_PERIOD_TIMINGS` (`09:30`–`16:20`, `P1`–`P7` + `LUNCH`) unless `simulatedPeriodId` is supplied, returning `isLiveRealTime`, `minutesRemaining`, `progressPercent`, and `nextSlot`.
-
-### 3. Student Lookup Engine (`src/data/mockStudents.ts`)
-
-`findStudent(query)` resolves queries in five prioritized stages:
-
-1. Exact roll number match (case-insensitive)
-2. Exact student name match (case-insensitive)
-3. Roll number suffix match (`endsWith`) or substring match (`includes`)
-4. Natural-language token parsing (strips stop words such as `where`, `is`, `locate`, `find`, `right`, `now`, `student`, `who`, then matches roll substrings or name word prefixes)
-5. General name substring fallback
-
-### 4. Client-Side Persistence (`localStorage`)
-
-| Key | Module | Purpose |
-| --- | --- | --- |
-| `aditya-theme` | [`ThemeContext.tsx`](../src/context/ThemeContext.tsx) | Stores `'light'` or `'dark'` theme preference |
-| `aditya_aiml_icp_tickets_v1` | [`icpTickets.ts`](../src/data/icpTickets.ts) | Persists `IcpTicket[]` state across reloads, seeded with `INITIAL_ICP_TICKETS` |
+```text
+src/
+├── app/
+│   ├── api/
+│   │   ├── audit/route.ts                     # GET/POST institutional audit logs
+│   │   ├── auth/session/route.ts              # GET catalog/session, POST login/switch, DELETE logout
+│   │   ├── institutional/bootstrap/route.ts   # GET role-scoped masked institutional datasets
+│   │   └── institutional/contact/route.ts     # POST authorized & audited contact reveal
+│   ├── globals.css
+│   ├── layout.tsx                             # ThemeProvider + InstitutionalDataProvider
+│   └── page.tsx                               # Command Center shell & workspace router
+├── components/
+│   ├── Header.tsx                             # 5-workspace nav, IST clock, quick search, day/period sim
+│   ├── LoginPage.tsx                          # Dynamic HOD + 63-Proctor institutional portal
+│   ├── CampusMapPreview.tsx                   # Scheduled location card & simulated telemetry overlay
+│   ├── staff/
+│   │   ├── StaffLocatorWorkspace.tsx          # Staff Intelligence & Free-Hour Intelligence tabs
+│   │   └── StaffProfileModal.tsx              # Mon-Sat schedule, workload summary, audited contact
+│   ├── icp/                                   # Intensive Care Proctoring Console & modals
+│   └── shared/
+│       ├── AttendanceIntelligenceWorkspace.tsx
+│       └── InstitutionalDirectoryWorkspace.tsx
+├── context/
+│   └── InstitutionalDataContext.tsx           # Session auth, bootstrap hydration, audited contact RPC
+├── data/
+│   ├── institutional/                         # Normalized server JSON masters (generated by ETL)
+│   ├── icpTickets.ts                          # ICP ticket schema & localStorage store
+│   └── mockStudents.ts / official*.ts         # Lightweight shared helpers & UI metadata (no PII arrays)
+├── lib/
+│   ├── availability/staffAvailability.ts      # 7-state staff classifier & FreeHourIntelligenceSummary
+│   ├── data-import/serverInstitutionalStore.ts# Cached JSON loader, RBAC filtering & simulated telemetry
+│   ├── messaging.ts                           # WhatsApp / SMS / mailto template helpers
+│   ├── search/institutionalSearch.ts          # Student NL/roll search & multi-filter staff search
+│   ├── security/session.ts                    # HMAC token signing & phone masking helpers
+│   └── timetable/engine.ts                    # Asia/Kolkata wall clock & IV/VI section slot resolver
+└── types/
+    └── institutional.ts                       # Canonical TypeScript interfaces
+```
 
 ---
 
-## Component Inventory
+## Institutional Timetable & Period Engine (`src/lib/timetable/engine.ts`)
 
-### Locator & Analytics Components (`src/components/`)
+All live clock comparisons evaluate against `INSTITUTIONAL_TIMEZONE = 'Asia/Kolkata'` via `Intl.DateTimeFormat`, ensuring identical behavior regardless of browser or hosting OS timezone.
 
-| Component | Responsibility |
-| --- | --- |
-| `LoginPage.tsx` | Role switcher (`ADMIN` / `PROCTOR`), 19-proctor selector, form login, 1-click evaluation profiles |
-| `Header.tsx` | Live clock, `LOCATOR` / `ICP` workspace toggle, period/day selectors, Hubs menu, theme & logout controls |
-| `RoleDashboardBanner.tsx` | Role-specific summary banner (department metrics for HOD vs. assigned ward roster & metrics for Proctors) |
-| `SearchCommandCenter.tsx` | Live autocomplete (top 8), section filters (`T1(NS)`–`T6(CA3)`), natural-language mode, quick-select chips |
-| `DiscrepancyCard.tsx` | Highlighted alert card when `defaultStatus === 'ABSENT'` or `discrepancy.hasDiscrepancy` is true |
-| `LocationCard.tsx` | Scheduled vs. network-detected location, live/simulated period switcher, Wi-Fi/ERP/LMS telemetry, action triggers |
-| `CampusMapPreview.tsx` | Interactive SVG campus map highlighting Bhaskara Bhavan, Cotton Bhavan, Central Library, Ramanujan Bhavan, and Newton Bhavan |
-| `AttendanceAnalytics.tsx` | Overall & subject-wise attendance KPIs, statutory threshold badges, detention warning trigger |
-| `AttendanceChart.tsx` | Interactive SVG Donut/Pie chart across student subjects |
+### Standard Bell Schedule (`S1`–`S8`, Monday–Saturday)
 
-### Modals & Utilities (`src/components/`)
+| Slot ID | Time Window (IST) | Notes |
+|---|---|---|
+| `S1` | `09:30 AM - 10:20 AM` | Period 1 |
+| `S2` | `10:20 AM - 11:10 AM` | Period 2 |
+| `Morning Break` | `11:10 AM - 11:20 AM` | Transition Break (`10 mins`) |
+| `S3` | `11:20 AM - 12:10 PM` | Period 3 |
+| `S4` | `12:10 PM - 01:10 PM` | Standard Lunch Break (`BREAK`) for all sections **except** `VI-T5 (THUB)`, which attends class during `S4` and takes lunch during `S5` |
+| `S5` | `01:10 PM - 02:00 PM` | Period 5 (`VI-T5` Lunch Break) |
+| `S6` | `02:00 PM - 02:50 PM` | Period 6 |
+| `Afternoon Break` | `02:50 PM - 03:00 PM` | Transition Break (`10 mins`) |
+| `S7` | `03:00 PM - 03:50 PM` | Period 7 |
+| `S8` | `03:50 PM - 04:30 PM` | Period 8 |
 
-| Component | Responsibility |
-| --- | --- |
-| `NotifyProctorModal.tsx` | Drafts and simulates multi-channel HOD escalation pings (ERP, Email, SMS, WhatsApp) to the student's proctor |
-| `ProctorStudentCommModal.tsx` | Direct proctor-to-student outreach via WhatsApp, SMS, and Email with templated messages |
-| `DetentionAlertModal.tsx` | Lists all students below `60%` attendance with single or batch WhatsApp/SMS proctor alerts |
-| `TimetableModal.tsx` | Weekly (`Mon`–`Sat`) timetable modal with live slot highlight and faculty schedule dispatch |
-| `ClassSnapshotModal.tsx` | Campus-wide filterable roster (`ALL`, `PRESENT`, `DISCREPANCY`, `DETAINED`) across all 6 sections |
-| `StaffDirectoryModal.tsx` | Searchable directory of 91 AIML faculty, leadership, teaching assistants, and programmers |
-| `DossierModal.tsx` | Print/PDF-formatted Official Academic Dossier export (`window.print()`) |
-| `AgentPipelineModal.tsx` | 5-step animated simulation of ERP, Timetable, Aruba Wi-Fi 6, LMS, and Anomaly Synthesis |
-| `AdityaLogo.tsx`, `NaacBadge.tsx`, `ThemeToggle.tsx`, `CustomCursor.tsx` | Branding emblems, theme toggle button, and custom desktop gold cursor |
+- **Saturday:** Treated as a full working academic day (`Mon`–`Sat`).
+- **Sunday & Outside `09:30–16:30 IST`:** Evaluated as `OFF_DUTY` unless Day/Period simulation is manually active.
 
-### Intensive Care Proctoring Components (`src/components/icp/`)
+---
 
-| Component | Responsibility |
-| --- | --- |
-| `IcpWorkspace.tsx` | Dual-mode Faculty & Proctor escalation console, verification desk, filters, and resolution controls |
-| `IcpRaiseTicketModal.tsx` | Form modal to raise multi-category, urgency-tagged escalation tickets against a student |
-| `IcpStudentDetailModal.tsx` | Detailed student drawer inside the ICP workspace with ticket history and quick locator jump |
-| `IcpToast.tsx` | Transient notification banner for ticket creation, resolution, verification, and reopening |
+## Staff Availability Calculation Logic (`src/lib/availability/staffAvailability.ts`)
+
+For every staff member (`Staff`) and target `(day, slotId)`, `calculateStaffAvailability()` computes one of seven strict classifications in deterministic precedence order:
+
+1. **`OFF_DUTY`** — Outside live working hours (`09:30–16:30 IST`) or live Sunday (`!isSimulated && (clock.isSunday || !clock.isWithinWorkingHours && !clock.isTransitionBreak)`).
+2. **`SCHEDULE_UNKNOWN`** — `!staff.hasVerifiedTimetable` (`31` staff who lack an individual sheet in `AIML_INDIVIDUALS.xlsx`). **Crucial safeguard:** a missing timetable is never treated as `FREE_HOUR`.
+3. **`ON_DUTY`** — Slot contains an explicit `ON_DUTY` assignment (`entries.some(e => e.type === 'ON_DUTY')`).
+4. **`IN_MEETING`** — Slot contains an explicit `MEETING` assignment (`entries.some(e => e.type === 'MEETING')`).
+5. **`IN_CLASS`** — Live active teaching, lab support, programmer lab, or re-registered session exists (`activeWorkEntries.length > 0`). All parallel assignments in the same period (e.g., split multiline cells such as `ESIII-IV CA TT-5` + `ESIII-IV TT-9(Microsoft-1)`) are preserved in `currentAssignments`.
+6. **`BREAK`** — Live transition break (`11:10–11:20` / `14:50–15:00`), explicit `BREAK`/`LUNCH` cell, or standard lunch slot `S4` when the staff member has no scheduled class in `S4`.
+7. **`FREE_HOUR`** — Reached **only** when `staff.hasVerifiedTimetable === true`, it is a valid working period, not lunch/break, and `rawEntries.length === 0`. Location displays **`LOCATION UNKNOWN`** (`isPhysicalLocationVerified: false`) so no physical presence is fabricated from timetable gaps.
+
+### Free-Hour Intelligence (`computeFreeHourIntelligence`)
+Aggregates live/simulated availability across all `137` staff to compute:
+- Staff currently on a `FREE_HOUR` (`currentlyFreeHourCount`)
+- Staff with **Continuous Free Blocks** (`continuousFreeBlockLength >= 2` consecutive free periods)
+- Staff with an upcoming class later in the day (`withUpcomingClassStaff`)
+- Free-hour breakdown by **Staff Category** (`LEADERSHIP`, `PROFESSOR`, `ASSOCIATE_PROFESSOR`, `ASSISTANT_PROFESSOR`, `TEACHING_ASST`, `PROGRAMMER`) and **Department**
+- Daily & weekly free periods vs. weekly assigned teaching/lab-support/programmer workload

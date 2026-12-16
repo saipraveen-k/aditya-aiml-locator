@@ -29,6 +29,11 @@ import {
   maskPhoneNumber,
 } from '../src/lib/security/session';
 import { Staff, WeekdayKey } from '../src/types/institutional';
+import {
+  INITIAL_ICP_TICKETS,
+  loadIcpTickets,
+  generateNextTicketNumber,
+} from '../src/data/icpTickets';
 
 let passed = 0;
 function check(name: string, fn: () => void) {
@@ -364,6 +369,16 @@ export function runUnitAndDataTests() {
   check('10. Masking Helper Utility Verification', () => {
     assert.equal(maskPhoneNumber('9876543210'), '••••••3210');
     assert.equal(maskPhoneNumber(''), '');
+  });
+
+  check('11. ICP Ticket Lifecycle & Next Ticket Number Generation', () => {
+    const initial = loadIcpTickets();
+    assert.ok(initial.length >= 1 && INITIAL_ICP_TICKETS.length === initial.length);
+    assert.ok(initial.some((t) => t.status === 'OPEN'));
+    assert.ok(initial.some((t) => t.status === 'SOLVED'));
+    assert.ok(initial.some((t) => t.status === 'VERIFIED'));
+    const nextNum = generateNextTicketNumber(initial);
+    assert.match(nextNum, /^TK-\d{4}-\d{3,}$/);
   });
 
   console.log(`\nALL ${passed} UNIT & DATA VERIFICATION CHECKS PASSED!`);

@@ -102,7 +102,7 @@ async function main() {
     });
     assert.equal(audRes.status, 200);
     const audData = await audRes.json();
-    assert.ok(audData.auditLogs.some((l) => l.action === 'AUTHORIZED_STAFF_CONTACT_VIEW'));
+    assert.ok(audData.logs.some((l) => l.action === 'AUTHORIZED_STAFF_CONTACT_VIEW'));
   });
 
   await check('6. Faculty Proctor Login enforces Ward Isolation (own ward 200 vs non-ward 403)', async () => {

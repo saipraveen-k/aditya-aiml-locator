@@ -1,121 +1,50 @@
-# Features & Role Portals
+# Features & Role-Based Governance
 
-This guide documents the functional workflows, user roles, workspaces, and interactive tools available in the portal.
+## User Roles & Institutional Scope
 
----
+| Feature / Capability | HOD / Executive Admin (`ADMIN`) | Faculty Proctor (`PROCTOR`) |
+|---|---|---|
+| **Authentication** | Institutional Admin identity (`hod_aiml@aditya.ac.in`, Emp `1330`) via `HttpOnly` HMAC cookie | Dynamic list of **63 Faculty Proctors** linked to official Employee IDs |
+| **Student Locator** | Full search across all **2,006 students** (`IV` & `VI` semesters) | Full schedule lookup across semesters; **private student phone numbers & emails restricted strictly to assigned proctoring wards** |
+| **Staff Locator & Free-Hour Intel** | Full **137-staff** live status, weekly timetables, free-hour discovery, and workload view | Full **137-staff** schedule availability & weekly timetables for academic coordination |
+| **Contact Details & Outreach** | Audited unmasked phone/email lookup for staff & any student via `/api/institutional/contact` | Audited unmasked lookup allowed for staff & **assigned wards only** (`HTTP 403 Forbidden` + logged denial if non-ward attempted) |
+| **Attendance & Detention Alerts** | Full IV + VI semester department analytics & detention notices | Scoped to assigned proctoring wards in Attendance Intelligence & Proctor Comm modal |
+| **Intensive Care Proctoring (ICP)** | Department-wide escalation monitoring & ticket creation | Dedicated Proctor Resolution Queue for assigned wards + closed-loop verification tracking |
+| **Directory & Data Quality** | Canonical 63 Proctors, **404 Data Quality findings**, and **Department-wide Audit Trail** | Canonical 63 Proctors, Data Quality Report, and own actor audit events |
 
-## 1. User Roles & Access Model
-
-Authentication is handled through [`LoginPage.tsx`](../src/components/LoginPage.tsx) and backed by `MOCK_USERS` in [`src/data/mockStudents.ts`](../src/data/mockStudents.ts).
-
-| Role | Account Type | Scope & Capabilities |
-| --- | --- | --- |
-| `ADMIN` | HOD / Admin Portal (`Dr. Kovvuri Naga Bhargavi`, `hod_aiml@aditya.ac.in`, Emp ID `1330`) | Full access to all **538 students** across 6 sections, department-wide attendance & discrepancy metrics, Class Snapshot roster, Critical Detention List, Staff Directory, and ICP Faculty Verification Desk. |
-| `PROCTOR` | Faculty Proctor (19 official proctors) | Scoped mentorship banner showing assigned wards (`assignedWardRollNos`), ward attendance standing counts (`good`, `warning`, `critical`), quick ward chips, direct student outreach, and ICP Proctor Resolution Desk. |
-
-Users can switch between `ADMIN` and `PROCTOR` at any time via the role toggle action in the header or `RoleDashboardBanner` (`handleToggleRole` in `src/app/page.tsx`).
-
----
-
-## 2. Student Locator & Spatial Presence (`LOCATOR` Workspace)
-
-### Search Command Center (`SearchCommandCenter.tsx`)
-
-- **Autocomplete Search**: Matches roll numbers, names, or section codes (`top 8` live results).
-- **Section Filters**: Filter by `ALL` or any of the 6 academic tracks: `T1(NS)`, `T2(MAD)`, `T3(CA1)`, `T4(CA2)`, `T5(T-HUB)`, `T6(CA3)`.
-- **Natural Language Mode**: Toggleable NLP-style search backed by `findStudent()` in `mockStudents.ts`.
-- **Quick-Select Chips**: For `ADMIN`, displays representative students across all 6 tracks (including detained cases); for `PROCTOR`, displays assigned wards.
-
-### Live / Simulated Timetable & Spatial Presence (`LocationCard.tsx`)
-
-- **Auto Live Mode (`isLiveAutoMode`)**: Uses the browser's current day (`Mon`–`Sat`) and time (`09:30 AM`–`04:20 PM`) to highlight the active period (`P1`–`P7` or `LUNCH`).
-- **Manual Day & Period Simulation**: Selecting any day (`Mon`–`Sat`) or period (`P1`–`P7`, `LUNCH`) switches out of live auto mode to preview scheduled classrooms, subjects, faculty in charge, and next period details.
-- **Zero-Hardware Telemetry Panel**: Displays simulated Aruba Wi-Fi AP ID (`wifiApId`), AP location, RSSI (`signalStrengthDbm`), client MAC address, DHCP lease timestamp, ERP turnstile/roll-call timestamp, LMS activity status, and confidence score.
-- **Interactive Campus Map (`CampusMapPreview.tsx`)**: Highlights the scheduled campus block and, when a discrepancy exists, visually distinguishes the scheduled room from the network-detected location across:
-  - **Bhaskara Bhavan (`BB`)**
-  - **Cotton Bhavan (`CB`)**
-  - **Central Library (`LIB`)**
-  - **Ramanujan Bhavan (`RB`)**
-  - **Newton Bhavan (`NB`)**
-
-### Live Discrepancy Detection (`DiscrepancyCard.tsx`)
-
-Rendered automatically whenever `selectedStudent.defaultStatus === 'ABSENT'` or `selectedStudent.discrepancy.hasDiscrepancy` is `true`. Displays:
-
-- Discrepancy classification (`SCHEDULED_ABSENT_BUT_CAMPUS_ONLINE`, `CLASS_ABSENT_NO_SIGNAL`, `WRONG_LOCATION`)
-- Scheduled location vs. network-triangulated location and detection timestamp
-- Recommended action, simulated device ping, and 1-click **Notify Proctor** modal trigger
+> **Security Note:** Role permissions are enforced server-side inside [`serverInstitutionalStore.ts`](../src/lib/data-import/serverInstitutionalStore.ts) and the `/api/institutional/*` route handlers. Demo role switching invokes `POST /api/auth/session` to issue a freshly signed server session cookie rather than mutating client-only state.
 
 ---
 
-## 3. Attendance Analytics & Detention Workflows
+## Workspace Breakdown
 
-### Attendance & Standing (`AttendanceAnalytics.tsx` & `AttendanceChart.tsx`)
+### 1. Student Locator (`LOCATOR`)
+- **Multi-Semester Support:** Independent section resolution for **Semester IV (`1,467` students)** and **Semester VI (`539` students)** via `detectSemesterStudentPeriod()`.
+- **Smart Search:** Supports exact roll numbers (`24B11AI001`, `25B11AI001`), partial suffixes, student names, section filters (`ALL`, `IV`, `VI`), and natural-language queries.
+- **Dual Proctor Preservation:** Displays both **Academic Proctor** and **Cloud Program Proctor** (Microsoft / Google Cloud) side by side, plus any source conflict warnings (e.g., `26B21AI163`).
+- **Simulated Telemetry Disclosure:** Student Wi-Fi AP, signal strength (`dBm`), ERP punch status, and LMS activity carry explicit `Simulated` notices (`isSimulated: true`), cleanly separated from verified Excel timetable records.
+- **Modals:** Interactive Timetable (`Mon`–`Sat` per student semester/section), Class Snapshot (section roster & attendance), Printable Official Dossier, Staff Directory, Notify Proctor, and Proctor–Student Communication.
 
-Evaluates `overallAttendance` against institutional thresholds:
+### 2. Staff Locator (`STAFF`) — New Workspace
+- **Staff Intelligence Dashboard:** Live computed KPIs for Total Staff (`137`), In Class, Free Hour, On Break, Schedule Unknown (`31`), and Off Duty (`OFF_DUTY`).
+- **Availability Filters:** One-click status pills (`ALL`, `FREE_HOUR`, `IN_CLASS`, `BREAK`, `IN_MEETING`, `ON_DUTY`, `SCHEDULE_UNKNOWN`, `OFF_DUTY`) plus filters by Department, Designation Category (`PROGRAMMER`, `ASSISTANT_PROFESSOR`, etc.), Semester (`IV`, `VI`), and Section.
+- **Smart Staff Search:** Searches across Staff Name, Employee ID, Designation, Subject, Assigned Semester, Section, Classroom, Department, and Excel source aliases.
+- **Staff Profile Modal (`StaffProfileModal.tsx`):**
+  - Displays current period status, active classroom & building (or `LOCATION UNKNOWN` on free hours — never fabricated), next scheduled class, remaining free periods today, weekly teaching/lab-support/programmer load metrics, full Monday–Saturday timetable grid (supporting multiple parallel assignments per slot), and audited Reveal / WhatsApp / SMS / Email buttons.
+- **Free-Hour Intelligence Tab:**
+  - Dedicated view surfacing staff currently on a free hour, **Continuous Free Periods (`2+` hrs)**, **Free Now with Upcoming Class Later**, and breakdown charts by Department and Category.
 
-| Threshold | Badge Status |
-| --- | --- |
-| `>= 75%` | **Good Standing** |
-| `65% – 74.9%` | **Condonation Alert** |
-| `60% – 64.9%` | **Detention Shortage** |
-| `< 60%` | **Critical Detention** |
+### 3. Intensive Care Proctoring (`ICP`)
+Closed-loop escalation lifecycle:
+1. **`OPEN`** — Faculty creates an escalation ticket (`RECORD_PENDING`, `IRREGULAR_ATTENDANCE`, `PROJECT_NOT_COMPLETED`, `RASH_BEHAVIOUR`, `OTHER`) targeted at the student's Proctor.
+2. **`SOLVED`** — Assigned Proctor logs counseling/remediation remarks (`Marks Ticket Solved`), transitioning it into **Pending Faculty Verification**.
+3. **`VERIFIED` or Reopened (`OPEN`)** — Originating faculty verifies student compliance to archive the case, or reopens the ticket with feedback if unresolved.
 
-Includes an interactive SVG **Donut / Pie Chart** toggle hovering or selecting individual subjects to inspect `attended / conducted` ratios and subject percentages.
+### 4. Attendance Intelligence (`ATTENDANCE`)
+- Semester (`ALL`, `IV`, `VI`) and Standing (`Good >= 75%`, `Warning 65-74%`, `Critical < 65%`) filters over the role-scoped cohort.
+- Direct jump buttons to open any student inside Student Locator or trigger the Detention Notice workflow (`< 75%`).
 
-### Critical Detention Alert Modal (`DetentionAlertModal.tsx`)
-
-- Filters all students in `MOCK_STUDENTS` with `overallAttendance < 60%`.
-- Generates formatted detention warning messages via `generateDetentionAlertMessage()` (`src/data/officialStaffList.ts`) and opens pre-filled WhatsApp or SMS links to the assigned proctor, with support for individual or batch dispatch tracking.
-
----
-
-## 4. Intensive Care Proctoring (`ICP` Workspace)
-
-The **ICP** workspace (`src/components/icp/IcpWorkspace.tsx`) provides a closed-loop escalation system between complaining faculty/HOD and assigned proctors.
-
-### Ticket Categories & Urgency (`src/data/icpTickets.ts`)
-
-- **Categories**:
-  - `RECORD_PENDING` — Lab observation / record submission pending
-  - `IRREGULAR_ATTENDANCE` — Habitual absenteeism / `< 75%` threshold risk
-  - `PROJECT_NOT_COMPLETED` — Milestone, sprint, or viva deliverables overdue
-  - `RASH_BEHAVIOUR` — Classroom conduct or disciplinary concern
-  - `OTHER` — General academic irregularity
-- **Urgency Levels**: `LOW`, `MEDIUM`, `URGENT`
-
-### Closed-Loop Ticket Lifecycle
-
-```text
-  [Faculty / HOD raises ticket via IcpRaiseTicketModal]
-                          │
-                          ▼
-                       [OPEN]  ◄──────────────────────────────────┐
-                          │                                       │
-   (Proctor submits resolutionRemarks)             (Faculty reopens with
-                          │                          reopenReason)
-                          ▼                                       │
-                      [SOLVED] ───────────────────────────────────┘
-                          │
-   (Faculty / HOD signs off on Verification Desk)
-                          │
-                          ▼
-                     [VERIFIED]
-```
-
-- **Faculty Console (`activeTab === 'FACULTY'`)**:
-  - **Student Directory (`DIRECTORY`)**: Search/filter students (`ALL`, `HAS_TICKETS`, `ATTENDANCE_SHORTAGE`, `SECTION_A`, `SECTION_B`), inspect student drawers (`IcpStudentDetailModal`), or raise new tickets (`IcpRaiseTicketModal`).
-  - **Verification Desk (`VERIFICATION`)**: Review `SOLVED` tickets awaiting faculty verification (`AWAITING`), `OPEN` tickets, or closed `VERIFIED` tickets, and either approve closure or reopen to the proctor.
-- **Proctor Desk (`activeTab === 'PROCTOR'`)**:
-  - Filters tickets by assigned proctor and status (`ALL`, `OPEN`, `SOLVED`).
-  - Allows proctors to enter resolution remarks and mark tickets `SOLVED`.
-
----
-
-## 5. Additional Tools & Modals
-
-- **Class Snapshot (`ClassSnapshotModal.tsx`)**: Filter all 538 students by presence/discrepancy/detention status and section (`T1(NS)`–`T6(CA3)`), and jump directly to any student in the locator.
-- **Staff Directory (`StaffDirectoryModal.tsx`)**: Browse and search **91** AIML department personnel across `LEADERSHIP`, `PROFESSOR` / `ASSOCIATE_PROFESSOR`, `ASSISTANT_PROFESSOR`, `TEACHING_ASST`, and `PROGRAMMER` categories with copyable mobile numbers, WhatsApp, and SMS links.
-- **Weekly Timetable (`TimetableModal.tsx`)**: Full Monday–Saturday schedule for the selected student's section with live slot highlighting and faculty dispatch notices.
-- **Proctor–Student Communication (`ProctorStudentCommModal.tsx`)**: Multi-channel ward outreach (`WhatsApp`, `SMS`, `Email`) with templates for `ATTENDANCE_DETENTION`, `DISCREPANCY`, `ACADEMIC_PROGRESS`, and `GENERAL_ADVISORY`.
-- **Official Academic Dossier (`DossierModal.tsx`)**: Print-optimized report (`window.print()`) containing student profile, attendance breakdown, telemetry status, and proctor details.
+### 5. Institutional Directory (`DIRECTORY`)
+- **Canonical Proctor Matrix (`63` Proctors):** Displays separate counts for **VI Academic Wards**, **IV Academic Wards**, and **Microsoft / Google Cloud Program Wards**.
+- **Data Quality Report Inspector:** Searchable/filterable table of all **404** anomalies extracted during Excel ingestion (`ERROR`, `WARNING`, `INFO`).
+- **Audited Activity Trail:** Live server log of sign-ins, contact reveals, permission denials, and ICP state changes.
