@@ -1,18 +1,16 @@
 import React, { useState } from 'react';
-import { SubjectAttendance } from '@/data/mockStudents';
+import { SubjectAttendance } from '@/types/institutional';
 import { PieChart, CircleDot } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 
 interface AttendanceChartProps {
   subjects: SubjectAttendance[];
   overallAttendance: number;
-  studentName: string;
 }
 
 export const AttendanceChart: React.FC<AttendanceChartProps> = ({
   subjects,
   overallAttendance,
-  studentName,
 }) => {
   const { theme } = useTheme();
   const [chartType, setChartType] = useState<'donut' | 'pie'>('donut');

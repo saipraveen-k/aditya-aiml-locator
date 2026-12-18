@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { Student } from '@/types/institutional';
+import { semesterYearLabel } from '@/lib/academicYears';
 import { useInstitutionalData } from '@/context/InstitutionalDataContext';
 import { X, Users, CheckCircle2, AlertTriangle, Search, ArrowUpRight } from 'lucide-react';
 
@@ -18,7 +19,13 @@ export const ClassSnapshotModal: React.FC<ClassSnapshotModalProps> = ({
   onSelectStudent,
   activePeriodLabel,
 }) => {
-  const { students } = useInstitutionalData();
+  const { students: allStudents, currentUser } = useInstitutionalData();
+  const isProctor = currentUser?.role === 'PROCTOR';
+  const students = useMemo(() => {
+    if (!isProctor) return allStudents;
+    const wards = new Set(currentUser?.assignedWardRollNos || []);
+    return allStudents.filter((s) => wards.has(s.rollNo));
+  }, [allStudents, isProctor, currentUser]);
   const [filter, setFilter] = useState<'ALL' | 'PRESENT' | 'DISCREPANCY' | 'DETAINED'>('ALL');
   const [semesterFilter, setSemesterFilter] = useState<'ALL' | 'IV' | 'VI'>('ALL');
   const [sectionFilter, setSectionFilter] = useState<string>('ALL');
@@ -70,10 +77,10 @@ export const ClassSnapshotModal: React.FC<ClassSnapshotModalProps> = ({
             </div>
             <div>
               <h3 className="text-sm font-bold text-[#003B73] dark:text-white">
-                Department Roster Snapshot • {activePeriodLabel}
+                {isProctor ? 'My Assigned Wards' : 'Department Roster Snapshot'} • {activePeriodLabel}
               </h3>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                {students.length.toLocaleString()} Institutional Records (IV & VI Sem) • Simulated Telemetry Feed
+                {students.length.toLocaleString()} {isProctor ? 'Assigned Wards' : 'Institutional Records (IV & VI Sem)'} • Simulated Telemetry Feed
               </p>
             </div>
           </div>
@@ -145,8 +152,8 @@ export const ClassSnapshotModal: React.FC<ClassSnapshotModalProps> = ({
                 className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-aditya-navy-950 border border-slate-200 dark:border-slate-700 text-xs font-bold"
               >
                 <option value="ALL">All Semesters</option>
-                <option value="IV">Sem IV</option>
-                <option value="VI">Sem VI</option>
+                <option value="IV">{semesterYearLabel('IV')}</option>
+                <option value="VI">{semesterYearLabel('VI')}</option>
               </select>
 
               <select

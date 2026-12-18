@@ -55,7 +55,7 @@ export function runUnitAndDataTests() {
   } = store;
 
   check('1. Data Consistency: Staff, Students (IV + VI), Proctors & Quality Report', () => {
-    assert.equal(staffList.length, 137, 'Expected 137 canonical staff records');
+    assert.equal(staffList.length, 137, 'Expected 137 canonical staff records (2026-27 timetable import, duplicates merged)');
     assert.equal(students.length, 2006, 'Expected 2006 student records (IV + VI)');
     const ivCount = students.filter((s) => s.semester === 'IV').length;
     const viCount = students.filter((s) => s.semester === 'VI').length;
@@ -179,7 +179,7 @@ export function runUnitAndDataTests() {
     assert.equal(viRes.slotId, 'S1');
     assert.notEqual(ivRes.subjectName, viRes.subjectName, 'IV & VI resolve independently');
 
-    // Standard S4 lunch vs VI-T5 shifted lunch
+    // Standard S4 lunch; VI-T5 follows its own timetable
     const regularLunch = detectSemesterStudentPeriod(sections, 'IV', 'T1', 'AIML-1', '101', {
       simulatedDay: 'Mon',
       simulatedSlotId: 'S4',
@@ -190,12 +190,15 @@ export function runUnitAndDataTests() {
       simulatedDay: 'Mon',
       simulatedSlotId: 'S4',
     });
-    assert.equal(t5S4.isBreak, false, 'VI-T5 has class during S4');
+    // The 16-12-2026 timetable gives VI-T5 the standard lunch; follow whatever the master says
+    const t5Monday = sections.find((s) => s.sectionKey === 'VI-T5')?.days.Mon?.S4;
+    assert.equal(t5S4.isBreak, Boolean(t5Monday?.isBreak), 'VI-T5 S4 break state follows its timetable');
     const t5Lunch = detectSemesterStudentPeriod(sections, 'VI', 'T5', 'AIML-10', 'THUB', {
       simulatedDay: 'Mon',
       simulatedSlotId: 'S5',
     });
-    assert.equal(t5Lunch.isBreak, true, 'VI-T5 has lunch break during S5 (01:10-02:00)');
+    const t5MondayS5 = sections.find((s) => s.sectionKey === 'VI-T5')?.days.Mon?.S5;
+    assert.equal(t5Lunch.isBreak, Boolean(t5MondayS5?.isBreak), 'VI-T5 S5 break state follows its timetable');
   });
 
   check('6. Staff Search & Profile Lookup', () => {
@@ -251,7 +254,7 @@ export function runUnitAndDataTests() {
     assert.ok(foundProgrammer, 'Scenario 15: Programmer lab schedule verified');
 
     const verifiedTeacher = staffList.find(
-      (s) => s.hasVerifiedTimetable && (s.weeklySchedule.Mon?.S4 || []).length === 0
+      (s) => s.hasVerifiedTimetable && (s.weeklySchedule.Mon?.S4 || []).every((e) => e.type === 'BREAK')
     )!;
     const lunchAv = calculateStaffAvailability(verifiedTeacher, {
       simulatedDay: 'Mon',
@@ -371,6 +374,13 @@ export function runUnitAndDataTests() {
     assert.equal(maskPhoneNumber(''), '');
   });
 
+  check('10b. Bulk Payload Never Contains an Unmasked Mobile Number', () => {
+    for (const account of [accounts.find((a) => a.role === 'ADMIN')!, accounts.find((a) => a.role === 'PROCTOR')!]) {
+      const raw = JSON.stringify(getSanitizedBootstrapForRole(account)).match(/\b[6-9]\d{9}\b/g) || [];
+      assert.equal(raw.length, 0, `${account.role} payload exposes ${raw.length} mobile numbers`);
+    }
+  });
+
   check('11. ICP Ticket Lifecycle & Next Ticket Number Generation', () => {
     const initial = loadIcpTickets();
     assert.ok(initial.length >= 1 && INITIAL_ICP_TICKETS.length === initial.length);
@@ -379,6 +389,67 @@ export function runUnitAndDataTests() {
     assert.ok(initial.some((t) => t.status === 'VERIFIED'));
     const nextNum = generateNextTicketNumber(initial);
     assert.match(nextNum, /^TK-\d{4}-\d{3,}$/);
+
+    const year = new Date().getFullYear();
+    const sparse = ['002', '1005'].map((n) => ({ ...initial[0], ticketNumber: `TK-${year}-${n}` }));
+    assert.equal(generateNextTicketNumber(sparse), `TK-${year}-1006`, 'continues from the highest number, not the count');
+  });
+
+  check('12. Faculty Resolution Never Matches a Short Code Inside an Unrelated Title', () => {
+    let softSkillSlots = 0;
+    for (const section of sections) {
+      for (const [day, slots] of Object.entries(section.days)) {
+        for (const [slotId, entry] of Object.entries(slots || {})) {
+          if (entry.subjectCode !== 'ESS') continue;
+          for (const room of section.classrooms) {
+            const result = detectSemesterStudentPeriod(sections, section.semester, section.ttCode, room.classCode, room.roomNo, {
+              simulatedDay: day as WeekdayKey,
+              simulatedSlotId: slotId,
+            });
+            const cyber = Object.entries(room.facultyBySubject).find(([k]) => /cyber/i.test(k))?.[1];
+            const soft = Object.entries(room.facultyBySubject).find(([k]) => /soft\s*skills/i.test(k))?.[1];
+            if (soft) assert.equal(result.facultyInCharge, soft.facultyName);
+            else if (cyber) assert.notEqual(result.facultyInCharge, cyber.facultyName);
+            softSkillSlots++;
+          }
+        }
+      }
+    }
+    assert.ok(softSkillSlots > 0);
+  });
+
+  check('13. Short Breaks Count Down & Live Clock Uses IST', () => {
+    const s = sections[0];
+    const room = s.classrooms[0];
+    // 11:13 IST on Wednesday 16 December 2026; the next period starts at 11:20
+    const result = detectSemesterStudentPeriod(sections, s.semester, s.ttCode, room.classCode, room.roomNo, {
+      referenceDate: new Date('2026-12-16T05:43:00Z'),
+    });
+    assert.equal(result.slotId, 'BREAK');
+    assert.equal(result.minutesRemaining, 7);
+
+    // 01:00 IST: nothing is running, so no period or faculty may be reported as current
+    const night = detectSemesterStudentPeriod(sections, s.semester, s.ttCode, room.classCode, room.roomNo, {
+      referenceDate: new Date('2026-12-15T19:30:00Z'),
+    });
+    assert.equal(night.isOffDuty, true);
+    assert.equal(night.subjectCode, 'OFF HOURS');
+    assert.equal(night.facultyId, '');
+  });
+
+  check('14. Student Search Requires Every Name Token & Supports Sections', () => {
+    const target = students.find(
+      (s) => s.name.split(' ').length >= 3 && students.filter((o) => o.name === s.name).length === 1
+    )!;
+    const [first, ...rest] = target.name.split(' ');
+    const found = findStudentInRoster(students, `${rest[rest.length - 1]} ${first}`)!;
+    const parts = found.name.toLowerCase().split(' ');
+    for (const token of [first, rest[rest.length - 1]]) {
+      if (token.length > 1) assert.ok(parts.some((p) => p.startsWith(token.toLowerCase())), `${found.name} lacks ${token}`);
+    }
+    const bySection = findStudentInRoster(students, `${target.semester} ${target.section}`)!;
+    assert.equal(bySection.section, target.section);
+    assert.equal(bySection.semester, target.semester);
   });
 
   console.log(`\nALL ${passed} UNIT & DATA VERIFICATION CHECKS PASSED!`);

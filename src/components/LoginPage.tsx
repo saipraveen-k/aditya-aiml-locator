@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 
 export const LoginPage: React.FC = () => {
-  const { loginCatalog, bootStats, login, authError } = useInstitutionalData();
+  const { loginCatalog, bootStats, login, authError, passcodeRequired } = useInstitutionalData();
   const [role, setRole] = useState<'ADMIN' | 'PROCTOR'>('ADMIN');
   const [selectedProctorId, setSelectedProctorId] = useState<string>('');
   const [email, setEmail] = useState('hod_aiml@aditya.ac.in');
@@ -65,10 +65,13 @@ export const LoginPage: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const selected = role === 'ADMIN' ? adminAccount : activeProctor;
     setIsLoading(true);
     try {
       await login({
-        accountId: role === 'ADMIN' ? adminAccount?.id || 'usr_admin' : activeProctor?.id,
+        // The typed email wins when it differs from the selected profile
+        accountId:
+          selected && selected.email.toLowerCase() === email.trim().toLowerCase() ? selected.id : undefined,
         email,
         role,
         passcode: passcode || undefined,
@@ -81,7 +84,7 @@ export const LoginPage: React.FC = () => {
   const handleQuickLogin = async (accountId: string) => {
     setIsLoading(true);
     try {
-      await login({ accountId, isRoleSwitch: true });
+      await login({ accountId, passcode: passcode || undefined });
     } finally {
       setIsLoading(false);
     }
@@ -113,7 +116,7 @@ export const LoginPage: React.FC = () => {
           </p>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-aditya-gold/15 border border-aditya-gold/35 mt-2 text-[11px] font-mono text-aditya-gold-dark dark:text-aditya-gold-light font-bold">
             <Sparkles className="w-3.5 h-3.5 text-aditya-gold" />
-            Institutional Intelligence • {totalStudentsLabel} Students (IV & VI Sem) • {bootStats?.totalStaff || 139} Staff
+            Institutional Intelligence • {totalStudentsLabel} Students (IV & VI Sem) • {bootStats?.totalStaff ?? '—'} Staff
           </div>
         </div>
 
@@ -152,7 +155,7 @@ export const LoginPage: React.FC = () => {
             <div className="text-[11px] leading-relaxed">
               {role === 'ADMIN' ? (
                 <span>
-                  <strong>HOD Privileges:</strong> Full campus-wide oversight across all {totalStudentsLabel} IV & VI semester students, {bootStats?.totalStaff || 139} staff period tracking, data quality audit, and ICP verification.
+                  <strong>HOD Privileges:</strong> Full campus-wide oversight across all {totalStudentsLabel} IV & VI semester students, {bootStats?.totalStaff ?? 'all'} staff period tracking, data quality audit, and ICP verification.
                 </span>
               ) : (
                 <span>
@@ -214,15 +217,16 @@ export const LoginPage: React.FC = () => {
 
             <div>
               <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
-                Institutional Passcode (Optional in Evaluation Mode)
+                Institutional Passcode{passcodeRequired ? '' : ' (Not required in evaluation mode)'}
               </label>
               <div className="relative flex items-center">
                 <Lock className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3 pointer-events-none" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={passcode}
+                  required={passcodeRequired}
                   onChange={(e) => setPasscode(e.target.value)}
-                  placeholder="Configured via server env in production"
+                  placeholder={passcodeRequired ? 'Enter the department passcode' : 'No passcode is configured on this server'}
                   className="w-full pl-9 pr-10 py-2.5 rounded-xl bg-slate-50 dark:bg-aditya-navy-950 border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:border-aditya-gold"
                 />
                 <button

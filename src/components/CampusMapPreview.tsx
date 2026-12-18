@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Layers, Compass } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 

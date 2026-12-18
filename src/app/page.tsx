@@ -4,11 +4,10 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { Student, WeekdayKey } from '@/types/institutional';
 import { useInstitutionalData } from '@/context/InstitutionalDataContext';
 import {
-  INSTITUTIONAL_PERIODS,
   detectSemesterStudentPeriod,
   getKolkataNowSnapshot,
 } from '@/lib/timetable/engine';
-import { findStudentInRoster, searchStaffMembers } from '@/lib/search/institutionalSearch';
+import { findExactStaffMember, findStudentInRoster, searchStaffMembers } from '@/lib/search/institutionalSearch';
 import { Header, WorkspaceId } from '@/components/Header';
 import { SearchCommandCenter } from '@/components/SearchCommandCenter';
 import { LocationCard } from '@/components/LocationCard';
@@ -51,6 +50,10 @@ export default function Home() {
     switchRole,
     logAuditAction,
     refreshAuditLogs,
+    dataError,
+    reloadData,
+    notice,
+    dismissNotice,
   } = useInstitutionalData();
 
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
@@ -58,6 +61,9 @@ export default function Home() {
   const [selectedDay, setSelectedDay] = useState<WeekdayKey>('Mon');
   const [isLiveAutoMode, setIsLiveAutoMode] = useState<boolean>(true);
   const [searchError, setSearchError] = useState<string | null>(null);
+  const [staffQuery, setStaffQuery] = useState<string>('');
+  // Advances in live mode so period, staff and countdown views follow the IST clock
+  const [clockTick, setClockTick] = useState<number>(0);
 
   // Command Center Multi-Workspace State
   const [activeWorkspace, setActiveWorkspace] = useState<WorkspaceId>('LOCATOR');
@@ -77,18 +83,31 @@ export default function Home() {
 
   const fetchSharedIcpTickets = React.useCallback(async () => {
     try {
-      const res = await fetch('/api/icp/tickets?limit=100', { cache: 'no-store' });
-      const data = await res.json();
-      if (!res.ok) {
+      const tickets = new Map<string, IcpTicket>();
+      let failure: string | null = null;
+      for (let page = 1, totalPages = 1; page <= totalPages; page++) {
+        const res = await fetch(`/api/icp/tickets?limit=100&page=${page}`, { cache: 'no-store' });
+        const data = await res.json();
+        if (!res.ok) {
+          failure = data.error || 'Could not load shared ICP tickets from MongoDB.';
+          break;
+        }
+        for (const item of data.items || []) {
+          const ticket = mapDbTicketToUiTicket(item);
+          tickets.set(ticket.id, ticket);
+        }
+        totalPages = data.totalPages || 1;
+      }
+      if (failure) {
         setActiveToast({
           id: `toast_${Date.now()}`,
           type: 'INFO',
           title: 'Shared ICP Database Unavailable',
-          message: data.error || 'Could not load shared ICP tickets from MongoDB.',
+          message: failure,
         });
         return;
       }
-      setIcpTickets((data.items || []).map(mapDbTicketToUiTicket));
+      setIcpTickets(Array.from(tickets.values()));
     } catch {
       setActiveToast({
         id: `toast_${Date.now()}`,
@@ -98,6 +117,14 @@ export default function Home() {
       });
     }
   }, []);
+
+  // Only the most recent message is shown, whichever source it came from
+  useEffect(() => {
+    if (notice) setActiveToast(null);
+  }, [notice]);
+  useEffect(() => {
+    if (activeToast) dismissNotice();
+  }, [activeToast, dismissNotice]);
 
   // Hydrate ICP tickets from MongoDB when configured, or localStorage in read-only demo mode
   useEffect(() => {
@@ -121,6 +148,12 @@ export default function Home() {
         setCurrentPeriodId(snap.activeSlot.id);
       }
     }
+  }, [isLiveAutoMode, clockTick]);
+
+  useEffect(() => {
+    if (!isLiveAutoMode) return;
+    const timer = setInterval(() => setClockTick((n) => n + 1), 30_000);
+    return () => clearInterval(timer);
   }, [isLiveAutoMode]);
 
   useEffect(() => {
@@ -142,14 +175,19 @@ export default function Home() {
     }
 
     setSelectedStudent((prev) =>
-      prev && students.some((s) => s.rollNo === prev.rollNo) ? prev : students[0]
+      prev && students.some((s) => s.rollNo === prev.rollNo)
+        ? prev
+        : // Open on a student whose schedule can be shown; some have no section assigned yet
+          students.find((s) => sections.some((sec) => sec.semester === s.semester && sec.ttCode === s.ttCode)) ||
+          students[0]
     );
-  }, [currentUser, students]);
+  }, [currentUser, students, sections]);
 
-  const detainedCount = useMemo(
-    () => students.filter((s) => s.overallAttendance < 75).length,
-    [students]
-  );
+  // Same rule and scope as the Critical Detention Hub: below 60%, own wards only for proctors
+  const detainedCount = useMemo(() => {
+    const wards = currentUser?.role === 'PROCTOR' ? new Set(currentUser.assignedWardRollNos || []) : null;
+    return students.filter((s) => s.overallAttendance < 60 && (!wards || wards.has(s.rollNo))).length;
+  }, [students, currentUser]);
 
   const openIcpTicketsCount = useMemo(
     () => icpTickets.filter((t) => t.status === 'OPEN').length,
@@ -158,6 +196,8 @@ export default function Home() {
 
   const handleLogout = async () => {
     await logout();
+    setActiveToast(null);
+    dismissNotice();
     setSelectedStudent(null);
     setActiveWorkspace('LOCATOR');
     setSearchError(null);
@@ -180,12 +220,6 @@ export default function Home() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             studentRollNo: ticketData.studentRoll,
-            studentNameSnapshot: ticketData.studentName,
-            studentSectionSnapshot: ticketData.studentSection,
-            studentRoomSnapshot: ticketData.studentRoom,
-            assignedProctorEmpId: ticketData.proctorEmpId || undefined,
-            assignedProctorName: ticketData.proctorName,
-            assignedProctorCabin: ticketData.proctorCabin,
             categories: ticketData.categories,
             description: ticketData.description,
             priority: ticketData.urgency,
@@ -232,6 +266,7 @@ export default function Home() {
     const newTicket: IcpTicket = {
       ...ticketData,
       id: `tk_${Date.now()}`,
+      createdByUserId: currentUser?.id,
       ticketNumber: nextTicketNumber,
       status: 'OPEN',
       timestamp,
@@ -523,13 +558,19 @@ export default function Home() {
       setActiveWorkspace('LOCATOR');
     } else {
       setSearchError(
-        `No student record found for "${query}". Try a valid Roll Number (e.g., 24B11AI001, 25B11AI001), student name, or section (e.g., IV-AIML-1, VI-AIML-3).`
+        `No student record found for "${query}". Try a roll number (e.g., ${students[0]?.rollNo}), a student name, or a section (e.g., ${students[0]?.semester} ${students[0]?.section}).`
       );
     }
   };
 
   // Global Quick Search from Command Center Header (resolves Student OR jumps to Staff Locator)
   const handleGlobalQuickSearch = (query: string) => {
+    if (findExactStaffMember(staffList, query)) {
+      setStaffQuery(query.trim());
+      setActiveWorkspace('STAFF');
+      return;
+    }
+
     const studentMatch = findStudentInRoster(students, query);
     if (studentMatch) {
       setSelectedStudent(studentMatch);
@@ -540,6 +581,7 @@ export default function Home() {
 
     const staffMatches = searchStaffMembers(staffList, query);
     if (staffMatches.length > 0) {
+      setStaffQuery(query.trim());
       setActiveWorkspace('STAFF');
       return;
     }
@@ -572,6 +614,32 @@ export default function Home() {
     );
   }
 
+  if (dataError && students.length === 0) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 dark:bg-[#050608] text-slate-800 dark:text-slate-100 gap-4 p-6 text-center">
+        <p className="text-sm font-semibold max-w-md" role="alert">
+          {dataError}
+        </p>
+        <div className="flex gap-3">
+          <button
+            type="button"
+            onClick={() => void reloadData()}
+            className="px-4 py-2 rounded-xl bg-[#004B87] hover:bg-[#003B73] text-white text-xs font-bold"
+          >
+            Try again
+          </button>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold"
+          >
+            Sign out
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   // Loading institutional datasets after authentication
   if (isLoadingData || !selectedStudent) {
     return (
@@ -597,12 +665,9 @@ export default function Home() {
     }
   );
 
-  const periodConfig =
-    INSTITUTIONAL_PERIODS.find((p) => p.id === (livePeriod.slotId || currentPeriodId)) ||
-    INSTITUTIONAL_PERIODS[0];
-  const currentPeriodLabel = livePeriod.isBreak
-    ? `${periodConfig.label} (${periodConfig.start}-${periodConfig.end} • Lunch Break)`
-    : `${periodConfig.label} (${periodConfig.start}-${periodConfig.end} • ${livePeriod.dayName})`;
+  const currentPeriodLabel = livePeriod.isOffDuty
+    ? 'Outside working hours'
+    : `${livePeriod.periodLabel} (${livePeriod.timeRange} • ${livePeriod.dayName})`;
 
   const isAbsentOrDiscrepancy =
     selectedStudent.discrepancy.hasDiscrepancy ||
@@ -613,7 +678,10 @@ export default function Home() {
       <CustomCursor />
 
       {/* ICP Notification Toast */}
-      <IcpToast toast={activeToast} onDismiss={() => setActiveToast(null)} />
+      <IcpToast
+        toast={notice ? { ...notice, type: 'INFO' } : activeToast}
+        onDismiss={() => (notice ? dismissNotice() : setActiveToast(null))}
+      />
 
       {/* Persistent Institutional Command Center Header */}
       <Header
@@ -644,7 +712,10 @@ export default function Home() {
         }}
         onToggleRole={handleToggleRole}
         activeWorkspace={activeWorkspace}
-        onWorkspaceChange={setActiveWorkspace}
+        onWorkspaceChange={(workspace) => {
+          setStaffQuery('');
+          setActiveWorkspace(workspace);
+        }}
         openIcpTicketsCount={openIcpTicketsCount}
         onGlobalQuickSearch={handleGlobalQuickSearch}
       />
@@ -678,6 +749,9 @@ export default function Home() {
 
         {activeWorkspace === 'STAFF' ? (
           <StaffLocatorWorkspace
+            key={staffQuery}
+            initialQuery={staffQuery}
+            clockTick={clockTick}
             selectedDay={selectedDay}
             selectedSlotId={currentPeriodId}
             isLiveAutoMode={isLiveAutoMode}
@@ -699,10 +773,6 @@ export default function Home() {
             onResolveTicket={handleResolveIcpTicket}
             onVerifyTicket={handleVerifyIcpTicket}
             onReopenTicket={handleReopenIcpTicket}
-            onSelectStudentInLocator={(student) => {
-              setSelectedStudent(student);
-              setActiveWorkspace('LOCATOR');
-            }}
           />
         ) : activeWorkspace === 'ATTENDANCE' ? (
           <AttendanceIntelligenceWorkspace
@@ -716,7 +786,14 @@ export default function Home() {
             }}
           />
         ) : activeWorkspace === 'DIRECTORY' ? (
-          <InstitutionalDirectoryWorkspace />
+          <InstitutionalDirectoryWorkspace
+            onSelectStudent={(student) => {
+              setSelectedStudent(student);
+              setSearchError(null);
+              setActiveWorkspace('LOCATOR');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
         ) : (
           /* Student Locator & Scheduled Presence Workspace */
           <>
@@ -916,6 +993,7 @@ export default function Home() {
       />
 
       <TimetableModal
+        key={`${selectedStudent.rollNo}-${selectedDay}-${isTimetableModalOpen}`}
         isOpen={isTimetableModalOpen}
         onClose={() => setIsTimetableModalOpen(false)}
         student={selectedStudent}

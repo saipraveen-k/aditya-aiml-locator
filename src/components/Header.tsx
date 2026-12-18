@@ -109,20 +109,35 @@ export const Header: React.FC<HeaderProps> = ({
     setGlobalQuery('');
   };
 
+  const renderQuickSearch = (visibility: string) =>
+    onGlobalQuickSearch ? (
+      <form onSubmit={handleGlobalSearchSubmit} className={`${visibility} items-center relative`}>
+        <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 pointer-events-none" />
+        <input
+          type="text"
+          aria-label="Quick student or staff search"
+          value={globalQuery}
+          onChange={(e) => setGlobalQuery(e.target.value)}
+          placeholder="Quick roll/staff search..."
+          className="pl-8 pr-3 py-1.5 w-44 rounded-xl bg-slate-100 dark:bg-aditya-navy-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-aditya-gold"
+        />
+      </form>
+    ) : null;
+
   return (
     <header className="sticky top-0 z-50 w-full overflow-x-clip bg-white dark:bg-[#101114] border-b border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-xl transition-colors">
       <div className="w-full h-1 bg-gradient-to-r from-[#004B87] via-[#004B87] to-aditya-gold" />
 
-      <div className="w-full max-w-[1600px] mx-auto px-2 sm:px-4 lg:px-6 py-2">
+      <div className="w-full max-w-[1840px] mx-auto px-2 sm:px-4 lg:px-6 py-2">
         <div className="flex items-center justify-between gap-2">
           {/* LEFT: Brand + 5-Workspace Navigation */}
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <div className="flex items-center gap-2 select-none shrink-0">
               <AdityaLogo size={34} />
-              <div className="hidden 2xl:block shrink-0">
+              <div className="hidden min-[1760px]:block shrink-0">
                 <NaacBadge />
               </div>
-              <div className="border-l border-slate-200 dark:border-slate-800 pl-2 shrink-0">
+              <div className="hidden sm:block border-l border-slate-200 dark:border-slate-800 pl-2 shrink-0">
                 <div className="flex items-center gap-1.5">
                   <span className="text-xs sm:text-sm font-black tracking-wide text-[#003B73] dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-aditya-gold-light dark:via-aditya-gold-bright dark:to-aditya-gold uppercase font-sans whitespace-nowrap">
                     ADITYA UNIVERSITY
@@ -138,7 +153,7 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
 
             {/* Unified Command Center Navigation */}
-            <nav className="hidden lg:flex items-center p-0.5 rounded-xl bg-slate-100 dark:bg-aditya-navy-950 border border-slate-200 dark:border-slate-800 shadow-inner shrink-0">
+            <nav className="hidden min-[1600px]:flex items-center p-0.5 rounded-xl bg-slate-100 dark:bg-aditya-navy-950 border border-slate-200 dark:border-slate-800 shadow-inner shrink-0">
               {navItems.map((item) => {
                 const Icon = item.icon;
                 const active = activeWorkspace === item.id;
@@ -177,18 +192,7 @@ export const Header: React.FC<HeaderProps> = ({
 
           {/* RIGHT: Global Search + Period Pill + Hubs + Theme + User */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {onGlobalQuickSearch && (
-              <form onSubmit={handleGlobalSearchSubmit} className="hidden 2xl:flex items-center relative">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 pointer-events-none" />
-                <input
-                  type="text"
-                  value={globalQuery}
-                  onChange={(e) => setGlobalQuery(e.target.value)}
-                  placeholder="Quick roll/staff search..."
-                  className="pl-8 pr-3 py-1.5 w-44 rounded-xl bg-slate-100 dark:bg-aditya-navy-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-aditya-gold"
-                />
-              </form>
-            )}
+            {renderQuickSearch('hidden min-[1760px]:flex')}
 
             {/* Academic Day & Period Selector */}
             <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-aditya-navy-950 border border-slate-200 dark:border-slate-800 text-xs shadow-xs shrink-0 whitespace-nowrap">
@@ -374,8 +378,8 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
 
-        {/* Tablet & Mobile Scrollable 5-Workspace Sub-Bar */}
-        <div className="flex lg:hidden items-center justify-between gap-2 pt-2 mt-2 border-t border-slate-100 dark:border-slate-800 overflow-x-auto no-scrollbar">
+        {/* Scrollable 5-Workspace Sub-Bar: the single-row header only fits on wide desktops */}
+        <div className="flex min-[1600px]:hidden items-center justify-between gap-2 pt-2 mt-2 border-t border-slate-100 dark:border-slate-800 overflow-x-auto no-scrollbar">
           <div className="flex items-center gap-1 p-0.5 rounded-xl bg-slate-100 dark:bg-aditya-navy-950 border border-slate-200 dark:border-slate-800 text-xs shrink-0">
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -395,12 +399,19 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   <Icon className="w-3 h-3" />
                   <span>{item.label}</span>
+                  {item.badge !== undefined && item.badge > 0 && (
+                    <span className="px-1.5 rounded-full text-[10px] font-mono font-bold bg-rose-600 text-white">
+                      {item.badge}
+                    </span>
+                  )}
                 </button>
               );
             })}
           </div>
 
-          <div className="flex items-center gap-1 px-2 py-1 rounded-xl bg-slate-100 dark:bg-aditya-navy-950 border border-slate-200 dark:border-slate-800 text-xs font-mono shrink-0">
+          {renderQuickSearch('hidden sm:flex')}
+
+          <div className="flex sm:hidden items-center gap-1 px-2 py-1 rounded-xl bg-slate-100 dark:bg-aditya-navy-950 border border-slate-200 dark:border-slate-800 text-xs font-mono shrink-0">
             <Clock className="w-3 h-3 text-aditya-gold" />
             <select
               value={currentPeriodId}

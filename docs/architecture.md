@@ -8,10 +8,10 @@ The Aditya University AIML Institutional Intelligence Platform runs on a server-
 
 ```mermaid
 flowchart TD
-  subgraph SourceData["Source Layer (9 Excel Workbooks in src/data/)"]
+  subgraph SourceData["Source Layer (2026-27 Excel Workbooks in src/data/)"]
     X1["staff list.xlsx & Course allocation.xls"]
-    X2["AIML_INDIVIDUALS.xlsx"]
-    X3["AIML_IVSEM & AIML_VISEM Timetables"]
+    X2["AIML Individuals 2026-27 (faculty, programmer & class timetables)"]
+    X3["IV & VI Sem Room-Wise Allocations"]
     X4["AIML(IV&VI).xlsx & Proctor Mappings (3 files)"]
   end
 
@@ -24,7 +24,7 @@ flowchart TD
   subgraph MasterJSON["Server-Only Master JSONs (src/data/institutional/)"]
     J1["staffMaster.json (137) • proctorsMaster.json (63)"]
     J2["studentsMaster.json (2006) • timetablesMaster.json (17)"]
-    J3["courseAllocations.json • dataQualityReport.json (404 issues)"]
+    J3["courseAllocations.json • dataQualityReport.json (478 issues)"]
   end
 
   subgraph DBCluster["MongoDB Atlas / MongoDB 8.x (aditya_aiml_institutional)"]
@@ -111,6 +111,6 @@ flowchart TD
 ## Institutional Bell Schedule & Staff Status Engine
 
 All live period evaluations use `INSTITUTIONAL_TIMEZONE = 'Asia/Kolkata'`:
-- **Slots:** `S1` (`09:30–10:20`), `S2` (`10:20–11:10`), `Morning Break` (`11:10–11:20`), `S3` (`11:20–12:10`), `S4` (`12:10–13:10` Standard Lunch; `VI-T5` class), `S5` (`13:10–14:00`; `VI-T5` Lunch), `S6` (`14:00–14:50`), `Afternoon Break` (`14:50–15:00`), `S7` (`15:00–15:50`), `S8` (`15:50–16:30`).
+- **Slots:** `S1` (`09:30–10:20`), `S2` (`10:20–11:10`), `Morning Break` (`11:10–11:20`), `S3` (`11:20–12:10`), `S4` (`12:10–13:10` Lunch), `S5` (`13:10–14:00`), `S6` (`14:00–14:50`), `Afternoon Break` (`14:50–15:00`), `S7` (`15:00–15:50`), `S8` (`15:50–16:30`).
 - **Monday–Saturday:** Active institutional academic days; **Sunday & outside `09:30–16:30 IST`** evaluate as `OFF_DUTY`.
 - **Staff Status Precedence (`calculateStaffAvailability`):** `OFF_DUTY` → `SCHEDULE_UNKNOWN` (`!hasVerifiedTimetable`) → `ON_DUTY` → `IN_MEETING` → `IN_CLASS` → `BREAK` → `FREE_HOUR`.

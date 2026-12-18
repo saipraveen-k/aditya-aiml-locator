@@ -6,18 +6,13 @@ import {
   AlertTriangle,
   MessageCircle,
   MessageSquare,
-  Send,
   CheckCircle2,
   ShieldAlert,
   Search,
 } from 'lucide-react';
 import { Student } from '@/types/institutional';
 import { useInstitutionalData } from '@/context/InstitutionalDataContext';
-import {
-  formatWhatsAppUrl,
-  formatSmsUrl,
-  generateDetentionAlertMessage,
-} from '@/lib/messaging';
+import { generateDetentionAlertMessage } from '@/lib/messaging';
 
 interface DetentionAlertModalProps {
   isOpen: boolean;
@@ -26,10 +21,9 @@ interface DetentionAlertModalProps {
 }
 
 export default function DetentionAlertModal({ isOpen, onClose, targetStudent }: DetentionAlertModalProps) {
-  const { students, currentUser, dbConfigured, requestAuthorizedContact, logAuditAction } = useInstitutionalData();
+  const { students, currentUser, dbConfigured, openContactChannel, showNotice, refreshAuditLogs } = useInstitutionalData();
   const [searchQuery, setSearchQuery] = useState('');
   const [sentRecords, setSentRecords] = useState<Record<string, { whatsapp: boolean; sms: boolean; dbNotice?: string }>>({});
-  const [batchDispatched, setBatchDispatched] = useState(false);
 
   const handleIssueOfficialNotice = async (student: Student) => {
     try {
@@ -39,11 +33,15 @@ export default function DetentionAlertModal({ isOpen, onClose, targetStudent }: 
         body: JSON.stringify({
           studentRollNo: student.rollNo,
           attendancePercentage: student.overallAttendance,
-          remarks: `Critical attendance detention warning issued by ${currentUser?.name || 'Admin'}`,
+          remarks: `Detention warning issued by ${currentUser?.name || 'Admin'}. Percentage comes from the portal's simulated attendance data.`,
         }),
       });
-      if (!res.ok) return;
       const data = await res.json();
+      if (!res.ok) {
+        showNotice('Notice Not Issued', data.error || 'The detention notice could not be saved.');
+        return;
+      }
+      void refreshAuditLogs();
       setSentRecords((prev) => ({
         ...prev,
         [student.rollNo]: {
@@ -54,7 +52,7 @@ export default function DetentionAlertModal({ isOpen, onClose, targetStudent }: 
         },
       }));
     } catch {
-      // ignore
+      showNotice('Notice Not Issued', 'Network error while saving the detention notice.');
     }
   };
 
@@ -96,11 +94,13 @@ export default function DetentionAlertModal({ isOpen, onClose, targetStudent }: 
       student.proctor.name
     );
 
-    let phone = '';
-    if (student.proctor.empId) {
-      const res = await requestAuthorizedContact('STAFF', student.proctor.empId, channel);
-      phone = res?.mobile || '';
-    }
+    const opened = await openContactChannel({
+      entityType: 'STAFF',
+      entityId: student.proctor.empId,
+      channel,
+      message,
+    });
+    if (!opened) return;
     setSentRecords((prev) => ({
       ...prev,
       [student.rollNo]: {
@@ -108,26 +108,6 @@ export default function DetentionAlertModal({ isOpen, onClose, targetStudent }: 
         [channel.toLowerCase()]: true,
       },
     }));
-    if (!phone) return;
-    if (channel === 'WHATSAPP') {
-      window.open(formatWhatsAppUrl(phone, message), '_blank', 'noopener,noreferrer');
-    } else {
-      window.location.href = formatSmsUrl(phone, message);
-    }
-  };
-
-  const handleBatchDispatchAll = async () => {
-    const updated: Record<string, { whatsapp: boolean; sms: boolean }> = {};
-    detainedStudents.forEach((s) => {
-      updated[s.rollNo] = { whatsapp: true, sms: true };
-    });
-    setSentRecords(updated);
-    setBatchDispatched(true);
-    await logAuditAction(
-      'BATCH_DETENTION_ALERT',
-      `${detainedStudents.length} Detained Students`,
-      'Dispatched batch proctor detention alert notifications.'
-    );
   };
 
   if (!isOpen) return null;
@@ -146,7 +126,7 @@ export default function DetentionAlertModal({ isOpen, onClose, targetStudent }: 
             <div>
               <h2 className="text-xl font-bold">Proctor Critical Detention Dispatch Hub</h2>
               <p className="text-xs text-slate-500 mt-0.5">
-                {detainedStudents.length} Students &lt; 60% Attendance • Audited Proctor Alerts
+                {detainedStudents.length} Students &lt; 60% (Simulated) Attendance • Audited Proctor Alerts
               </p>
             </div>
           </div>
@@ -160,16 +140,6 @@ export default function DetentionAlertModal({ isOpen, onClose, targetStudent }: 
             <AlertTriangle className="w-4 h-4 shrink-0 text-rose-600" />
             <span>Attendance below 60% incurs mandatory university detention warning.</span>
           </div>
-          <button
-            type="button"
-            onClick={handleBatchDispatchAll}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 ${
-              batchDispatched ? 'bg-emerald-600 text-white' : 'bg-rose-600 hover:bg-rose-700 text-white'
-            }`}
-          >
-            {batchDispatched ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Send className="w-3.5 h-3.5" />}
-            <span>{batchDispatched ? `Alerted ${detainedStudents.length} Cases` : `Batch Alert (${detainedStudents.length})`}</span>
-          </button>
         </div>
 
         <div className="p-4 border-b border-slate-100 dark:border-slate-800">
@@ -212,6 +182,7 @@ export default function DetentionAlertModal({ isOpen, onClose, targetStudent }: 
                   {dbConfigured && (
                     <button
                       type="button"
+                      disabled={Boolean(status.dbNotice)}
                       onClick={() => handleIssueOfficialNotice(student)}
                       className={`px-3 py-1.5 rounded-lg text-white text-xs font-bold flex items-center gap-1 ${
                         status.dbNotice ? 'bg-indigo-700' : 'bg-[#004B87] hover:bg-[#003B73]'
@@ -227,7 +198,7 @@ export default function DetentionAlertModal({ isOpen, onClose, targetStudent }: 
                     className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1"
                   >
                     <MessageCircle className="w-3.5 h-3.5" />
-                    <span>{status.whatsapp ? 'Sent' : 'WhatsApp'}</span>
+                    <span>{status.whatsapp ? 'Opened' : 'WhatsApp'}</span>
                   </button>
                   <button
                     type="button"
@@ -235,7 +206,7 @@ export default function DetentionAlertModal({ isOpen, onClose, targetStudent }: 
                     className="px-3 py-1.5 rounded-lg bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold flex items-center gap-1"
                   >
                     <MessageSquare className="w-3.5 h-3.5" />
-                    <span>{status.sms ? 'Sent' : 'SMS'}</span>
+                    <span>{status.sms ? 'Opened' : 'SMS'}</span>
                   </button>
                 </div>
               </div>

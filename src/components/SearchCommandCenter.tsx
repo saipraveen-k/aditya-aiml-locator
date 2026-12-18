@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { Student, UserAccount } from '@/types/institutional';
+import { semesterYearLabel } from '@/lib/academicYears';
 import { useInstitutionalData } from '@/context/InstitutionalDataContext';
 import { searchStudents } from '@/lib/search/institutionalSearch';
 import {
@@ -111,7 +112,7 @@ export const SearchCommandCenter: React.FC<SearchCommandCenterProps> = ({
             {isProctor ? `Proctor Locator Console • ${currentUser.name}` : 'AIML Student Locator & Presence Console'}
           </h2>
           <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-aditya-gold/15 text-aditya-gold-dark dark:text-aditya-gold-light border border-aditya-gold/30 font-bold">
-            {students.length.toLocaleString()} Institutional Records (IV & VI Sem)
+            {students.length.toLocaleString()} Institutional Records (2nd Year IV Sem & 3rd Year VI Sem)
           </span>
         </div>
 
@@ -148,7 +149,7 @@ export const SearchCommandCenter: React.FC<SearchCommandCenterProps> = ({
                 : 'bg-slate-100 dark:bg-aditya-navy-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
             }`}
           >
-            {sem === 'ALL' ? `All (${students.length})` : `Sem ${sem} (${students.filter((s) => s.semester === sem).length})`}
+            {sem === 'ALL' ? `All (${students.length})` : `${semesterYearLabel(sem)} (${students.filter((s) => s.semester === sem).length})`}
           </button>
         ))}
       </div>

@@ -36,12 +36,6 @@ export const IcpCategorySchema = z.enum([
 
 export const CreateIcpTicketSchema = z.object({
   studentRollNo: z.string().trim().min(4).max(32),
-  studentNameSnapshot: z.string().trim().min(1).max(160).optional(),
-  studentSectionSnapshot: z.string().trim().max(64).optional(),
-  studentRoomSnapshot: z.string().trim().max(64).optional(),
-  assignedProctorEmpId: z.string().trim().max(32).optional(),
-  assignedProctorName: z.string().trim().max(160).optional(),
-  assignedProctorCabin: z.string().trim().max(160).optional(),
   categories: z.array(IcpCategorySchema).min(1).max(5),
   description: z.string().trim().min(5, 'Incident description must be at least 5 characters.').max(2000),
   priority: IcpPrioritySchema.default('MEDIUM'),
@@ -93,7 +87,17 @@ export const UpdateUserSchema = z.object({
 export const CreateAttendanceRecordSchema = z.object({
   studentRollNo: z.string().trim().min(4).max(32),
   subjectCode: z.string().trim().min(1).max(40),
-  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date must use YYYY-MM-DD format'),
+  date: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Date must use YYYY-MM-DD format')
+    .refine((v) => {
+      const d = new Date(`${v}T00:00:00Z`);
+      return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;
+    }, 'Date is not a valid calendar date')
+    .refine(
+      (v) => v <= new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }),
+      'Attendance cannot be recorded for a future date'
+    ),
   period: z.enum(['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8']),
   status: z.enum(['PRESENT', 'ABSENT', 'LATE', 'OD']),
   source: z.string().trim().min(1).max(80).default('FACULTY_MANUAL'),
@@ -108,7 +112,7 @@ export const BulkAttendanceBatchSchema = z.object({
 // Detention Notices
 export const IssueDetentionNoticeSchema = z.object({
   studentRollNo: z.string().trim().min(4).max(32),
-  attendancePercentage: z.number().min(0).max(100),
+  attendancePercentage: z.number().min(0).lt(75, 'Detention notices apply only below 75% attendance.'),
   remarks: z.string().trim().max(1000).optional(),
 });
 

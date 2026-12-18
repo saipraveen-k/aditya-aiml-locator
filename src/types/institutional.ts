@@ -264,6 +264,25 @@ export interface AcademicSectionClassroom {
       facultyName: string;
     }
   >;
+  /** Room-wise faculty allocation (lead faculty, lab sessions with 2nd faculty and programmer) */
+  courses?: AcademicSectionCourse[];
+}
+
+export interface AcademicSectionCourse {
+  courseTitle: string;
+  courseCode: string;
+  hoursPerWeek: number | null;
+  faculty: string;
+  facultyId: string;
+  labSessions: Array<{
+    day: string;
+    time: string;
+    secondFaculty: string;
+    secondFacultyId: string;
+    programmer: string;
+    programmerId: string;
+  }>;
+  remarks: string[];
 }
 
 export interface AcademicSection {

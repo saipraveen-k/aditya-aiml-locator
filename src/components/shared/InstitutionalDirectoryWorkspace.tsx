@@ -13,13 +13,18 @@ import {
   Lock,
   RefreshCw,
   Play,
+  GraduationCap,
 } from 'lucide-react';
 import { useInstitutionalData } from '@/context/InstitutionalDataContext';
+import { StudentYearRoster } from '@/components/shared/StudentYearRoster';
+import { Student } from '@/types/institutional';
 
-export const InstitutionalDirectoryWorkspace: React.FC = () => {
-  const { staffList, proctors, dataQualityReport, auditLogs, currentUser, dbConfigured, refreshAuditLogs } =
+export const InstitutionalDirectoryWorkspace: React.FC<{ onSelectStudent?: (student: Student) => void }> = ({
+  onSelectStudent,
+}) => {
+  const { students, staffList, proctors, dataQualityReport, auditLogs, currentUser, dbConfigured, refreshAuditLogs } =
     useInstitutionalData();
-  const [activeTab, setActiveTab] = useState<'PROCTORS' | 'DATA_QUALITY' | 'AUDIT' | 'DB_OPS'>('PROCTORS');
+  const [activeTab, setActiveTab] = useState<'STUDENTS' | 'PROCTORS' | 'DATA_QUALITY' | 'AUDIT' | 'DB_OPS'>('STUDENTS');
   const [search, setSearch] = useState('');
   const [severityFilter, setSeverityFilter] = useState<'ALL' | 'ERROR' | 'WARNING' | 'INFO'>('ALL');
   const [dbHealth, setDbHealth] = useState<{
@@ -86,8 +91,12 @@ export const InstitutionalDirectoryWorkspace: React.FC = () => {
         setImportOutput(data.error || 'Import request rejected.');
       } else {
         const r = data.report;
+        const c = r.counts;
+        // A dry run writes nothing, so report what it validated; a sync reports inserted/updated
         setImportOutput(
-          `${dryRun ? 'DRY RUN' : 'SYNC COMPLETED'} (${r.importId}): Users +${r.counts.users.inserted}/${r.counts.users.updated}, Staff +${r.counts.staff.inserted}/${r.counts.staff.updated}, Students +${r.counts.students.inserted}/${r.counts.students.updated}, Timetables +${r.counts.timetables.inserted}/${r.counts.timetables.updated}`
+          dryRun
+            ? `DRY RUN (${r.importId}): validated ${c.users.candidate} users, ${c.staff.candidate} staff, ${c.students.candidate} students, ${c.timetables.candidate} timetables • ${r.validationErrors.length} validation errors • nothing written`
+            : `SYNC COMPLETED (${r.importId}): Users +${c.users.inserted} new / ${c.users.updated} updated, Staff +${c.staff.inserted} / ${c.staff.updated}, Students +${c.students.inserted} / ${c.students.updated}, Timetables +${c.timetables.inserted} / ${c.timetables.updated}, removed ${c.staff.removed + c.students.removed + c.timetables.removed} no longer in source`
         );
         void loadAdminDbOps();
         void refreshAuditLogs();
@@ -138,14 +147,26 @@ export const InstitutionalDirectoryWorkspace: React.FC = () => {
             Institutional Directory & Governance
           </span>
           <h2 className="text-xl sm:text-2xl font-black text-[#003B73] dark:text-white mt-1">
-            Proctor Allocations, Data Quality Audit & Security Logs
+            Student Roster by Year, Proctor Allocations & Audit Logs
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Extracted from 9 institutional Excel workbooks • Academic vs Microsoft/Google Cloud mappings preserved independently
+            Imported from the institutional Excel workbooks (2026-27 timetables updated 16-12-2026) • 2nd and 3rd years listed separately
           </p>
         </div>
 
         <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => setActiveTab('STUDENTS')}
+            className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 ${
+              activeTab === 'STUDENTS'
+                ? 'bg-[#004B87] dark:bg-aditya-gold text-white dark:text-aditya-navy-950'
+                : 'bg-slate-100 dark:bg-aditya-navy-900 text-slate-700 dark:text-slate-300'
+            }`}
+          >
+            <GraduationCap className="w-3.5 h-3.5" />
+            <span>Students by Year ({students.length})</span>
+          </button>
           <button
             type="button"
             onClick={() => setActiveTab('PROCTORS')}
@@ -199,6 +220,8 @@ export const InstitutionalDirectoryWorkspace: React.FC = () => {
         </div>
       </div>
 
+      {activeTab === 'STUDENTS' && <StudentYearRoster onSelectStudent={onSelectStudent} />}
+
       {/* Search Bar */}
       {(activeTab === 'PROCTORS' || activeTab === 'DATA_QUALITY') && (
         <div className="relative">
@@ -237,10 +260,10 @@ export const InstitutionalDirectoryWorkspace: React.FC = () => {
               </div>
               <div className="flex flex-wrap gap-1.5 text-[11px] font-mono">
                 <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-700 dark:text-blue-300">
-                  VI Sem: {p.academicWardsVI.length}
+                  3rd Yr (VI): {p.academicWardsVI.length}
                 </span>
                 <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
-                  IV Sem: {p.academicWardsIV.length}
+                  2nd Yr (IV): {p.academicWardsIV.length}
                 </span>
                 {p.cloudWards.length > 0 && (
                   <span className="px-2 py-0.5 rounded bg-purple-500/10 text-purple-700 dark:text-purple-300">

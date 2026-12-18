@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getInstitutionalStore } from '@/lib/data-import/serverInstitutionalStore';
-import { checkRateLimit, requireAuthenticatedUser } from '@/lib/security/apiAuth';
+import { getRoster } from '@/lib/data-import/rosterSource';
+import { checkRateLimit, mapDatabaseErrorToResponse, requireAuthenticatedUser } from '@/lib/security/apiAuth';
 import { operationalService } from '@/lib/services/operationalService';
 
 export async function POST(req: NextRequest) {
@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
       channel?: 'VIEW' | 'WHATSAPP' | 'SMS' | 'EMAIL' | 'COPY';
     };
 
-    const store = getInstitutionalStore();
+    const store = await getRoster();
 
     if (body.entityType === 'STAFF') {
       const staff = store.staffRaw.find((s) => s.empId === body.entityId);
@@ -80,7 +80,7 @@ export async function POST(req: NextRequest) {
     }
 
     return NextResponse.json({ error: 'Unsupported entityType.' }, { status: 400 });
-  } catch {
-    return NextResponse.json({ error: 'Invalid contact lookup payload.' }, { status: 400 });
+  } catch (err) {
+    return mapDatabaseErrorToResponse(err);
   }
 }

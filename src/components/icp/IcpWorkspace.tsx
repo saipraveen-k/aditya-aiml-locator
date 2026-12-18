@@ -1,43 +1,30 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { 
-  Users, 
-  ShieldAlert, 
-  Search, 
-  Filter, 
-  AlertCircle, 
-  CheckCircle2, 
-  Sparkles, 
-  Plus, 
-  Check, 
-  Clock, 
-  User, 
-  Building, 
-  ChevronRight, 
-  MessageCircle, 
-  Phone, 
-  Mail, 
-  GraduationCap, 
-  Send,
-  Calendar,
-  Layers,
-  Archive,
-  RefreshCw,
-  SlidersHorizontal,
+import {
+  Users,
+  ShieldAlert,
+  Search,
+  AlertCircle,
+  CheckCircle2,
+  Plus,
+  Check,
+  Clock,
+  User,
+  Building,
+  ChevronRight,
+  MessageCircle,
   Flame,
   ClipboardCheck,
   Undo2,
   FileCheck,
-  RotateCcw
 } from 'lucide-react';
 import { Student, UserAccount } from '@/types/institutional';
+import { semesterYearLabel } from '@/lib/academicYears';
 import { useInstitutionalData } from '@/context/InstitutionalDataContext';
-import { 
-  IcpTicket, 
-  ICP_CATEGORIES, 
-  IcpCategoryConfig,
-  IcpStatus
+import {
+  IcpTicket,
+  ICP_CATEGORIES,
 } from '@/data/icpTickets';
 import { IcpStudentDetailModal } from './IcpStudentDetailModal';
 import { IcpRaiseTicketModal } from './IcpRaiseTicketModal';
@@ -49,7 +36,6 @@ interface IcpWorkspaceProps {
   onResolveTicket: (ticketId: string, resolutionRemarks: string) => void;
   onVerifyTicket?: (ticketId: string, facultyVerificationRemarks: string) => void;
   onReopenTicket?: (ticketId: string, reopenReason: string) => void;
-  onSelectStudentInLocator?: (student: Student) => void;
 }
 
 export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
@@ -59,9 +45,8 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
   onResolveTicket,
   onVerifyTicket,
   onReopenTicket,
-  onSelectStudentInLocator
 }) => {
-  const { students } = useInstitutionalData();
+  const { students, openContactChannel, showNotice } = useInstitutionalData();
   const isProctor = currentUser.role === 'PROCTOR';
 
   // Dual Workspace Tab Switcher
@@ -72,7 +57,7 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
 
   // Search & Filter state for Faculty View
   const [searchQuery, setSearchQuery] = useState('');
-  const [filterMode, setFilterMode] = useState<'ALL' | 'HAS_TICKETS' | 'ATTENDANCE_SHORTAGE' | 'SECTION_A' | 'SECTION_B'>('ALL');
+  const [filterMode, setFilterMode] = useState<'ALL' | 'HAS_TICKETS' | 'ATTENDANCE_SHORTAGE' | 'SEM_IV' | 'SEM_VI'>('ALL');
 
   // Verification filter for Faculty Verification Desk
   const [verificationFilter, setVerificationFilter] = useState<'ALL' | 'AWAITING' | 'OPEN' | 'VERIFIED'>('AWAITING');
@@ -111,7 +96,6 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
   const awaitingVerificationTickets = useMemo(() => tickets.filter(t => t.status === 'SOLVED' && !t.facultyVerified), [tickets]);
   const verifiedTickets = useMemo(() => tickets.filter(t => t.status === 'VERIFIED' || (t.status === 'SOLVED' && t.facultyVerified)), [tickets]);
   const solvedTickets = useMemo(() => tickets.filter(t => t.status === 'SOLVED' || t.status === 'VERIFIED'), [tickets]);
-  const urgentTickets = useMemo(() => openTickets.filter(t => t.urgency === 'URGENT'), [openTickets]);
 
   // Unique Proctors list extracted from institutional students
   const proctorList = useMemo(() => {
@@ -134,9 +118,9 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
       list = list.filter(s => rollsWithOpenTickets.has(s.rollNo));
     } else if (filterMode === 'ATTENDANCE_SHORTAGE') {
       list = list.filter(s => s.overallAttendance < 75);
-    } else if (filterMode === 'SECTION_A') {
+    } else if (filterMode === 'SEM_IV') {
       list = list.filter(s => s.semester === 'IV');
-    } else if (filterMode === 'SECTION_B') {
+    } else if (filterMode === 'SEM_VI') {
       list = list.filter(s => s.semester === 'VI');
     }
 
@@ -179,7 +163,12 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
 
     // Filter by Proctor
     if (selectedProctorFilter !== 'ALL') {
-      list = list.filter(t => t.proctorName.toLowerCase() === selectedProctorFilter.toLowerCase());
+      const isOwnQueue = isProctor && selectedProctorFilter === currentUser.name;
+      const wards = new Set(isOwnQueue ? currentUser.assignedWardRollNos || [] : []);
+      list = list.filter(t =>
+        t.proctorName.toLowerCase() === selectedProctorFilter.toLowerCase() ||
+        (isOwnQueue && (t.proctorEmpId === currentUser.empId || wards.has(t.studentRoll)))
+      );
     }
 
     // Filter by Status
@@ -197,12 +186,25 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
       if (a.urgency !== 'URGENT' && b.urgency === 'URGENT') return 1;
       return new Date(b.createdDate).getTime() - new Date(a.createdDate).getTime();
     });
-  }, [tickets, selectedProctorFilter, proctorStatusFilter]);
+  }, [tickets, selectedProctorFilter, proctorStatusFilter, isProctor, currentUser]);
 
   // Count open tickets for a student
   const getStudentOpenTickets = (rollNo: string) => {
     return openTickets.filter(t => t.studentRoll === rollNo);
   };
+
+  const handleWhatsAppProctor = (ticket: IcpTicket) => {
+    void openContactChannel({
+      entityType: 'STAFF',
+      entityId: ticket.proctorEmpId || students.find(s => s.rollNo === ticket.studentRoll)?.proctor.empId,
+      channel: 'WHATSAPP',
+      message: `Hello ${ticket.proctorName}, inquiring about escalation ticket ${ticket.ticketNumber} for ${ticket.studentName}.`
+    });
+  };
+
+  // Mirrors the server rule: only the HOD or the faculty member who raised a ticket may verify or reopen it
+  const canVerifyTicket = (ticket: IcpTicket) =>
+    !isProctor || (ticket.createdByUserId ? ticket.createdByUserId === currentUser.id : ticket.facultyName === currentUser.name);
 
   const handleOpenStudentDrawer = (student: Student) => {
     setSelectedStudentForDrawer(student);
@@ -215,7 +217,12 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
   };
 
   const handleResolveTicketClick = (ticketId: string) => {
-    const remarks = resolutionDrafts[ticketId] || 'Counselled student; academic infraction remediated in proctor cabin.';
+    // Remarks go into the permanent ticket history, so they must come from the proctor, never a default
+    const remarks = resolutionDrafts[ticketId]?.trim();
+    if (!remarks) {
+      showNotice('Remarks Required', 'Describe the action taken before marking this ticket solved.');
+      return;
+    }
     onResolveTicket(ticketId, remarks);
     // Clear draft
     setResolutionDrafts(prev => {
@@ -227,7 +234,7 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
 
   const handleVerifyTicketClick = (ticketId: string) => {
     if (!onVerifyTicket) return;
-    const remarks = verificationDrafts[ticketId] || 'Verified student compliance with satisfaction. Records signed off.';
+    const remarks = verificationDrafts[ticketId]?.trim() || 'Verified and closed without additional remarks.';
     onVerifyTicket(ticketId, remarks);
     setVerificationDrafts(prev => {
       const next = { ...prev };
@@ -238,7 +245,11 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
 
   const handleReopenTicketClick = (ticketId: string) => {
     if (!onReopenTicket) return;
-    const reason = reopenDrafts[ticketId] || 'Student has not yet completed the pending records. Please counsel student again.';
+    const reason = reopenDrafts[ticketId]?.trim();
+    if (!reason) {
+      showNotice('Reason Required', 'Explain what is still unresolved before reopening this ticket.');
+      return;
+    }
     onReopenTicket(ticketId, reason);
     setReopenDrafts(prev => {
       const next = { ...prev };
@@ -322,12 +333,12 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
           {/* Stat 1: Total Enrolled */}
           <div className="p-3 rounded-xl bg-slate-50 dark:bg-aditya-navy-950 border border-slate-200 dark:border-slate-800/80">
             <span className="text-[10px] font-mono uppercase font-bold text-slate-500 dark:text-slate-400 block">
-              Enrolled AIML Wards
+              Enrolled AIML Students
             </span>
             <div className="text-xl sm:text-2xl font-black font-mono text-slate-900 dark:text-white mt-0.5">
-              538
+              {students.length.toLocaleString()}
             </div>
-            <span className="text-[10px] text-slate-400 font-medium">B.Tech V Semester Roster</span>
+            <span className="text-[10px] text-slate-400 font-medium">2nd Year (IV Sem) & 3rd Year (VI Sem) Roster</span>
           </div>
 
           {/* Stat 2: Active Open Tickets */}
@@ -392,7 +403,7 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
                 }`}
               >
                 <Users className="w-4 h-4 text-aditya-gold" />
-                <span>Browse AIML Students (538) & Raise Escalations</span>
+                <span>Browse AIML Students ({students.length.toLocaleString()}) & Raise Escalations</span>
               </button>
 
               <button
@@ -570,7 +581,7 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
                             {ticket.studentName}
                           </h4>
                           <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                            Roll: <strong className="font-mono text-[#004B87] dark:text-aditya-gold">{ticket.studentRoll}</strong> • {ticket.studentSection} • {ticket.studentRoom}, Bhaskara Bhavan
+                            Roll: <strong className="font-mono text-[#004B87] dark:text-aditya-gold">{ticket.studentRoll}</strong> • {ticket.studentSection} • {ticket.studentRoom}
                           </p>
                         </div>
 
@@ -583,7 +594,7 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
                             Assigned Proctor: <strong className="text-[#004B87] dark:text-aditya-gold">{ticket.proctorName}</strong>
                           </p>
                           <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">
-                            Cabin: {ticket.proctorCabin.split(',')[0]} • Mob: +91 {ticket.proctorPhone}
+                            Cabin: {ticket.proctorCabin.split(',')[0]}
                           </p>
                         </div>
                       </div>
@@ -637,7 +648,12 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
                       )}
 
                       {/* Closed-Loop Faculty Verification Panel (When Awaiting Verification) */}
-                      {isAwaitingVerification && (
+                      {isAwaitingVerification && !canVerifyTicket(ticket) && (
+                        <p className="mt-3 text-xs text-slate-600 dark:text-slate-400">
+                          Awaiting sign-off from {ticket.facultyName} or the HOD.
+                        </p>
+                      )}
+                      {isAwaitingVerification && canVerifyTicket(ticket) && (
                         <div className="mt-3 p-4 rounded-xl bg-gradient-to-r from-amber-50/80 via-white to-amber-50/80 dark:from-amber-950/40 dark:via-aditya-navy-900 dark:to-amber-950/40 border-2 border-amber-400 dark:border-amber-700 space-y-3">
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
@@ -774,15 +790,14 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
                               This complaint is currently assigned to Proctor <strong>{ticket.proctorName}</strong>. You will be notified here once the proctor records remediation.
                             </span>
                           </div>
-                          <a
-                            href={`https://wa.me/91${ticket.proctorPhone}?text=Hello%20${encodeURIComponent(ticket.proctorName)},%20inquiring%20about%20escalation%20ticket%20${ticket.ticketNumber}%20for%20${encodeURIComponent(ticket.studentName)}.`}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                          <button
+                            type="button"
+                            onClick={() => handleWhatsAppProctor(ticket)}
                             className="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 font-bold text-[11px] shrink-0 flex items-center gap-1"
                           >
                             <MessageCircle className="w-3 h-3 text-emerald-600" />
                             <span>WhatsApp Proctor</span>
-                          </a>
+                          </button>
                         </div>
                       )}
 
@@ -834,7 +849,7 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
                         : 'bg-slate-100 dark:bg-aditya-navy-950 text-slate-700 dark:text-slate-300 hover:bg-slate-200'
                     }`}
                   >
-                    All (538)
+                    All ({students.length.toLocaleString()})
                   </button>
 
                   <button
@@ -861,25 +876,25 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
                   </button>
 
                   <button
-                    onClick={() => setFilterMode('SECTION_A')}
+                    onClick={() => setFilterMode('SEM_IV')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all shrink-0 ${
-                      filterMode === 'SECTION_A'
+                      filterMode === 'SEM_IV'
                         ? 'bg-[#004B87] text-white shadow-xs'
                         : 'bg-slate-100 dark:bg-aditya-navy-950 text-slate-700 dark:text-slate-300 hover:bg-slate-200'
                     }`}
                   >
-                    AIML-A
+                    {semesterYearLabel('IV')}
                   </button>
 
                   <button
-                    onClick={() => setFilterMode('SECTION_B')}
+                    onClick={() => setFilterMode('SEM_VI')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all shrink-0 ${
-                      filterMode === 'SECTION_B'
+                      filterMode === 'SEM_VI'
                         ? 'bg-[#004B87] text-white shadow-xs'
                         : 'bg-slate-100 dark:bg-aditya-navy-950 text-slate-700 dark:text-slate-300 hover:bg-slate-200'
                     }`}
                   >
-                    AIML-B
+                    {semesterYearLabel('VI')}
                   </button>
                 </div>
               </div>
@@ -1033,7 +1048,7 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
                   onChange={(e) => setSelectedProctorFilter(e.target.value)}
                   className="w-full mt-0.5 p-1.5 rounded-lg bg-slate-50 dark:bg-aditya-navy-950 border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-900 dark:text-white focus:outline-none"
                 >
-                  <option value="ALL">All Proctors (19 Official Mentors)</option>
+                  <option value="ALL">All Proctors ({proctorList.length} Mentors)</option>
                   {proctorList.map(p => (
                     <option key={p.name} value={p.name}>
                       {p.name} ({p.cabin})
@@ -1153,7 +1168,7 @@ export const IcpWorkspace: React.FC<IcpWorkspaceProps> = ({
                         {ticket.studentName}
                       </h4>
                       <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                        Roll: <strong className="font-mono text-[#004B87] dark:text-aditya-gold">{ticket.studentRoll}</strong> • {ticket.studentSection} • {ticket.studentRoom}, Bhaskara Bhavan
+                        Roll: <strong className="font-mono text-[#004B87] dark:text-aditya-gold">{ticket.studentRoll}</strong> • {ticket.studentSection} • {ticket.studentRoom}
                       </p>
                     </div>
 

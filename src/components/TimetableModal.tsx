@@ -8,7 +8,7 @@ import {
   detectSemesterStudentPeriod,
   INSTITUTIONAL_PERIODS,
 } from '@/lib/timetable/engine';
-import { formatSmsUrl, formatWhatsAppUrl, generateFacultyScheduleMessage } from '@/lib/messaging';
+import { generateFacultyScheduleMessage } from '@/lib/messaging';
 import {
   X,
   Calendar,
@@ -35,7 +35,7 @@ export const TimetableModal: React.FC<TimetableModalProps> = ({
   student,
   initialDay = 'Mon',
 }) => {
-  const { sections, staffList, requestAuthorizedContact } = useInstitutionalData();
+  const { sections, staffList, openContactChannel } = useInstitutionalData();
   const [activeDay, setActiveDay] = useState<WeekdayKey>(initialDay);
 
   if (!isOpen) return null;
@@ -43,6 +43,11 @@ export const TimetableModal: React.FC<TimetableModalProps> = ({
   const sectionObj = sections.find(
     (s) => s.semester === student.semester && (s.ttCode === student.ttCode || s.sectionKey === `${student.semester}-${student.ttCode}`)
   );
+
+  const classroom =
+    sectionObj?.classrooms.find((c) => c.classCode === student.classCode || c.roomNo === student.assignedRoom) ||
+    (sectionObj?.classrooms.length === 1 ? sectionObj.classrooms[0] : undefined);
+  const courses = classroom?.courses || [];
 
   const liveInfo = detectSemesterStudentPeriod(
     sections,
@@ -65,8 +70,6 @@ export const TimetableModal: React.FC<TimetableModalProps> = ({
   ) => {
     const match = staffList.find((s) => s.name.toLowerCase() === facultyName.toLowerCase());
     if (!match?.empId) return;
-    const contact = await requestAuthorizedContact('STAFF', match.empId, channel);
-    if (!contact?.mobile) return;
     const msg = generateFacultyScheduleMessage(
       facultyName,
       periodLabel,
@@ -79,11 +82,7 @@ export const TimetableModal: React.FC<TimetableModalProps> = ({
       student.classCode,
       building
     );
-    if (channel === 'WHATSAPP') {
-      window.open(formatWhatsAppUrl(contact.mobile, msg), '_blank', 'noopener,noreferrer');
-    } else {
-      window.location.href = formatSmsUrl(contact.mobile, msg);
-    }
+    await openContactChannel({ entityType: 'STAFF', entityId: match.empId, channel, message: msg });
   };
 
   return (
@@ -175,7 +174,7 @@ export const TimetableModal: React.FC<TimetableModalProps> = ({
                   student.assignedRoom,
                   { simulatedDay: activeDay, simulatedSlotId: period.id }
                 );
-                const isCurrent = liveInfo.dayKey === activeDay && liveInfo.slotId === period.id;
+                const isCurrent = !liveInfo.isOffDuty && liveInfo.dayKey === activeDay && liveInfo.slotId === period.id;
 
                 return (
                   <div
@@ -280,6 +279,55 @@ export const TimetableModal: React.FC<TimetableModalProps> = ({
                 );
               })}
             </div>
+          )}
+
+          {courses.length > 0 && (
+            <section aria-label="Course and lab allocation" className="mt-5">
+              <h3 className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 font-mono mb-2">
+                Course & Lab Allocation • {classroom?.roomLabel}
+              </h3>
+              <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                <table className="w-full text-xs">
+                  <thead className="bg-slate-50 dark:bg-aditya-navy-950 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-mono">
+                    <tr>
+                      <th className="text-left px-3 py-2">Course</th>
+                      <th className="text-left px-3 py-2">Hrs/Wk</th>
+                      <th className="text-left px-3 py-2">Faculty</th>
+                      <th className="text-left px-3 py-2">Lab Sessions (2nd Faculty • Programmer)</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-800 dark:text-slate-200">
+                    {courses.map((c) => (
+                      <tr key={`${c.courseCode}-${c.courseTitle}`} className="align-top">
+                        <td className="px-3 py-2 font-semibold">
+                          {c.courseTitle}
+                          {c.courseCode && <span className="ml-1 font-mono text-[10px] text-slate-500">({c.courseCode})</span>}
+                        </td>
+                        <td className="px-3 py-2 font-mono">{c.hoursPerWeek ?? '—'}</td>
+                        <td className="px-3 py-2">{c.faculty || 'To be allotted'}</td>
+                        <td className="px-3 py-2">
+                          {c.labSessions.length === 0 ? (
+                            <span className="text-slate-400">—</span>
+                          ) : (
+                            <ul className="space-y-0.5">
+                              {c.labSessions.map((l, i) => (
+                                <li key={i}>
+                                  <span className="font-mono font-bold">{l.day} {l.time}</span>
+                                  {' • '}
+                                  {l.secondFaculty || '—'}
+                                  {' • '}
+                                  {l.programmer || 'No programmer'}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
           )}
         </div>
       </div>

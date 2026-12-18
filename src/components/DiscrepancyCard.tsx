@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { DiscrepancyInfo, Student } from '@/data/mockStudents';
+import { Student } from '@/types/institutional';
 import { AlertTriangle, MapPin, BellRing, Check, Send, Sparkles } from 'lucide-react';
 
 interface DiscrepancyCardProps {

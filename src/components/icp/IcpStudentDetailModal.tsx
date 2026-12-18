@@ -1,21 +1,11 @@
 'use client';
 
 import React from 'react';
-import { 
-  X, 
-  Plus, 
-  ShieldCheck, 
-  AlertTriangle, 
-  GraduationCap, 
-  Building, 
-  Phone, 
-  Mail, 
-  User, 
-  CheckCircle2, 
-  Clock, 
-  ExternalLink,
-  MessageCircle,
-  MessageSquare
+import {
+  X,
+  Plus,
+  User,
+  CheckCircle2,
 } from 'lucide-react';
 import { Student } from '@/types/institutional';
 import { IcpTicket, ICP_CATEGORIES } from '@/data/icpTickets';
@@ -26,7 +16,6 @@ interface IcpStudentDetailModalProps {
   student: Student | null;
   tickets: IcpTicket[];
   onOpenRaiseTicket: () => void;
-  onSelectTicket?: (ticket: IcpTicket) => void;
   onVerifyTicket?: (ticketId: string, remarks: string) => void;
 }
 
@@ -36,7 +25,6 @@ export const IcpStudentDetailModal: React.FC<IcpStudentDetailModalProps> = ({
   student,
   tickets,
   onOpenRaiseTicket,
-  onSelectTicket,
   onVerifyTicket
 }) => {
   if (!isOpen || !student) return null;
@@ -59,7 +47,7 @@ export const IcpStudentDetailModal: React.FC<IcpStudentDetailModalProps> = ({
             />
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="text-lg font-black text-white leading-tight">
+                <h3 className="text-lg font-black !text-white leading-tight">
                   {student.name}
                 </h3>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-aditya-gold/20 text-aditya-gold border border-aditya-gold/30 font-bold">
@@ -129,7 +117,7 @@ export const IcpStudentDetailModal: React.FC<IcpStudentDetailModalProps> = ({
                 </span>
               </div>
               <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2 truncate font-mono">
-                Ph: +91 {student.phone}
+                Ph: {student.phone || 'Not on record'}
               </p>
             </div>
 
@@ -146,7 +134,7 @@ export const IcpStudentDetailModal: React.FC<IcpStudentDetailModalProps> = ({
                 Cabin: <strong>{student.proctor.cabin}</strong>
               </p>
               <p className="text-[10px] font-mono text-[#004B87] dark:text-aditya-gold font-bold mt-1">
-                Proctor Mob: +91 {student.proctor.phone}
+                Proctor Mob: {student.proctor.phone || 'Not on record'}
               </p>
             </div>
           </div>

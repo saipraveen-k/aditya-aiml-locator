@@ -10,19 +10,14 @@ import {
   StudentRunningPeriodResult,
 } from '@/lib/timetable/engine';
 import {
-  formatWhatsAppUrl,
-  formatSmsUrl,
-  formatStudentEmailUrl,
   generateFacultyScheduleMessage,
   generateWardMentorshipMessage,
 } from '@/lib/messaging';
 import {
   MapPin,
-  Clock,
   User,
   Copy,
   Check,
-  Building,
   ShieldCheck,
   ExternalLink,
   Sparkles,
@@ -79,7 +74,7 @@ export const LocationCard: React.FC<LocationCardProps> = ({
   isLiveAutoMode = true,
   onToggleLiveAuto,
 }) => {
-  const { sections, staffList, requestAuthorizedContact } = useInstitutionalData();
+  const { sections, staffList, openContactChannel } = useInstitutionalData();
   const [copiedRoll, setCopiedRoll] = useState(false);
   const [localDay, setLocalDay] = useState<WeekdayKey>(selectedDay);
   const [localPeriodId, setLocalPeriodId] = useState<string>(selectedPeriodId);
@@ -149,8 +144,6 @@ export const LocationCard: React.FC<LocationCardProps> = ({
   );
 
   const handleStudentOutreach = async (channel: 'WHATSAPP' | 'SMS' | 'EMAIL') => {
-    const contact = await requestAuthorizedContact('STUDENT', student.rollNo, channel);
-    if (!contact) return;
     const msg = generateWardMentorshipMessage(
       student.name,
       student.rollNo,
@@ -166,23 +159,17 @@ export const LocationCard: React.FC<LocationCardProps> = ({
         detectedLoc: student.discrepancy.detectedLocation,
       }
     );
-    if (channel === 'WHATSAPP' && contact.phone) {
-      window.open(formatWhatsAppUrl(contact.phone, msg), '_blank', 'noopener,noreferrer');
-    } else if (channel === 'SMS' && contact.phone) {
-      window.location.href = formatSmsUrl(contact.phone, msg);
-    } else if (channel === 'EMAIL' && contact.email) {
-      window.location.href = formatStudentEmailUrl(
-        contact.email,
-        `Official Proctorial Advisory - ${student.rollNo} (${student.name})`,
-        msg
-      );
-    }
+    await openContactChannel({
+      entityType: 'STUDENT',
+      entityId: student.rollNo,
+      channel,
+      message: msg,
+      subject: `Official Proctorial Advisory - ${student.rollNo} (${student.name})`,
+    });
   };
 
   const handleFacultyOutreach = async (channel: 'WHATSAPP' | 'SMS') => {
     if (!matchedFaculty?.empId) return;
-    const contact = await requestAuthorizedContact('STAFF', matchedFaculty.empId, channel);
-    if (!contact?.mobile) return;
     const msg = generateFacultyScheduleMessage(
       periodData.facultyInCharge,
       periodData.periodLabel,
@@ -195,12 +182,13 @@ export const LocationCard: React.FC<LocationCardProps> = ({
       student.classCode,
       periodData.building
     );
-    setFacultyNotified((prev) => ({ ...prev, [channel.toLowerCase()]: true }));
-    if (channel === 'WHATSAPP') {
-      window.open(formatWhatsAppUrl(contact.mobile, msg), '_blank', 'noopener,noreferrer');
-    } else {
-      window.location.href = formatSmsUrl(contact.mobile, msg);
-    }
+    const opened = await openContactChannel({
+      entityType: 'STAFF',
+      entityId: matchedFaculty.empId,
+      channel,
+      message: msg,
+    });
+    if (opened) setFacultyNotified((prev) => ({ ...prev, [channel.toLowerCase()]: true }));
   };
 
   const isAbsentOrDiscrepancy = student.defaultStatus === 'ABSENT' || student.discrepancy.hasDiscrepancy;
@@ -272,7 +260,11 @@ export const LocationCard: React.FC<LocationCardProps> = ({
             <span className="text-[10px] font-mono uppercase font-extrabold tracking-widest text-slate-500 sm:mb-1">
               Simulated Demo Status
             </span>
-            {isAbsentOrDiscrepancy ? (
+            {periodData.isOffDuty ? (
+              <span className="text-xs font-black px-3 py-1 rounded-full bg-slate-500/10 border border-slate-400/50 text-slate-600 dark:text-slate-300 font-mono">
+                OFF HOURS
+              </span>
+            ) : isAbsentOrDiscrepancy ? (
               <span className="text-xs font-black px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/50 text-amber-700 dark:text-amber-400 font-mono">
                 DISCREPANCY
               </span>
@@ -390,7 +382,7 @@ export const LocationCard: React.FC<LocationCardProps> = ({
             <div className="flex items-center gap-2 flex-wrap">
               <Radio className="w-3.5 h-3.5 text-aditya-gold animate-pulse" />
               <span className="text-xs font-black uppercase tracking-wider text-[#004B87] dark:text-aditya-gold font-mono">
-                {localLiveAuto ? 'Active Period (IST)' : 'Simulated Period'}
+                {localLiveAuto ? (periodData.isOffDuty ? 'Outside Working Hours (IST)' : 'Active Period (IST)') : 'Simulated Period'}
               </span>
               <span className="text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1">
                 <CalendarDays className="w-3.5 h-3.5 text-aditya-gold" />
@@ -466,7 +458,7 @@ export const LocationCard: React.FC<LocationCardProps> = ({
                     Faculty In-Charge
                   </span>
                   <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-mono">
-                    {periodData.isBreak ? 'BREAK' : periodData.isFree ? 'FREE' : 'SCHEDULED'}
+                    {periodData.isOffDuty ? 'OFF HOURS' : periodData.isBreak ? 'BREAK' : periodData.isFree ? 'FREE' : 'SCHEDULED'}
                   </span>
                 </div>
                 <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
@@ -487,7 +479,7 @@ export const LocationCard: React.FC<LocationCardProps> = ({
                       className="py-1.5 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1"
                     >
                       <MessageCircle className="w-3.5 h-3.5" />
-                      <span>{facultyNotified.whatsapp ? 'Sent' : 'WhatsApp'}</span>
+                      <span>{facultyNotified.whatsapp ? 'Opened' : 'WhatsApp'}</span>
                     </button>
                     <button
                       type="button"
@@ -495,7 +487,7 @@ export const LocationCard: React.FC<LocationCardProps> = ({
                       className="py-1.5 px-2 rounded-lg bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold flex items-center justify-center gap-1"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />
-                      <span>{facultyNotified.sms ? 'Sent' : 'SMS'}</span>
+                      <span>{facultyNotified.sms ? 'Opened' : 'SMS'}</span>
                     </button>
                   </div>
                 )}

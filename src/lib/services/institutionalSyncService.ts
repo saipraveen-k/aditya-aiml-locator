@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import { getInstitutionalStore } from '@/lib/data-import/serverInstitutionalStore';
+import { invalidateRosterCache } from '@/lib/data-import/rosterSource';
 import { ensureAllIndexes, getCollections } from '@/lib/db/collections';
 import { auditRepository } from '@/lib/repositories/auditRepository';
 import { importJobRepository, ImportJobRepository } from '@/lib/repositories/importJobRepository';
@@ -25,9 +26,9 @@ export interface InstitutionalMigrationReport {
   indexesVerified: number;
   counts: {
     users: { candidate: number; inserted: number; updated: number; skippedDuplicates: number };
-    staff: { candidate: number; inserted: number; updated: number; unchanged: number; skippedDuplicates: number };
-    students: { candidate: number; inserted: number; updated: number; unchanged: number; skippedDuplicates: number };
-    timetables: { candidate: number; inserted: number; updated: number; unchanged: number };
+    staff: { candidate: number; inserted: number; updated: number; unchanged: number; removed: number; skippedDuplicates: number };
+    students: { candidate: number; inserted: number; updated: number; unchanged: number; removed: number; skippedDuplicates: number };
+    timetables: { candidate: number; inserted: number; updated: number; unchanged: number; removed: number };
   };
   validationErrors: Array<{ entityType: string; entityId: string; message: string }>;
 }
@@ -142,9 +143,9 @@ export async function runInstitutionalMigration(
 
   const reportCounts: InstitutionalMigrationReport['counts'] = {
     users: { candidate: shouldInclude('USERS') ? userDocs.length : 0, inserted: 0, updated: 0, skippedDuplicates: userSkippedDupes },
-    staff: { candidate: shouldInclude('STAFF') ? validStaff.length : 0, inserted: 0, updated: 0, unchanged: 0, skippedDuplicates: staffSkippedDupes },
-    students: { candidate: shouldInclude('STUDENTS') ? validStudents.length : 0, inserted: 0, updated: 0, unchanged: 0, skippedDuplicates: studentSkippedDupes },
-    timetables: { candidate: shouldInclude('TIMETABLES') ? store.sections.length : 0, inserted: 0, updated: 0, unchanged: 0 },
+    staff: { candidate: shouldInclude('STAFF') ? validStaff.length : 0, inserted: 0, updated: 0, unchanged: 0, removed: 0, skippedDuplicates: staffSkippedDupes },
+    students: { candidate: shouldInclude('STUDENTS') ? validStudents.length : 0, inserted: 0, updated: 0, unchanged: 0, removed: 0, skippedDuplicates: studentSkippedDupes },
+    timetables: { candidate: shouldInclude('TIMETABLES') ? store.sections.length : 0, inserted: 0, updated: 0, unchanged: 0, removed: 0 },
   };
 
   let indexesVerified = 0;
@@ -163,19 +164,32 @@ export async function runInstitutionalMigration(
       reportCounts.staff.inserted = sRes.inserted;
       reportCounts.staff.updated = sRes.updated;
       reportCounts.staff.unchanged = sRes.unchanged;
+      reportCounts.staff.removed = await importJobRepository.removeRecordsNotIn(
+        'staff',
+        store.staffRaw.map((s) => s.empId).filter(Boolean)
+      );
     }
     if (shouldInclude('STUDENTS')) {
       const stRes = await importJobRepository.upsertStudentsBatched(validStudents, batchSize);
       reportCounts.students.inserted = stRes.inserted;
       reportCounts.students.updated = stRes.updated;
       reportCounts.students.unchanged = stRes.unchanged;
+      reportCounts.students.removed = await importJobRepository.removeRecordsNotIn(
+        'students',
+        store.studentsRaw.map((s) => s.rollNo).filter(Boolean)
+      );
     }
     if (shouldInclude('TIMETABLES')) {
       const ttRes = await importJobRepository.upsertTimetablesBatched(store.sections);
       reportCounts.timetables.inserted = ttRes.inserted;
       reportCounts.timetables.updated = ttRes.updated;
       reportCounts.timetables.unchanged = ttRes.unchanged;
+      reportCounts.timetables.removed = await importJobRepository.removeRecordsNotIn(
+        'timetables',
+        store.sections.map((s) => s.sectionKey)
+      );
     }
+    invalidateRosterCache();
   } else {
     // Even during dryRun, inspect current DB counts if database collections are accessible
     try {
@@ -198,10 +212,12 @@ export async function runInstitutionalMigration(
     reportCounts.students.updated +
     reportCounts.timetables.updated;
   const skippedTotal = userSkippedDupes + staffSkippedDupes + studentSkippedDupes;
+  const removedTotal =
+    reportCounts.staff.removed + reportCounts.students.removed + reportCounts.timetables.removed;
 
   const jobDoc: Omit<DbDataImportJobDocument, '_id'> = {
     importId,
-    sourceFilename: 'src/data/institutional/*.json (from 9 Excel workbooks)',
+    sourceFilename: 'src/data/institutional/*.json (from the institutional Excel workbooks)',
     sourceHash,
     importedBy: `${options.actor.name} (${options.actor.userId})`,
     startedAt,
@@ -228,7 +244,7 @@ export async function runInstitutionalMigration(
       actorRole: options.actor.role,
       action: 'DATA_IMPORT_EXECUTED',
       target: importId,
-      details: `Executed idempotent MongoDB import (${options.scope}): +${insertedTotal} inserted, ${updatedTotal} updated, ${skippedTotal} skipped.`,
+      details: `Executed idempotent MongoDB import (${options.scope}): +${insertedTotal} inserted, ${updatedTotal} updated, ${removedTotal} removed (no longer in source), ${skippedTotal} skipped.`,
       metadata: { scope: options.scope, sourceHash },
     });
   }

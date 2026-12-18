@@ -2,9 +2,16 @@ import { Filter } from 'mongodb';
 import { getCollections } from '@/lib/db/collections';
 import { DbDetentionNoticeDocument, DetentionNoticeStatus } from '@/types/database';
 import { AcademicSemester, UserRole } from '@/types/institutional';
+import { withDuplicateKeyRetry } from '@/lib/db/mongodb';
+import { InvalidTransitionError } from './icpTicketRepository';
 import { ConflictError } from './userRepository';
 
 export class DetentionRepository {
+  async findByNoticeId(noticeId: string): Promise<DbDetentionNoticeDocument | null> {
+    const { detentionNotices } = await getCollections();
+    return detentionNotices.findOne({ noticeId }, { projection: { _id: 0 } });
+  }
+
   async generateNextNoticeId(): Promise<string> {
     const { detentionNotices } = await getCollections();
     const year = new Date().getFullYear();
@@ -12,6 +19,7 @@ export class DetentionRepository {
     const latest = await detentionNotices
       .find({ noticeId: { $regex: `^${prefix}` } }, { projection: { noticeId: 1 } })
       .sort({ noticeId: -1 })
+      .collation({ locale: 'en', numericOrdering: true })
       .limit(1)
       .toArray();
 
@@ -34,13 +42,11 @@ export class DetentionRepository {
     remarks?: string;
   }): Promise<DbDetentionNoticeDocument> {
     const { detentionNotices } = await getCollections();
-    const noticeId = await this.generateNextNoticeId();
     const roll = input.studentRollNo.trim().toUpperCase();
     const existingCount = await detentionNotices.countDocuments({ studentRollNo: roll });
     const now = new Date();
 
-    const doc: DbDetentionNoticeDocument = {
-      noticeId,
+    const baseDoc: Omit<DbDetentionNoticeDocument, 'noticeId'> = {
       studentRollNo: roll,
       studentNameSnapshot: input.studentNameSnapshot,
       semester: input.semester,
@@ -58,8 +64,12 @@ export class DetentionRepository {
       updatedAt: now,
     };
 
-    await detentionNotices.insertOne(doc);
-    return doc;
+    return withDuplicateKeyRetry(async () => {
+      const doc: DbDetentionNoticeDocument = { noticeId: await this.generateNextNoticeId(), ...baseDoc };
+      await detentionNotices.insertOne(doc);
+      delete doc._id;
+      return doc;
+    });
   }
 
   async updateNoticeStatus(params: {
@@ -82,14 +92,24 @@ export class DetentionRepository {
     if (params.remarks) $set.remarks = params.remarks;
 
     const updated = await detentionNotices.findOneAndUpdate(
-      { noticeId: params.noticeId, version: params.expectedVersion },
+      {
+        noticeId: params.noticeId,
+        version: params.expectedVersion,
+        // ISSUED -> ACKNOWLEDGED | REVOKED, ACKNOWLEDGED -> REVOKED; REVOKED is terminal
+        status: { $in: params.status === 'REVOKED' ? ['ISSUED', 'ACKNOWLEDGED'] : ['ISSUED'] },
+      },
       { $set, $inc: { version: 1 } },
       { returnDocument: 'after', projection: { _id: 0 } }
     );
 
     if (!updated) {
-      const exists = await detentionNotices.countDocuments({ noticeId: params.noticeId });
-      if (exists > 0) {
+      const current = await this.findByNoticeId(params.noticeId);
+      if (current && current.version === params.expectedVersion) {
+        throw new InvalidTransitionError(
+          `Detention notice ${params.noticeId} is ${current.status} and cannot become ${params.status}.`
+        );
+      }
+      if (current) {
         throw new ConflictError(`Detention notice ${params.noticeId} was modified concurrently.`);
       }
     }
@@ -108,7 +128,11 @@ export class DetentionRepository {
     const filter: Filter<DbDetentionNoticeDocument> = {};
     if (params.status) filter.status = params.status;
     if (params.studentRollNo) {
-      filter.studentRollNo = params.studentRollNo.trim().toUpperCase();
+      const roll = params.studentRollNo.trim().toUpperCase();
+      if (params.scopedWardRollNos && !params.scopedWardRollNos.includes(roll)) {
+        return { items: [], total: 0, page: params.page, limit: params.limit, totalPages: 1 };
+      }
+      filter.studentRollNo = roll;
     } else if (params.scopedWardRollNos) {
       filter.studentRollNo = { $in: params.scopedWardRollNos };
     }

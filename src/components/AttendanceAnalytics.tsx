@@ -1,14 +1,13 @@
-import { Student, UserAccount } from '@/data/mockStudents';
+import { Student, UserAccount } from '@/types/institutional';
 import { AttendanceChart } from './AttendanceChart';
-import { 
-  BarChart3, 
-  CheckCircle2, 
-  AlertTriangle, 
-  AlertCircle, 
+import {
+  BarChart3,
+  CheckCircle2,
+  AlertTriangle,
+  AlertCircle,
   TrendingUp,
   MessageCircle,
-  Lock,
-  ShieldCheck
+  ShieldCheck,
 } from 'lucide-react';
 
 interface AttendanceAnalyticsProps {
@@ -171,7 +170,6 @@ export const AttendanceAnalytics: React.FC<AttendanceAnalyticsProps> = ({
           <AttendanceChart
             subjects={subjects}
             overallAttendance={overallAttendance}
-            studentName={student.name}
           />
         </div>
 

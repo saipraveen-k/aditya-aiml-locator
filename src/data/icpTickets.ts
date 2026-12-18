@@ -95,6 +95,7 @@ export interface IcpTicket {
   proctorCabin: string;
   proctorPhone: string;
   facultyName: string;
+  createdByUserId?: string;
   facultyDesignation?: string;
   categories: IcpTicketCategory[];
   description: string;
@@ -118,6 +119,12 @@ export interface IcpTicket {
   reopenReason?: string;
 }
 
+/** "108" -> "Room 108"; blank or placeholder rooms -> "Room unassigned". */
+export function formatRoom(room?: string): string {
+  const value = (room || '').replace(/^room\s+/i, '').trim();
+  return !value || /^unassigned$/i.test(value) ? 'Room unassigned' : `Room ${value}`;
+}
+
 export function mapDbTicketToUiTicket(doc: {
   ticketId: string;
   studentRollNo: string;
@@ -127,7 +134,7 @@ export function mapDbTicketToUiTicket(doc: {
   assignedProctorEmpId: string;
   assignedProctorName: string;
   assignedProctorCabin?: string;
-  createdBy: { name: string; role: string };
+  createdBy: { userId?: string; name: string; role: string };
   categories: string[];
   description: string;
   priority: IcpUrgency;
@@ -163,12 +170,13 @@ export function mapDbTicketToUiTicket(doc: {
     studentRoll: doc.studentRollNo,
     studentName: doc.studentNameSnapshot,
     studentSection: doc.studentSectionSnapshot,
-    studentRoom: doc.studentRoomSnapshot,
+    studentRoom: formatRoom(doc.studentRoomSnapshot),
     proctorName: doc.assignedProctorName,
     proctorEmpId: doc.assignedProctorEmpId,
     proctorCabin: doc.assignedProctorCabin || 'AIML Block',
     proctorPhone: '',
     facultyName: doc.createdBy?.name || 'Department Faculty',
+    createdByUserId: doc.createdBy?.userId,
     categories: (doc.categories || ['OTHER']) as IcpTicketCategory[],
     description: doc.description,
     urgency: doc.priority,
@@ -327,7 +335,10 @@ export function saveIcpTickets(tickets: IcpTicket[]): void {
 // Generate next ticket number
 export function generateNextTicketNumber(existing: IcpTicket[]): string {
   const currentYear = new Date().getFullYear();
-  const count = existing.length + 1;
-  const seq = String(count).padStart(3, '0');
-  return `TK-${currentYear}-${seq}`;
+  const prefix = `TK-${currentYear}-`;
+  const highest = existing.reduce((max, t) => {
+    const seq = t.ticketNumber.startsWith(prefix) ? parseInt(t.ticketNumber.slice(prefix.length), 10) : 0;
+    return Number.isFinite(seq) ? Math.max(max, seq) : max;
+  }, 0);
+  return `${prefix}${String(highest + 1).padStart(3, '0')}`;
 }

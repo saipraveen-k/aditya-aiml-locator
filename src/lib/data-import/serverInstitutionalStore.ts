@@ -98,7 +98,13 @@ interface InstitutionalCache {
   auditLogs: AuditLogEntry[];
 }
 
+let auditSequence = 1;
 let cachedStore: InstitutionalCache | null = null;
+
+/** Rebuilds a portal student (with labelled simulated metrics) from a master record or a MongoDB document. */
+export function hydrateStudentRecord(record: Student | RawStudentRecord, staffMap: Map<string, Staff>): Student {
+  return hydrateStudent(record as RawStudentRecord, staffMap);
+}
 
 function hydrateStudent(raw: RawStudentRecord, staffMap: Map<string, Staff>): Student {
   const r1 = seededFloat(raw.rollNo, 11);
@@ -325,7 +331,7 @@ export function getInstitutionalStore(): InstitutionalCache {
         actorName: 'System ETL Pipeline',
         actorRole: 'ADMIN',
         action: 'INSTITUTIONAL_DATA_LOADED',
-        target: '9 Excel Workbooks',
+        target: 'Institutional Excel Workbooks',
         details: `Loaded ${staffRaw.length} staff, ${studentsRaw.length} students (IV: ${dataQualityReport.summary.studentsBySemester.IV}, VI: ${dataQualityReport.summary.studentsBySemester.VI}), ${proctors.length} proctors.`,
       },
     ],
@@ -338,7 +344,7 @@ export function appendAuditLog(entry: Omit<AuditLogEntry, 'id' | 'timestamp'>): 
   const store = getInstitutionalStore();
   const item: AuditLogEntry = {
     ...entry,
-    id: `AUD-${String(store.auditLogs.length + 1).padStart(4, '0')}`,
+    id: `AUD-${String(++auditSequence).padStart(4, '0')}`,
     timestamp: new Date().toISOString(),
   };
   store.auditLogs.unshift(item);
@@ -348,19 +354,28 @@ export function appendAuditLog(entry: Omit<AuditLogEntry, 'id' | 'timestamp'>): 
   return item;
 }
 
-export function getSanitizedBootstrapForRole(user: UserAccount) {
+/** Masks every mobile number inside free text and nested details of the quality report. */
+function maskEmbeddedPhones<T>(value: T): T {
+  return JSON.parse(JSON.stringify(value).replace(/\b(?:91)?[6-9]\d{9}\b/g, (n) => maskPhoneNumber(n))) as T;
+}
+
+export function getSanitizedBootstrapForRole(
+  user: UserAccount,
+  roster?: { staffRaw: Staff[]; studentsRaw: Student[]; proctors: Proctor[]; sections: AcademicSection[]; source: 'mongodb' | 'json' }
+) {
   const store = getInstitutionalStore();
+  const source = roster ?? { ...store, source: 'json' as const };
   const isAdmin = user.role === 'ADMIN';
   const wardSet = new Set(user.assignedWardRollNos || []);
 
   // Mask all bulk staff mobiles in the initial payload; unmasked mobiles fetched only via authorized /api/institutional/contact
-  const staff: Staff[] = store.staffRaw.map((s) => ({
+  const staff: Staff[] = source.staffRaw.map((s) => ({
     ...s,
     mobile: s.mobile ? maskPhoneNumber(s.mobile) : '',
   }));
 
   // Scope student PII by role: Proctors see masked phone/email for wards and redacted contacts for non-wards
-  const students: Student[] = store.studentsRaw.map((st) => {
+  const students: Student[] = source.studentsRaw.map((st) => {
     const isWard = isAdmin || wardSet.has(st.rollNo);
     return {
       ...st,
@@ -379,7 +394,7 @@ export function getSanitizedBootstrapForRole(user: UserAccount) {
     };
   });
 
-  const proctors: Proctor[] = store.proctors.map((p) => ({
+  const proctors: Proctor[] = source.proctors.map((p) => ({
     ...p,
     mobile: p.mobile ? maskPhoneNumber(p.mobile) : '',
   }));
@@ -388,13 +403,13 @@ export function getSanitizedBootstrapForRole(user: UserAccount) {
     staff,
     students,
     proctors,
-    sections: store.sections,
-    dataQualityReport: isAdmin
-      ? store.dataQualityReport
-      : {
-          ...store.dataQualityReport,
-          issues: store.dataQualityReport.issues.slice(0, 25),
-        },
+    sections: source.sections,
+    rosterSource: source.source,
+    dataQualityReport: maskEmbeddedPhones(
+      isAdmin
+        ? store.dataQualityReport
+        : { ...store.dataQualityReport, issues: store.dataQualityReport.issues.slice(0, 25) }
+    ),
     auditLogs: isAdmin ? store.auditLogs : store.auditLogs.filter((l) => l.actorName === user.name).slice(0, 25),
   };
 }

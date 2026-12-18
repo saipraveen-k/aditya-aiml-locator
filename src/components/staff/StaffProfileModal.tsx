@@ -3,20 +3,14 @@
 import React, { useState } from 'react';
 import {
   X,
-  User,
-  Building2,
   Clock,
   BookOpen,
   Calendar,
   MapPin,
-  Phone,
   MessageCircle,
   MessageSquare,
   ShieldCheck,
   AlertTriangle,
-  Radio,
-  Briefcase,
-  Layers,
   Lock,
   Eye,
 } from 'lucide-react';

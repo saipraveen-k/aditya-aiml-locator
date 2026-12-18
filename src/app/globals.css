@@ -165,12 +165,18 @@ html.light ::-webkit-scrollbar-thumb:hover {
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
 .animate-fadeIn {
-  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  /* No `forwards` fill: it would leave a transform behind that traps position: fixed modals inside */
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Full-screen overlays must ignore the sibling margins that space-y-* wrappers add */
+.fixed.inset-0 {
+  margin: 0 !important;
 }
 
 /* Print Styles */
@@ -182,5 +188,32 @@ html.light ::-webkit-scrollbar-thumb:hover {
   }
   header, form, .no-print {
     display: none !important;
+  }
+
+  /* With the dossier open, print only the dossier, unclipped across pages */
+  body:has(.print-root) * {
+    visibility: hidden;
+  }
+  body:has(.print-root) .print-root,
+  body:has(.print-root) .print-root * {
+    visibility: visible;
+  }
+  body:has(.print-root) main,
+  body:has(.print-root) footer {
+    display: none !important;
+  }
+  .print-root {
+    position: static !important;
+    display: block !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+  .print-root > div,
+  .print-root > div > div {
+    max-height: none !important;
+    max-width: none !important;
+    overflow: visible !important;
+    border: 0 !important;
+    box-shadow: none !important;
   }
 }

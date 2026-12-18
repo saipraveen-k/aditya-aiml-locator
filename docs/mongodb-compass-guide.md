@@ -39,13 +39,13 @@ Never share the same database name between test scripts and production data:
 ## 3. Initial Collection Sync via UI or CLI
 
 If collections have not been populated yet, run one of the following:
-- **Via Command Line (after compiling TypeScript):**
+- **Via Command Line:**
   ```bash
   # Step 1: Preview validation counts without writing
-  node scripts/migrate-institutional-data.ts --dry-run
+  npm run db:migrate -- --dry-run
 
   # Step 2: Run idempotent bulkWrite sync (batches of 200)
-  node scripts/migrate-institutional-data.ts --scope=ALL --batch-size=200
+  npm run db:migrate -- --scope=ALL --batch-size=200
   ```
 - **Via Portal (HOD / Admin):**
   Open **Institutional Directory → MongoDB & Imports**, click **Dry-Run Validation**, then **Sync to MongoDB**.
@@ -93,7 +93,7 @@ Paste these filters into the **Filter** bar in MongoDB Compass for each collecti
   ```
 
 ### `timetables` (17 Section Schedules: 11 IV-Sem + 6 VI-Sem)
-- **Inspect `VI-T5` shifted lunch (`S5` Break):**
+- **Inspect one section timetable (`VI-T5`):**
   ```json
   { "semester": "VI", "ttCode": "T5" }
   ```

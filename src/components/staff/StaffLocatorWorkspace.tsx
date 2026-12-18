@@ -12,12 +12,10 @@ import {
   PowerOff,
   HelpCircle,
   Sparkles,
-  MapPin,
-  Filter,
   ChevronRight,
-  Layers,
   X,
 } from 'lucide-react';
+import { semesterYearLabel } from '@/lib/academicYears';
 import { useInstitutionalData } from '@/context/InstitutionalDataContext';
 import { StaffAvailability, StaffStatus, WeekdayKey } from '@/types/institutional';
 import {
@@ -33,6 +31,8 @@ interface StaffLocatorWorkspaceProps {
   selectedDay: WeekdayKey;
   selectedSlotId: string;
   isLiveAutoMode: boolean;
+  clockTick?: number;
+  initialQuery?: string;
   onSelectDay: (day: WeekdayKey) => void;
   onSelectSlotId: (slotId: string) => void;
   onToggleLiveAuto: () => void;
@@ -44,12 +44,14 @@ export const StaffLocatorWorkspace: React.FC<StaffLocatorWorkspaceProps> = ({
   selectedDay,
   selectedSlotId,
   isLiveAutoMode,
+  clockTick = 0,
+  initialQuery = '',
   onSelectDay,
   onSelectSlotId,
   onToggleLiveAuto,
 }) => {
   const { staffList } = useInstitutionalData();
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery);
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('ALL');
   const [semesterFilter, setSemesterFilter] = useState<string>('ALL');
   const [departmentFilter, setDepartmentFilter] = useState<string>('ALL');
@@ -63,7 +65,9 @@ export const StaffLocatorWorkspace: React.FC<StaffLocatorWorkspaceProps> = ({
       ? undefined
       : { simulatedDay: selectedDay, simulatedSlotId: selectedSlotId };
     return staffList.map((staff) => calculateStaffAvailability(staff, opts));
-  }, [staffList, isLiveAutoMode, selectedDay, selectedSlotId]);
+    // clockTick re-evaluates the live IST clock
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [staffList, isLiveAutoMode, selectedDay, selectedSlotId, clockTick]);
 
   // Dashboard summary counts strictly from calculated availabilities
   const counts = useMemo(() => {
@@ -105,7 +109,9 @@ export const StaffLocatorWorkspace: React.FC<StaffLocatorWorkspaceProps> = ({
     });
   }, [allAvailabilities, staffList, query, departmentFilter, categoryFilter, semesterFilter, statusFilter]);
 
-  const currentPeriodHeader = allAvailabilities[0]
+  const currentPeriodHeader = allAvailabilities[0]?.status === 'OFF_DUTY'
+    ? 'Outside working hours (09:30 AM - 04:30 PM IST, Mon-Sat)'
+    : allAvailabilities[0]
     ? `${allAvailabilities[0].dayName} • ${allAvailabilities[0].periodLabel} (${allAvailabilities[0].timeRange})`
     : 'Loading...';
 
@@ -420,8 +426,8 @@ export const StaffLocatorWorkspace: React.FC<StaffLocatorWorkspaceProps> = ({
                   className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-aditya-navy-950 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200"
                 >
                   <option value="ALL">All Semesters</option>
-                  <option value="IV">IV Semester</option>
-                  <option value="VI">VI Semester</option>
+                  <option value="IV">{semesterYearLabel('IV')}</option>
+                  <option value="VI">{semesterYearLabel('VI')}</option>
                 </select>
 
                 <select
@@ -578,6 +584,7 @@ export const StaffLocatorWorkspace: React.FC<StaffLocatorWorkspaceProps> = ({
 
       {/* Staff Profile & Weekly Timetable Modal */}
       <StaffProfileModal
+        key={selectedStaffForProfile?.staff.empId || 'closed'}
         availability={selectedStaffForProfile}
         onClose={() => setSelectedStaffForProfile(null)}
       />

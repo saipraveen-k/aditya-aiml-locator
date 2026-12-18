@@ -31,6 +31,8 @@ export class IcpTicketRepository {
     const latest = await icpTickets
       .find({ ticketId: { $regex: `^${prefix}` } }, { projection: { ticketId: 1 } })
       .sort({ ticketId: -1 })
+      // Numeric collation keeps TK-2026-1000 above TK-2026-999 once the sequence outgrows its padding
+      .collation({ locale: 'en', numericOrdering: true })
       .limit(1)
       .toArray();
 
@@ -60,7 +62,9 @@ export class IcpTicketRepository {
 
     if (params.status) andClauses.push({ status: params.status });
     if (params.priority) andClauses.push({ priority: params.priority });
-    if (params.assignedProctorEmpId) {
+    // For ward-scoped callers the assigned proctor is one of several $or grounds for visibility (below),
+    // not a hard filter, otherwise tickets they raised or that concern their wards would be hidden.
+    if (params.assignedProctorEmpId && !params.scopedWardRollNos) {
       andClauses.push({ assignedProctorEmpId: params.assignedProctorEmpId });
     }
     if (params.studentRollNo) {

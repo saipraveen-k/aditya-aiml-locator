@@ -3,9 +3,12 @@ import { getInstitutionalStore } from '@/lib/data-import/serverInstitutionalStor
 import { ensureAllIndexes } from '@/lib/db/collections';
 import { isDatabaseConfigured } from '@/lib/db/mongodb';
 import { userRepository } from '@/lib/repositories/userRepository';
+import { DbUserDocument } from '@/types/database';
 import { operationalService } from '@/lib/services/operationalService';
 import {
   checkRateLimit,
+  dbUserToAccount,
+  mapDatabaseErrorToResponse,
   requireAuthenticatedUser,
 } from '@/lib/security/apiAuth';
 import {
@@ -69,6 +72,7 @@ export async function GET(req: NextRequest) {
     authenticated: Boolean(currentUser),
     user: currentUser ? sanitizeUserAccount(currentUser) : null,
     dbConfigured: isDatabaseConfigured(),
+    passcodeRequired: Boolean(process.env.INSTITUTIONAL_PASSCODE),
     stats: {
       totalStudents: store.dataQualityReport.summary.totalStudents,
       ivStudents: store.dataQualityReport.summary.studentsBySemester.IV,
@@ -120,48 +124,28 @@ export async function POST(req: NextRequest) {
       account = store.accounts.find((a) => a.email.toLowerCase() === cleanEmail);
     }
 
-    if (!account && body.role === 'ADMIN') {
-      account = store.accounts.find((a) => a.role === 'ADMIN');
-    } else if (!account && body.role === 'PROCTOR') {
-      account = store.accounts.find((a) => a.role === 'PROCTOR');
+    // A bare role picks the default account; an explicit but unknown ID or email must never fall back to one
+    if (!account && !body.accountId && !body.email && body.role) {
+      account = store.accounts.find((a) => a.role === body.role);
     }
 
     if (isDatabaseConfigured()) {
-      try {
-        await ensureAllIndexes();
-        const dbUser = account
-          ? await userRepository.findByUserId(account.id)
-          : body.email
-          ? await userRepository.findByNormalizedEmail(body.email)
-          : null;
+      await ensureAllIndexes();
+      const lookupId = account?.id ?? body.accountId;
+      let dbUser: DbUserDocument | null = lookupId ? await userRepository.findByUserId(lookupId) : null;
+      if (!dbUser && !account && body.email) {
+        dbUser = await userRepository.findByNormalizedEmail(body.email);
+      }
 
-        if (dbUser) {
-          if (!dbUser.isActive) {
-            return NextResponse.json(
-              { error: 'This institutional account is currently disabled.' },
-              { status: 403 }
-            );
-          }
-          account = {
-            id: dbUser.userId,
-            empId: dbUser.empId,
-            name: dbUser.name,
-            email: dbUser.normalizedEmail,
-            role: dbUser.role,
-            title: dbUser.designation,
-            department: dbUser.department,
-            cabin: dbUser.cabin || 'Bhaskara Bhavan (AIML Block)',
-            phone: account?.phone || '',
-            avatarUrl:
-              dbUser.avatarUrl ||
-              account?.avatarUrl ||
-              'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80',
-            assignedWardRollNos: dbUser.assignedWardRollNos,
-          };
-          await userRepository.recordLogin(dbUser.userId);
+      if (dbUser) {
+        if (!dbUser.isActive) {
+          return NextResponse.json(
+            { error: 'This institutional account is currently disabled.' },
+            { status: 403 }
+          );
         }
-      } catch {
-        // Proceed with institutional roster login cleanly if DB isn't seeded yet
+        account = dbUserToAccount(dbUser, account);
+        await userRepository.recordLogin(dbUser.userId);
       }
     }
 
@@ -198,12 +182,15 @@ export async function POST(req: NextRequest) {
       httpOnly: true,
       sameSite: 'lax',
       path: '/',
+      secure:
+        req.nextUrl.protocol === 'https:' ||
+        req.headers.get('x-forwarded-proto')?.split(',')[0].trim() === 'https',
       maxAge: 8 * 3600,
     });
 
     return res;
-  } catch {
-    return NextResponse.json({ error: 'Invalid login payload.' }, { status: 400 });
+  } catch (err) {
+    return mapDatabaseErrorToResponse(err);
   }
 }
 
@@ -211,14 +198,19 @@ export async function DELETE(req: NextRequest) {
   const token = req.cookies.get(SESSION_COOKIE_NAME)?.value;
   const session = verifySessionToken(token);
   if (session) {
-    await operationalService.recordAudit({
-      actorId: session.userId,
-      actorName: session.name,
-      actorRole: session.role,
-      action: 'PORTAL_SIGN_OUT',
-      target: session.userId,
-      details: 'Session terminated by user.',
-    });
+    try {
+      await operationalService.recordAudit({
+        actorId: session.userId,
+        actorName: session.name,
+        actorRole: session.role,
+        action: 'PORTAL_SIGN_OUT',
+        target: session.userId,
+        details: 'Session terminated by user.',
+      });
+    } catch (err) {
+      // Signing out must still clear the cookie when the audit database is down
+      console.error('[auth] Could not record sign-out audit entry:', err);
+    }
   }
   const res = NextResponse.json({ authenticated: false });
   res.cookies.delete(SESSION_COOKIE_NAME);

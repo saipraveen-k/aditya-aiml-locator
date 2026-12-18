@@ -4,14 +4,12 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   BarChart3,
   AlertCircle,
-  CheckCircle2,
-  AlertTriangle,
-  Users,
   ArrowUpRight,
   Info,
   Database,
   Plus,
 } from 'lucide-react';
+import { semesterYearLabel } from '@/lib/academicYears';
 import { useInstitutionalData } from '@/context/InstitutionalDataContext';
 import { Student } from '@/types/institutional';
 
@@ -197,7 +195,7 @@ export const AttendanceIntelligenceWorkspace: React.FC<AttendanceIntelligenceWor
                   : 'bg-slate-100 dark:bg-aditya-navy-900 text-slate-700 dark:text-slate-300'
               }`}
             >
-              {sem === 'ALL' ? 'All Semesters' : `Sem ${sem}`}
+              {sem === 'ALL' ? 'All Years' : semesterYearLabel(sem)}
             </button>
           ))}
           <button
@@ -246,7 +244,7 @@ export const AttendanceIntelligenceWorkspace: React.FC<AttendanceIntelligenceWor
       <div className="rounded-2xl bg-white dark:bg-[#121317] border border-slate-200 dark:border-slate-800 p-5">
         <h3 className="text-xs font-bold uppercase tracking-wider font-mono text-slate-700 dark:text-slate-300 mb-4 flex items-center gap-2">
           <BarChart3 className="w-4 h-4 text-aditya-gold" />
-          <span>Section-Wise Compliance Matrix (IV & VI Semesters)</span>
+          <span>Section-Wise Compliance Matrix (2nd & 3rd Years)</span>
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {sectionBreakdown.map((sec) => {

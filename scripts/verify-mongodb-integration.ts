@@ -16,7 +16,7 @@ import {
 } from '../src/lib/db/mongodb';
 import { ensureAllIndexes, getCollections } from '../src/lib/db/collections';
 import { ConflictError, userRepository } from '../src/lib/repositories/userRepository';
-import { icpTicketRepository, InvalidTransitionError } from '../src/lib/repositories/icpTicketRepository';
+import { InvalidTransitionError } from '../src/lib/repositories/icpTicketRepository';
 import { auditRepository } from '../src/lib/repositories/auditRepository';
 import { attendanceRepository } from '../src/lib/repositories/attendanceRepository';
 import { detentionRepository } from '../src/lib/repositories/detentionRepository';
@@ -85,6 +85,9 @@ export async function runMongoUnitAndServiceTests() {
     assert.equal(rawStudentDoc.overallAttendance, undefined, 'Simulated attendance stripped from DB master');
     assert.equal(rawStudentDoc.discrepancy, undefined, 'Simulated discrepancy stripped from DB master');
 
+    // A record that is no longer in the source (e.g. a merged duplicate) is removed on the next sync
+    await cols.staff.insertOne({ empId: 'EXT-STALE-DUPLICATE', name: 'Stale Duplicate' } as never);
+
     // Run 2: Idempotent repeat must insert 0 duplicates
     const run2 = await runInstitutionalMigration({
       dryRun: false,
@@ -96,6 +99,9 @@ export async function runMongoUnitAndServiceTests() {
     assert.equal(run2.counts.staff.inserted, 0);
     assert.equal(run2.counts.students.inserted, 0);
     assert.equal(run2.counts.timetables.inserted, 0);
+    assert.equal(run2.counts.staff.removed, 1, 'Stale staff record removed');
+    assert.equal(run2.counts.students.removed, 0);
+    assert.equal(await cols.staff.countDocuments({ empId: 'EXT-STALE-DUPLICATE' }), 0);
     assert.equal(await cols.students.countDocuments({}), 2006);
     assert.equal(await cols.staff.countDocuments({}), 137);
     assert.equal(await cols.users.countDocuments({}), 64);

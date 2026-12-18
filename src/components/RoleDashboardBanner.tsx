@@ -80,7 +80,7 @@ export const RoleDashboardBanner: React.FC<RoleDashboardBannerProps> = ({
             <img
               src={currentUser.avatarUrl}
               alt={currentUser.name}
-              className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl object-cover border-2 border-aditya-gold shadow-sm"
+              className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-cover border-2 border-aditya-gold shadow-sm"
             />
             <div
               className={`absolute -bottom-1 -right-1 p-1 rounded-full text-white shadow-xs ${
@@ -91,7 +91,7 @@ export const RoleDashboardBanner: React.FC<RoleDashboardBannerProps> = ({
             </div>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <span
                 className={`text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full font-mono ${
@@ -119,7 +119,7 @@ export const RoleDashboardBanner: React.FC<RoleDashboardBannerProps> = ({
                 {currentUser.cabin}
               </span>
               <span className="text-slate-300 dark:text-slate-700">•</span>
-              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono break-all">
                 {currentUser.email}
               </span>
             </p>
@@ -152,12 +152,12 @@ export const RoleDashboardBanner: React.FC<RoleDashboardBannerProps> = ({
       {isAdmin ? (
         <div className="mt-4 space-y-3.5">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-            <div>
+            <div className="min-w-0">
               <h3 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider font-mono">
                 Departmental Institutional Intelligence Overview
               </h3>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                IV Sem ({deptMetrics.ivCount}) & VI Sem ({deptMetrics.viCount}) • {proctors.length} Proctors • {staffList.length} Staff • {dataQualityReport?.summary.errorsCount || 0} Data Conflict(s) Flagged
+                2nd Year / IV Sem ({deptMetrics.ivCount}) & 3rd Year / VI Sem ({deptMetrics.viCount}) • {proctors.length} Proctors • {staffList.length} Staff • {dataQualityReport?.summary.errorsCount || 0} Data Conflict(s) Flagged
               </p>
             </div>
 
@@ -280,7 +280,7 @@ export const RoleDashboardBanner: React.FC<RoleDashboardBannerProps> = ({
       ) : (
         <div className="mt-4 space-y-3.5">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <h3 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider font-mono">
                   My Officially Assigned Wards ({assignedWards.length} Students)

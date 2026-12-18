@@ -1,8 +1,8 @@
 import React from 'react';
-import { Student } from '@/data/mockStudents';
+import { Student } from '@/types/institutional';
 import { AdityaLogo } from './AdityaLogo';
 import { NaacBadge } from './NaacBadge';
-import { X, Printer, CheckCircle2, ShieldAlert } from 'lucide-react';
+import { X, Printer } from 'lucide-react';
 
 interface DossierModalProps {
   isOpen: boolean;
@@ -26,13 +26,13 @@ export const DossierModal: React.FC<DossierModalProps> = ({
   const isAbsent = student.defaultStatus === 'ABSENT' || student.discrepancy.hasDiscrepancy;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn">
+    <div className="print-root fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn">
       <div className="relative w-full max-w-3xl bg-white dark:bg-aditya-navy-900 border border-slate-200 dark:border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] transition-colors">
         {/* Modal Top Bar */}
-        <div className="flex items-center justify-between px-6 py-3 border-b border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-aditya-navy-950">
+        <div className="no-print flex items-center justify-between px-6 py-3 border-b border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-aditya-navy-950">
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold uppercase tracking-wider text-[#004B87] dark:text-aditya-gold font-mono">
-              Official Academic Dossier Export
+              Academic Dossier Export
             </span>
           </div>
 
@@ -55,6 +55,11 @@ export const DossierModal: React.FC<DossierModalProps> = ({
 
         {/* Printable Document Paper View */}
         <div className="p-8 overflow-y-auto bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans space-y-6 print:p-0 print:bg-white print:text-black">
+          <p className="text-[11px] font-semibold px-3 py-2 rounded-lg border border-amber-400 bg-amber-50 text-amber-900">
+            Location, confidence, CGPA and attendance figures below are simulated demonstration data, not official
+            records. Identity, section and timetable come from the institutional master.
+          </p>
+
           {/* Institution Header */}
           <div className="flex items-center justify-between border-b-2 border-aditya-gold/60 pb-4">
             <div className="flex items-center gap-4">
@@ -75,7 +80,7 @@ export const DossierModal: React.FC<DossierModalProps> = ({
 
             <div className="text-right">
               <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-aditya-gold/20 text-aditya-gold-dark dark:text-aditya-gold border border-aditya-gold/30">
-                Official Dossier
+                Demonstration Dossier
               </span>
               <p className="text-[10px] text-slate-500 dark:text-slate-400 font-mono mt-1">
                 Ref: AU/AIML/2026-TRK
@@ -97,7 +102,7 @@ export const DossierModal: React.FC<DossierModalProps> = ({
               <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full mt-2 uppercase font-mono ${
                 isAbsent ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300' : 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
               }`}>
-                {isAbsent ? 'DISCREPANCY' : 'VERIFIED PRESENT'}
+                {isAbsent ? 'SIMULATED DISCREPANCY' : 'SIMULATED PRESENT'}
               </span>
             </div>
 
@@ -132,7 +137,7 @@ export const DossierModal: React.FC<DossierModalProps> = ({
           {/* Real-time Location Snapshot */}
           <div className="p-4 rounded-xl bg-slate-50 dark:bg-aditya-navy-900/60 border border-slate-200 dark:border-slate-800 space-y-2 text-xs">
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#004B87] dark:text-aditya-gold font-mono">
-              Live Campus Location Snapshot ({periodLabel})
+              Simulated Campus Location Snapshot ({periodLabel})
             </h3>
             <div className="grid grid-cols-3 gap-3">
               <div className="p-2.5 rounded bg-white dark:bg-aditya-navy-950 border border-slate-200 dark:border-slate-800 shadow-xs">
@@ -141,14 +146,14 @@ export const DossierModal: React.FC<DossierModalProps> = ({
                 <span className="text-[10px] text-slate-600 dark:text-slate-400 block font-medium">{student.building}</span>
               </div>
               <div className="p-2.5 rounded bg-white dark:bg-aditya-navy-950 border border-slate-200 dark:border-slate-800 shadow-xs">
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 block uppercase font-bold">Detected Location</span>
+                <span className="text-[10px] text-slate-500 dark:text-slate-400 block uppercase font-bold">Simulated Location</span>
                 <strong className={isAbsent ? 'text-amber-600 dark:text-amber-400 font-black' : 'text-emerald-600 dark:text-emerald-400 font-black'}>
                   {student.discrepancy.detectedLocation}
                 </strong>
                 <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Via Wi-Fi AP {student.telemetry.wifiApId}</span>
               </div>
               <div className="p-2.5 rounded bg-white dark:bg-aditya-navy-950 border border-slate-200 dark:border-slate-800 shadow-xs">
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 block uppercase font-bold">Agentic Confidence</span>
+                <span className="text-[10px] text-slate-500 dark:text-slate-400 block uppercase font-bold">Simulated Confidence</span>
                 <strong className="text-[#004B87] dark:text-aditya-gold font-mono font-black">{student.telemetry.confidenceScore}%</strong>
                 <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Signal: {student.telemetry.signalStrengthDbm} dBm</span>
               </div>
@@ -158,7 +163,7 @@ export const DossierModal: React.FC<DossierModalProps> = ({
           {/* Subject Attendance Breakdown Table */}
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#004B87] dark:text-aditya-gold mb-2 font-mono">
-              Course-Wise Academic Attendance Record
+              Course-Wise Attendance (Simulated)
             </h3>
             <table className="w-full text-xs text-left border-collapse border border-slate-200 dark:border-slate-800">
               <thead>
@@ -205,24 +210,24 @@ export const DossierModal: React.FC<DossierModalProps> = ({
           {/* Signatures & Seal */}
           <div className="pt-8 grid grid-cols-3 gap-8 text-center text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800">
             <div>
-              <div className="h-10 border-b border-slate-300 dark:border-slate-700 flex items-end justify-center pb-1 font-serif italic text-slate-800 dark:text-slate-300">
-                {student.proctor.name}
-              </div>
-              <span className="text-[10px] uppercase font-bold block mt-1">Faculty Proctor Signature</span>
+              <div className="h-10 border-b border-slate-300 dark:border-slate-700" />
+              <span className="text-[10px] block mt-1 text-slate-800 dark:text-slate-300">{student.proctor.name}</span>
+              <span className="text-[10px] uppercase font-bold block">Faculty Proctor Signature</span>
             </div>
 
             <div className="flex flex-col items-center">
               <div className="w-16 h-16 rounded-full border-2 border-aditya-gold/50 flex items-center justify-center p-1 text-[8px] font-mono uppercase text-aditya-gold-dark dark:text-aditya-gold text-center leading-tight font-bold">
-                Aditya Univ AIML Seal
+                Space for Seal
               </div>
-              <span className="text-[10px] uppercase font-bold block mt-1">Digital Authentication</span>
+              <span className="text-[10px] uppercase font-bold block mt-1">Department Seal</span>
             </div>
 
             <div>
-              <div className="h-10 border-b border-slate-300 dark:border-slate-700 flex items-end justify-center pb-1 font-serif italic text-slate-800 dark:text-slate-300">
+              <div className="h-10 border-b border-slate-300 dark:border-slate-700" />
+              <span className="text-[10px] block mt-1 text-slate-800 dark:text-slate-300">
                 Dr. Kovvuri Naga Bhargavi, Ph.D.
-              </div>
-              <span className="text-[10px] uppercase font-bold block mt-1">HOD, Dept of AIML</span>
+              </span>
+              <span className="text-[10px] uppercase font-bold block">HOD, Dept of AIML Signature</span>
             </div>
           </div>
         </div>

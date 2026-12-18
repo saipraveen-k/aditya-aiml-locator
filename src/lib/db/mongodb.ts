@@ -214,6 +214,20 @@ export async function withTransactionSupport<T>(
   }
 }
 
+/**
+ * Re-runs an insert that derives its own sequential ID when a concurrent writer claimed that ID first.
+ */
+export async function withDuplicateKeyRetry<T>(work: () => Promise<T>, attempts = 8): Promise<T> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await work();
+    } catch (err) {
+      if ((err as { code?: number })?.code !== 11000 || attempt >= attempts) throw err;
+      await new Promise((resolve) => setTimeout(resolve, Math.random() * 25 * attempt));
+    }
+  }
+}
+
 export async function closeMongoConnection(): Promise<void> {
   if (mongoCache.client) {
     await mongoCache.client.close();

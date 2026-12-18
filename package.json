@@ -6,7 +6,10 @@
     "dev": "next dev -p 3002",
     "build": "next build",
     "start": "next start -p 3002",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "tsx scripts/verify-institutional-platform.ts",
+    "test:integration": "tsx scripts/run-integration-tests.ts",
+    "db:migrate": "tsx scripts/migrate-institutional-data.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -29,6 +32,7 @@
     "mongodb-memory-server": "^12.0.0",
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.14",
+    "tsx": "^4.23.16",
     "typescript": "^5.6.3"
   }
 }

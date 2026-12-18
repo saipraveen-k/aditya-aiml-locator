@@ -142,6 +142,7 @@ export class ImportJobRepository {
     const now = new Date();
     const ops = sections.map((sec) => {
       const doc: Omit<DbInstitutionalTimetableDocument, '_id'> = {
+        ...sec,
         academicYear,
         semester: sec.semester,
         effectiveFrom,
@@ -167,6 +168,21 @@ export class ImportJobRepository {
       updated: res.modifiedCount,
       unchanged: Math.max(0, res.matchedCount - res.modifiedCount),
     };
+  }
+
+  /**
+   * Deletes master records whose key is no longer in the source data (e.g. merged duplicate staff),
+   * so MongoDB matches the spreadsheets. An empty key list deletes nothing.
+   */
+  async removeRecordsNotIn(
+    collection: 'staff' | 'students' | 'timetables',
+    keys: string[]
+  ): Promise<number> {
+    if (keys.length === 0) return 0;
+    const cols = await getCollections();
+    const field = { staff: 'empId', students: 'rollNo', timetables: 'sectionKey' }[collection];
+    const res = await cols[collection].deleteMany({ [field]: { $nin: keys } });
+    return res.deletedCount;
   }
 
   static computeSourceHash(payload: unknown): string {

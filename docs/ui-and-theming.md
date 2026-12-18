@@ -17,7 +17,7 @@ The platform preserves the signature Aditya University visual system while exten
 |---|---|---|
 | `IN_CLASS` | Emerald (`bg-emerald-500/15`, `text-emerald-700 dark:text-emerald-300`) | Active lecture, lab support, or programmer lab session |
 | `FREE_HOUR` | Sky Blue (`bg-sky-500/15`, `text-sky-700 dark:text-sky-300`) | Verified free working period (`LOCATION UNKNOWN` displayed cleanly) |
-| `BREAK` | Amber (`bg-amber-500/15`, `text-amber-700 dark:text-amber-300`) | Standard `S4` Lunch, `VI-T5` shifted `S5` lunch, or short transition recess |
+| `BREAK` | Amber (`bg-amber-500/15`, `text-amber-700 dark:text-amber-300`) | `S4` lunch or short transition recess |
 | `IN_MEETING` | Indigo (`bg-indigo-500/15`, `text-indigo-700 dark:text-indigo-300`) | Recorded departmental or faculty meeting |
 | `ON_DUTY` | Purple (`bg-purple-500/15`, `text-purple-700 dark:text-purple-300`) | Recorded university duty or examination squad assignment |
 | `SCHEDULE_UNKNOWN` | Neutral Slate (`bg-slate-500/15`) | Missing timetable sheet (`31` staff); visually distinct from Free Hour |

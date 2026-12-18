@@ -1,4 +1,3 @@
-import { Collection } from 'mongodb';
 import {
   DbAttendanceRecordDocument,
   DbAuditLogDocument,
@@ -39,10 +38,7 @@ export async function getCollections() {
   };
 }
 
-export async function getCollection<T extends object>(name: string): Promise<Collection<T>> {
-  const db = await getDb();
-  return db.collection<T>(name);
-}
+const INDEX_COUNT = 18;
 
 const g = globalThis as unknown as {
   __adityaIndexesReadyFor?: string;
@@ -57,7 +53,7 @@ export async function ensureAllIndexes(force = false): Promise<{
 }> {
   const cols = await getCollections();
   if (!force && g.__adityaIndexesReadyFor === cols.db.databaseName) {
-    return { dbName: cols.db.databaseName, indexesVerified: 14 };
+    return { dbName: cols.db.databaseName, indexesVerified: INDEX_COUNT };
   }
 
   await Promise.all([
@@ -105,5 +101,5 @@ export async function ensureAllIndexes(force = false): Promise<{
   ]);
 
   g.__adityaIndexesReadyFor = cols.db.databaseName;
-  return { dbName: cols.db.databaseName, indexesVerified: 18 };
+  return { dbName: cols.db.databaseName, indexesVerified: INDEX_COUNT };
 }

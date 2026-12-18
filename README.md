@@ -15,7 +15,7 @@ An institutional command center built with **Next.js 14 (App Router)**, **React 
 | 2 | **Staff Locator** (`STAFF`) | 7-state period-wise tracking (`IN_CLASS`, `FREE_HOUR`, `BREAK`, `IN_MEETING`, `ON_DUTY`, `SCHEDULE_UNKNOWN`, `OFF_DUTY`), smart multi-field search, Mon–Sat timetable profile modal with multi-assignment slots, `LOCATION UNKNOWN` on unverified free hours, and **Free-Hour Intelligence**. |
 | 3 | **Intensive Care Proctoring** (`ICP`) | Closed-loop escalations (`OPEN` → `SOLVED` → `VERIFIED` or Reopened) stored in MongoDB `icp_tickets` with transition history, optimistic locking (`409` concurrency check), and atomic/transactional `audit_logs` recording. |
 | 4 | **Attendance Intelligence** (`ATTENDANCE`) | Clearly separates demo-derived attendance metrics from verified MongoDB `attendance_records`, with faculty batch entry (`POST /api/attendance`) and official MongoDB `detention_notices` issuance (`POST /api/detention-notices`). |
-| 5 | **Institutional Directory** (`DIRECTORY`) | 63-Proctor ward matrix, **404-issue Data Quality Report** viewer, paginated server `audit_logs`, and Admin-only **MongoDB Health & Master Sync** console. |
+| 5 | **Institutional Directory** (`DIRECTORY`) | **Students by Year**: separate 2nd-year (IV Sem, II B.Tech) and 3rd-year (VI Sem, III B.Tech) rosters with section filters and search; 63-proctor ward matrix, Data Quality Report viewer, paginated server `audit_logs`, and admin-only **MongoDB Health & Master Sync** console. |
 
 ---
 
@@ -30,8 +30,13 @@ An institutional command center built with **Next.js 14 (App Router)**, **React 
    MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/?retryWrites=true&w=majority
    MONGODB_DB_NAME=aditya_aiml_institutional
    INSTITUTIONAL_SESSION_SECRET=<replace-with-strong-32-byte-secret>
+   INSTITUTIONAL_PASSCODE=<shared-department-passcode>
    ```
+      With `MONGODB_URI` set, the portal reads staff, students and timetables from MongoDB (cached for 30 seconds), so run `npm run db:migrate` once before first use; until then it serves the JSON master files.
+
    *(If `MONGODB_URI` is left blank in local dev, master JSON datasets still serve read-only Locator/Staff/Directory features cleanly, while operational DB write routes explicitly report `HTTP 503` without faking writes.)*
+
+   > **Set `INSTITUTIONAL_PASSCODE` before deploying anywhere reachable by others.** While it is blank the portal runs in evaluation mode: anyone who opens it can sign in as the HOD with one click. Without `INSTITUTIONAL_SESSION_SECRET`, sessions end at every restart.
 
 ---
 
@@ -41,13 +46,19 @@ An institutional command center built with **Next.js 14 (App Router)**, **React 
 # 1. Install dependencies
 npm install
 
-# 2. Extract / update institutional master JSONs from the 9 Excel workbooks (if workbooks change)
+# 2. Extract / update institutional master JSONs from the Excel workbooks in src/data (if workbooks change)
+#    Timetables come from "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx" (faculty,
+#    programmer and class timetables) plus AIML_IV/VI_Sem_Room_Wise_Allocation.xlsx (class codes and
+#    course/lab allocations). Without the combined workbook the older timetable files are used.
 python scripts/import-institutional-data.py
+
+# 2b. Load the updated JSONs into MongoDB (reads MONGODB_URI from .env.local)
+npm run db:migrate
 
 # 3. Preview idempotent MongoDB master sync (dry-run validation, 0 DB writes)
 #    Or execute from Admin Portal -> Institutional Directory -> MongoDB & Imports
 ```
-To run CLI migration directly via Node after TypeScript build:
+To run the migration from the command line (`npm run db:migrate -- --dry-run`):
 - Supports `--dry-run`, `--scope=ALL|USERS|STAFF|STUDENTS|TIMETABLES`, and `--batch-size=200`.
 - Uses deterministic identifiers (`empId`, `rollNo`, `sectionKey`) and `bulkWrite` upserts so repeating imports produces zero duplicates and **never imports demo attendance or simulated telemetry into `students`**.
 
@@ -57,6 +68,10 @@ npm run dev          # Starts Next.js on http://localhost:3002
 npm run lint         # ESLint check across Next.js App Router & components
 npm run build        # Full TypeScript check & production build
 npm run start        # Production server on http://localhost:3002
+
+# 5. Tests
+npm test                  # Data, timetable engine, search & RBAC checks (no database needed)
+npm run test:integration  # API, MongoDB & access-control suites on a throwaway in-memory MongoDB (run a build first)
 ```
 
 ---
@@ -84,5 +99,5 @@ npm run start        # Production server on http://localhost:3002
 - **[MongoDB Compass Guide](docs/mongodb-compass-guide.md)** — Connecting Compass to Atlas/local DB, validating all 9 collections with sample queries, inspecting indexes, and troubleshooting
 - **[System Architecture](docs/architecture.md)** — Hybrid JSON + MongoDB design, 18 indexes, transactions vs standalone safety, IST bell schedule, staff status rules, backup & deployment
 - **[Features & Role Workflows](docs/features-and-roles.md)** — `ADMIN` vs `PROCTOR` governance, all 5 workspaces, ICP lifecycle
-- **[Institutional Data & Scripts](docs/data-and-scripts.md)** — 9-Excel mapping, ETL normalization rules, Data Quality Report (`404` findings), verification scripts
+- **[Institutional Data & Scripts](docs/data-and-scripts.md)** — workbook mapping, ETL normalization rules, Data Quality Report (`478` findings), verification scripts
 - **[UI & Theming](docs/ui-and-theming.md)** — Aditya Royal Blue & Sun Gold system, light/dark parity, responsive layouts

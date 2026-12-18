@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-16T21:04:32.321169",
+  "generatedAt": "2026-12-18T10:42:16.825266",
   "summary": {
     "totalUniqueStaff": 137,
-    "aimlCoreStaffWithEmpId": 125,
-    "staffWithVerifiedTimetable": 106,
-    "staffWithoutTimetable": 31,
+    "aimlCoreStaffWithEmpId": 128,
+    "staffWithVerifiedTimetable": 121,
+    "staffWithoutTimetable": 16,
     "totalStudents": 2006,
     "studentsBySemester": {
       "IV": 1467,
@@ -12,13 +12,13 @@
     },
     "totalProctors": 63,
     "unmappedAcademicProctorStudents": 120,
-    "missingTimetableStudents": 164,
-    "unmatchedFacultyWithoutEmpId": 12,
-    "invalidOrMissingContacts": 24,
-    "totalIssues": 404,
+    "missingTimetableStudents": 236,
+    "unmatchedFacultyWithoutEmpId": 9,
+    "invalidOrMissingContacts": 23,
+    "totalIssues": 478,
     "errorsCount": 1,
-    "warningsCount": 389,
-    "infoCount": 14
+    "warningsCount": 468,
+    "infoCount": 9
   },
   "issues": [
     {
@@ -105,8 +105,8 @@
       "category": "CONFLICTING_CONTACT",
       "entityType": "STAFF",
       "entityId": "6528",
-      "message": "Conflicting mobile numbers for Allam Naga Atchutha (6528): staff list=9381347171 vs AIML_INDIVIDUALS=7893397899 (resolved to 7893397899)",
-      "source": "AIML_INDIVIDUALS.xlsx/Sheet1",
+      "message": "Conflicting mobile numbers for Allam Naga Atchutha (6528): staff list=9381347171 vs AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx=7893397899 (resolved to 7893397899)",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Programmers",
       "details": {
         "existing": "9381347171",
         "incoming": "7893397899",
@@ -119,8 +119,8 @@
       "category": "CONFLICTING_CONTACT",
       "entityType": "STAFF",
       "entityId": "5902",
-      "message": "Conflicting mobile numbers for Doosarlapudi Veera Venkata Satish (5902): staff list=7989555392 vs AIML_INDIVIDUALS=7661988845 (resolved to 7661988845)",
-      "source": "AIML_INDIVIDUALS.xlsx/Sheet1",
+      "message": "Conflicting mobile numbers for Doosarlapudi Veera Venkata Satish (5902): staff list=7989555392 vs AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx=7661988845 (resolved to 7661988845)",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Programmers",
       "details": {
         "existing": "7989555392",
         "incoming": "7661988845",
@@ -133,8 +133,8 @@
       "category": "CONFLICTING_CONTACT",
       "entityType": "STAFF",
       "entityId": "5512",
-      "message": "Conflicting mobile numbers for Kondrapu Dharani (5512): staff list=9390680998 vs AIML_INDIVIDUALS=7989555392 (resolved to 7989555392)",
-      "source": "AIML_INDIVIDUALS.xlsx/Sheet1",
+      "message": "Conflicting mobile numbers for Kondrapu Dharani (5512): staff list=9390680998 vs AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx=7989555392 (resolved to 7989555392)",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Programmers",
       "details": {
         "existing": "9390680998",
         "incoming": "7989555392",
@@ -147,8 +147,8 @@
       "category": "CONFLICTING_CONTACT",
       "entityType": "STAFF",
       "entityId": "6503",
-      "message": "Conflicting mobile numbers for Yakkala Durga Annapurna (6503): staff list=7661988845 vs AIML_INDIVIDUALS=9390495541 (resolved to 9390495541)",
-      "source": "AIML_INDIVIDUALS.xlsx/Sheet1",
+      "message": "Conflicting mobile numbers for Yakkala Durga Annapurna (6503): staff list=7661988845 vs AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx=9390495541 (resolved to 9390495541)",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Programmers",
       "details": {
         "existing": "7661988845",
         "incoming": "9390495541",
@@ -157,38 +157,52 @@
     },
     {
       "id": "DQ-0011",
-      "severity": "INFO",
-      "category": "LEGACY_TIMETABLE_SHEET",
-      "entityType": "TIMETABLE",
-      "entityId": "AIML_IVSEM_TIMETABLE_07-12-26.xlsx/III-TT1 (2)",
-      "message": "Skipped legacy III-Semester sheet 'III-TT1 (2)' (W.E.F 29-06-2026) inside IV-Sem workbook.",
-      "source": "AIML_IVSEM_TIMETABLE_07-12-26.xlsx",
-      "details": {}
+      "severity": "WARNING",
+      "category": "CONFLICTING_FACULTY_SCHEDULE",
+      "entityType": "STAFF",
+      "entityId": "5054",
+      "message": "BULUSU KAMESWARA SARMA has multiple rooms in Wed S5: 205, 209",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
+      "details": {
+        "day": "Wed",
+        "slotId": "S5",
+        "assignments": [
+          "ESIII-4th CA TT-5 · Room 205",
+          "ESIII-4th TT-9(Microsoft-1) · Room 209"
+        ]
+      }
     },
     {
       "id": "DQ-0012",
-      "severity": "INFO",
-      "category": "LEGACY_TIMETABLE_SHEET",
-      "entityType": "TIMETABLE",
-      "entityId": "AIML_IVSEM_TIMETABLE_07-12-26.xlsx/III-TT1 (3)",
-      "message": "Skipped legacy III-Semester sheet 'III-TT1 (3)' (W.E.F 29-06-2026) inside IV-Sem workbook.",
-      "source": "AIML_IVSEM_TIMETABLE_07-12-26.xlsx",
-      "details": {}
+      "severity": "WARNING",
+      "category": "CONFLICTING_FACULTY_SCHEDULE",
+      "entityType": "STAFF",
+      "entityId": "5054",
+      "message": "BULUSU KAMESWARA SARMA has multiple rooms in Wed S6: 205, 209",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
+      "details": {
+        "day": "Wed",
+        "slotId": "S6",
+        "assignments": [
+          "ESIII-4th CA TT-5 · Room 205",
+          "ESIII-4th TT-9(Microsoft-1) · Room 209"
+        ]
+      }
     },
     {
       "id": "DQ-0013",
       "severity": "WARNING",
       "category": "CONFLICTING_FACULTY_SCHEDULE",
       "entityType": "STAFF",
-      "entityId": "EXT-BKAMESWARASARMA",
-      "message": "B. Kameswara Sarma has multiple rooms in Wed S5: 205, 209",
-      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "entityId": "5054",
+      "message": "BULUSU KAMESWARA SARMA has multiple rooms in Wed S7: 205, 209",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
       "details": {
         "day": "Wed",
-        "slotId": "S5",
+        "slotId": "S7",
         "assignments": [
-          "ESIII-IV CA TT-5",
-          "ESIII-IV TT-9(Microsoft-1)"
+          "ESIII-4th CA TT-5 · Room 205",
+          "ESIII-4th TT-9(Microsoft-1) · Room 209"
         ]
       }
     },
@@ -197,15 +211,15 @@
       "severity": "WARNING",
       "category": "CONFLICTING_FACULTY_SCHEDULE",
       "entityType": "STAFF",
-      "entityId": "EXT-BKAMESWARASARMA",
-      "message": "B. Kameswara Sarma has multiple rooms in Wed S6: 205, 209",
-      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "entityId": "5054",
+      "message": "BULUSU KAMESWARA SARMA has multiple rooms in Thu S5: 106, 215",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
       "details": {
-        "day": "Wed",
-        "slotId": "S6",
+        "day": "Thu",
+        "slotId": "S5",
         "assignments": [
-          "ESIII-IV CA TT-5",
-          "ESIII-IV TT-9(Microsoft-1)"
+          "ESIII-4th MAD TT-2 · Room 106",
+          "ESIII-4th TT-10(Microsoft-2) · Room 215"
         ]
       }
     },
@@ -214,15 +228,15 @@
       "severity": "WARNING",
       "category": "CONFLICTING_FACULTY_SCHEDULE",
       "entityType": "STAFF",
-      "entityId": "EXT-BKAMESWARASARMA",
-      "message": "B. Kameswara Sarma has multiple rooms in Wed S7: 205, 209",
-      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "entityId": "5054",
+      "message": "BULUSU KAMESWARA SARMA has multiple rooms in Thu S6: 106, 215",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
       "details": {
-        "day": "Wed",
-        "slotId": "S7",
+        "day": "Thu",
+        "slotId": "S6",
         "assignments": [
-          "ESIII-IV CA TT-5",
-          "ESIII-IV TT-9(Microsoft-1)"
+          "ESIII-4th MAD TT-2 · Room 106",
+          "ESIII-4th TT-10(Microsoft-2) · Room 215"
         ]
       }
     },
@@ -231,15 +245,15 @@
       "severity": "WARNING",
       "category": "CONFLICTING_FACULTY_SCHEDULE",
       "entityType": "STAFF",
-      "entityId": "EXT-BKAMESWARASARMA",
-      "message": "B. Kameswara Sarma has multiple rooms in Thu S5: 106, 215",
-      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "entityId": "5054",
+      "message": "BULUSU KAMESWARA SARMA has multiple rooms in Thu S7: 106, 215",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
       "details": {
         "day": "Thu",
-        "slotId": "S5",
+        "slotId": "S7",
         "assignments": [
-          "ESIII-IV MAD TT-2",
-          "ESIII-IV TT-10(Microsoft-2)"
+          "ESIII-4th MAD TT-2 · Room 106",
+          "ESIII-4th TT-10(Microsoft-2) · Room 215"
         ]
       }
     },
@@ -248,15 +262,15 @@
       "severity": "WARNING",
       "category": "CONFLICTING_FACULTY_SCHEDULE",
       "entityType": "STAFF",
-      "entityId": "EXT-BKAMESWARASARMA",
-      "message": "B. Kameswara Sarma has multiple rooms in Thu S6: 106, 215",
-      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "entityId": "5054",
+      "message": "BULUSU KAMESWARA SARMA has multiple rooms in Fri S5: 103, 216",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
       "details": {
-        "day": "Thu",
-        "slotId": "S6",
+        "day": "Fri",
+        "slotId": "S5",
         "assignments": [
-          "ESIII-IV MAD TT-2",
-          "ESIII-IV TT-10(Microsoft-2)"
+          "ESIII-4th NS TT-1 · Room 103",
+          "ESIII-4th TT-11 (GOOGLE) · Room 216"
         ]
       }
     },
@@ -265,15 +279,15 @@
       "severity": "WARNING",
       "category": "CONFLICTING_FACULTY_SCHEDULE",
       "entityType": "STAFF",
-      "entityId": "EXT-BKAMESWARASARMA",
-      "message": "B. Kameswara Sarma has multiple rooms in Thu S7: 106, 215",
-      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "entityId": "5054",
+      "message": "BULUSU KAMESWARA SARMA has multiple rooms in Fri S6: 103, 216",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
       "details": {
-        "day": "Thu",
-        "slotId": "S7",
+        "day": "Fri",
+        "slotId": "S6",
         "assignments": [
-          "ESIII-IV MAD TT-2",
-          "ESIII-IV TT-10(Microsoft-2)"
+          "ESIII-4th NS TT-1 · Room 103",
+          "ESIII-4th TT-11 (GOOGLE) · Room 216"
         ]
       }
     },
@@ -282,15 +296,15 @@
       "severity": "WARNING",
       "category": "CONFLICTING_FACULTY_SCHEDULE",
       "entityType": "STAFF",
-      "entityId": "EXT-BKAMESWARASARMA",
-      "message": "B. Kameswara Sarma has multiple rooms in Fri S5: 103, 216",
-      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "entityId": "5054",
+      "message": "BULUSU KAMESWARA SARMA has multiple rooms in Fri S7: 103, 216",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
       "details": {
         "day": "Fri",
-        "slotId": "S5",
+        "slotId": "S7",
         "assignments": [
-          "ESIII-IV NS TT-1",
-          "ESIII-IV TT-11 (GOOGLE)"
+          "ESIII-4th NS TT-1 · Room 103",
+          "ESIII-4th TT-11 (GOOGLE) · Room 216"
         ]
       }
     },
@@ -299,15 +313,15 @@
       "severity": "WARNING",
       "category": "CONFLICTING_FACULTY_SCHEDULE",
       "entityType": "STAFF",
-      "entityId": "EXT-BKAMESWARASARMA",
-      "message": "B. Kameswara Sarma has multiple rooms in Fri S6: 103, 216",
-      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "entityId": "EXT-GPRUDHVI",
+      "message": "G. Prudhvi has multiple rooms in Sat S5: 206, 207",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
       "details": {
-        "day": "Fri",
-        "slotId": "S6",
+        "day": "Sat",
+        "slotId": "S5",
         "assignments": [
-          "ESIII-IV NS TT-1",
-          "ESIII-IV TT-11 (GOOGLE)"
+          "EAPT-4th CA TT-7 (THUB) · Room 207",
+          "EAPT-4th NS TT-6 THUB · Room 206"
         ]
       }
     },
@@ -316,20 +330,56 @@
       "severity": "WARNING",
       "category": "CONFLICTING_FACULTY_SCHEDULE",
       "entityType": "STAFF",
-      "entityId": "EXT-BKAMESWARASARMA",
-      "message": "B. Kameswara Sarma has multiple rooms in Fri S7: 103, 216",
-      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "entityId": "EXT-GPRUDHVI",
+      "message": "G. Prudhvi has multiple rooms in Sat S6: 206, 207",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
       "details": {
-        "day": "Fri",
-        "slotId": "S7",
+        "day": "Sat",
+        "slotId": "S6",
         "assignments": [
-          "ESIII-IV NS TT-1",
-          "ESIII-IV TT-11 (GOOGLE)"
+          "EAPT-4th CA TT-7 (THUB) · Room 207",
+          "EAPT-4th NS TT-6 THUB · Room 206"
         ]
       }
     },
     {
       "id": "DQ-0022",
+      "severity": "WARNING",
+      "category": "CONFLICTING_FACULTY_SCHEDULE",
+      "entityType": "STAFF",
+      "entityId": "5104",
+      "message": "GVS Kiran Kumar has multiple rooms in Sat S7: 206, 207, 208",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
+      "details": {
+        "day": "Sat",
+        "slotId": "S7",
+        "assignments": [
+          "ESS-4th CA TT-7 (THUB) · Room 207",
+          "ESS-4th CA TT-8 (SI) · Room 208",
+          "ESS-4th NS TT-6 THUB · Room 206"
+        ]
+      }
+    },
+    {
+      "id": "DQ-0023",
+      "severity": "WARNING",
+      "category": "CONFLICTING_FACULTY_SCHEDULE",
+      "entityType": "STAFF",
+      "entityId": "5104",
+      "message": "GVS Kiran Kumar has multiple rooms in Sat S8: 206, 207, 208",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
+      "details": {
+        "day": "Sat",
+        "slotId": "S8",
+        "assignments": [
+          "ESS-4th CA TT-7 (THUB) · Room 207",
+          "ESS-4th CA TT-8 (SI) · Room 208",
+          "ESS-4th NS TT-6 THUB · Room 206"
+        ]
+      }
+    },
+    {
+      "id": "DQ-0024",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -339,7 +389,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0023",
+      "id": "DQ-0025",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -349,7 +399,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0024",
+      "id": "DQ-0026",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -359,7 +409,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0025",
+      "id": "DQ-0027",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -369,7 +419,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0026",
+      "id": "DQ-0028",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -379,7 +429,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0027",
+      "id": "DQ-0029",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -389,7 +439,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0028",
+      "id": "DQ-0030",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -399,7 +449,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0029",
+      "id": "DQ-0031",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -409,7 +459,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0030",
+      "id": "DQ-0032",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -419,7 +469,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0031",
+      "id": "DQ-0033",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -429,7 +479,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0032",
+      "id": "DQ-0034",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -439,7 +489,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0033",
+      "id": "DQ-0035",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -449,7 +499,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0034",
+      "id": "DQ-0036",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -459,7 +509,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0035",
+      "id": "DQ-0037",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -469,7 +519,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0036",
+      "id": "DQ-0038",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -479,7 +529,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0037",
+      "id": "DQ-0039",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -489,7 +539,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0038",
+      "id": "DQ-0040",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -499,7 +549,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0039",
+      "id": "DQ-0041",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -509,7 +559,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0040",
+      "id": "DQ-0042",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -519,7 +569,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0041",
+      "id": "DQ-0043",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -529,7 +579,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0042",
+      "id": "DQ-0044",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -539,7 +589,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0043",
+      "id": "DQ-0045",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -549,7 +599,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0044",
+      "id": "DQ-0046",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -559,7 +609,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0045",
+      "id": "DQ-0047",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -569,7 +619,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0046",
+      "id": "DQ-0048",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -579,7 +629,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0047",
+      "id": "DQ-0049",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -589,7 +639,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0048",
+      "id": "DQ-0050",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -599,7 +649,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0049",
+      "id": "DQ-0051",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -609,7 +659,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0050",
+      "id": "DQ-0052",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -619,7 +669,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0051",
+      "id": "DQ-0053",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -629,7 +679,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0052",
+      "id": "DQ-0054",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -639,7 +689,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0053",
+      "id": "DQ-0055",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -649,7 +699,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0054",
+      "id": "DQ-0056",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -659,7 +709,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0055",
+      "id": "DQ-0057",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -669,7 +719,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0056",
+      "id": "DQ-0058",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -679,7 +729,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0057",
+      "id": "DQ-0059",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -689,7 +739,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0058",
+      "id": "DQ-0060",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -699,7 +749,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0059",
+      "id": "DQ-0061",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -709,7 +759,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0060",
+      "id": "DQ-0062",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -719,7 +769,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0061",
+      "id": "DQ-0063",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -729,7 +779,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0062",
+      "id": "DQ-0064",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -739,7 +789,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0063",
+      "id": "DQ-0065",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -749,7 +799,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0064",
+      "id": "DQ-0066",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -759,7 +809,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0065",
+      "id": "DQ-0067",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -769,7 +819,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0066",
+      "id": "DQ-0068",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -779,7 +829,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0067",
+      "id": "DQ-0069",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -789,7 +839,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0068",
+      "id": "DQ-0070",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -799,7 +849,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0069",
+      "id": "DQ-0071",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -809,7 +859,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0070",
+      "id": "DQ-0072",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -819,7 +869,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0071",
+      "id": "DQ-0073",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -829,7 +879,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0072",
+      "id": "DQ-0074",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -839,7 +889,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0073",
+      "id": "DQ-0075",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -849,7 +899,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0074",
+      "id": "DQ-0076",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -859,7 +909,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0075",
+      "id": "DQ-0077",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -869,7 +919,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0076",
+      "id": "DQ-0078",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -879,7 +929,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0077",
+      "id": "DQ-0079",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -889,7 +939,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0078",
+      "id": "DQ-0080",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -899,7 +949,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0079",
+      "id": "DQ-0081",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -909,7 +959,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0080",
+      "id": "DQ-0082",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -919,7 +969,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0081",
+      "id": "DQ-0083",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -929,7 +979,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0082",
+      "id": "DQ-0084",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -939,7 +989,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0083",
+      "id": "DQ-0085",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -949,7 +999,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0084",
+      "id": "DQ-0086",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -959,7 +1009,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0085",
+      "id": "DQ-0087",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -969,7 +1019,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0086",
+      "id": "DQ-0088",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -979,7 +1029,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0087",
+      "id": "DQ-0089",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -989,7 +1039,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0088",
+      "id": "DQ-0090",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -999,7 +1049,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0089",
+      "id": "DQ-0091",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -1009,7 +1059,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0090",
+      "id": "DQ-0092",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -1019,7 +1069,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0091",
+      "id": "DQ-0093",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -1029,7 +1079,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0092",
+      "id": "DQ-0094",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -1039,7 +1089,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0093",
+      "id": "DQ-0095",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -1049,7 +1099,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0094",
+      "id": "DQ-0096",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -1059,7 +1109,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0095",
+      "id": "DQ-0097",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_SELECTION",
       "entityType": "STUDENT",
@@ -1069,7 +1119,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0096",
+      "id": "DQ-0098",
       "severity": "ERROR",
       "category": "PROCTOR_MAPPING_CONFLICT",
       "entityType": "STUDENT",
@@ -1079,7 +1129,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0097",
+      "id": "DQ-0099",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1089,7 +1139,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0098",
+      "id": "DQ-0100",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1099,7 +1149,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0099",
+      "id": "DQ-0101",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1109,7 +1159,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0100",
+      "id": "DQ-0102",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1119,7 +1169,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0101",
+      "id": "DQ-0103",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1129,7 +1179,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0102",
+      "id": "DQ-0104",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1139,7 +1189,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0103",
+      "id": "DQ-0105",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1149,7 +1199,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0104",
+      "id": "DQ-0106",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1159,7 +1209,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0105",
+      "id": "DQ-0107",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1169,7 +1219,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0106",
+      "id": "DQ-0108",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1179,7 +1229,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0107",
+      "id": "DQ-0109",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1189,7 +1239,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0108",
+      "id": "DQ-0110",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1199,7 +1249,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0109",
+      "id": "DQ-0111",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1209,7 +1259,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0110",
+      "id": "DQ-0112",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1219,7 +1269,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0111",
+      "id": "DQ-0113",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1229,7 +1279,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0112",
+      "id": "DQ-0114",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1239,7 +1289,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0113",
+      "id": "DQ-0115",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1249,7 +1299,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0114",
+      "id": "DQ-0116",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1259,7 +1309,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0115",
+      "id": "DQ-0117",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1269,7 +1319,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0116",
+      "id": "DQ-0118",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1279,7 +1329,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0117",
+      "id": "DQ-0119",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1289,7 +1339,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0118",
+      "id": "DQ-0120",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1299,7 +1349,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0119",
+      "id": "DQ-0121",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1309,7 +1359,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0120",
+      "id": "DQ-0122",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1319,7 +1369,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0121",
+      "id": "DQ-0123",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1329,7 +1379,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0122",
+      "id": "DQ-0124",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1339,7 +1389,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0123",
+      "id": "DQ-0125",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1349,7 +1399,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0124",
+      "id": "DQ-0126",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1359,7 +1409,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0125",
+      "id": "DQ-0127",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1369,7 +1419,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0126",
+      "id": "DQ-0128",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1379,7 +1429,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0127",
+      "id": "DQ-0129",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1389,7 +1439,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0128",
+      "id": "DQ-0130",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1399,7 +1449,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0129",
+      "id": "DQ-0131",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1409,7 +1459,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0130",
+      "id": "DQ-0132",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1419,7 +1469,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0131",
+      "id": "DQ-0133",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1429,7 +1479,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0132",
+      "id": "DQ-0134",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1439,7 +1489,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0133",
+      "id": "DQ-0135",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1449,7 +1499,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0134",
+      "id": "DQ-0136",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1459,7 +1509,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0135",
+      "id": "DQ-0137",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1469,7 +1519,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0136",
+      "id": "DQ-0138",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1479,7 +1529,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0137",
+      "id": "DQ-0139",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1489,7 +1539,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0138",
+      "id": "DQ-0140",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1499,7 +1549,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0139",
+      "id": "DQ-0141",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1509,7 +1559,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0140",
+      "id": "DQ-0142",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1519,7 +1569,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0141",
+      "id": "DQ-0143",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1529,7 +1579,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0142",
+      "id": "DQ-0144",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1539,7 +1589,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0143",
+      "id": "DQ-0145",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1549,7 +1599,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0144",
+      "id": "DQ-0146",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1559,7 +1609,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0145",
+      "id": "DQ-0147",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1569,7 +1619,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0146",
+      "id": "DQ-0148",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1579,7 +1629,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0147",
+      "id": "DQ-0149",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1589,7 +1639,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0148",
+      "id": "DQ-0150",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1599,7 +1649,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0149",
+      "id": "DQ-0151",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1609,7 +1659,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0150",
+      "id": "DQ-0152",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1619,7 +1669,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0151",
+      "id": "DQ-0153",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1629,7 +1679,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0152",
+      "id": "DQ-0154",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1639,7 +1689,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0153",
+      "id": "DQ-0155",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1649,7 +1699,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0154",
+      "id": "DQ-0156",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1659,7 +1709,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0155",
+      "id": "DQ-0157",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1669,7 +1719,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0156",
+      "id": "DQ-0158",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1679,7 +1729,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0157",
+      "id": "DQ-0159",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1689,7 +1739,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0158",
+      "id": "DQ-0160",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1699,7 +1749,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0159",
+      "id": "DQ-0161",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1709,7 +1759,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0160",
+      "id": "DQ-0162",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1719,7 +1769,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0161",
+      "id": "DQ-0163",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1729,7 +1779,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0162",
+      "id": "DQ-0164",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1739,7 +1789,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0163",
+      "id": "DQ-0165",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1749,7 +1799,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0164",
+      "id": "DQ-0166",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1759,7 +1809,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0165",
+      "id": "DQ-0167",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1769,7 +1819,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0166",
+      "id": "DQ-0168",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1779,7 +1829,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0167",
+      "id": "DQ-0169",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1789,7 +1839,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0168",
+      "id": "DQ-0170",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1799,7 +1849,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0169",
+      "id": "DQ-0171",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1809,7 +1859,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0170",
+      "id": "DQ-0172",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1819,7 +1869,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0171",
+      "id": "DQ-0173",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1829,7 +1879,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0172",
+      "id": "DQ-0174",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1839,7 +1889,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0173",
+      "id": "DQ-0175",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1849,7 +1899,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0174",
+      "id": "DQ-0176",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1859,7 +1909,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0175",
+      "id": "DQ-0177",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1869,7 +1919,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0176",
+      "id": "DQ-0178",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1879,7 +1929,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0177",
+      "id": "DQ-0179",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1889,7 +1939,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0178",
+      "id": "DQ-0180",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1899,7 +1949,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0179",
+      "id": "DQ-0181",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1909,7 +1959,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0180",
+      "id": "DQ-0182",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1919,7 +1969,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0181",
+      "id": "DQ-0183",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1929,7 +1979,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0182",
+      "id": "DQ-0184",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1939,7 +1989,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0183",
+      "id": "DQ-0185",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1949,7 +1999,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0184",
+      "id": "DQ-0186",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1959,7 +2009,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0185",
+      "id": "DQ-0187",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1969,7 +2019,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0186",
+      "id": "DQ-0188",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -1979,7 +2029,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0187",
+      "id": "DQ-0189",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1989,7 +2039,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0188",
+      "id": "DQ-0190",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -1999,7 +2049,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0189",
+      "id": "DQ-0191",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2009,7 +2059,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0190",
+      "id": "DQ-0192",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2019,7 +2069,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0191",
+      "id": "DQ-0193",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2029,7 +2079,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0192",
+      "id": "DQ-0194",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2039,7 +2089,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0193",
+      "id": "DQ-0195",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2049,7 +2099,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0194",
+      "id": "DQ-0196",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2059,7 +2109,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0195",
+      "id": "DQ-0197",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2069,7 +2119,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0196",
+      "id": "DQ-0198",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2079,7 +2129,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0197",
+      "id": "DQ-0199",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2089,7 +2139,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0198",
+      "id": "DQ-0200",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2099,7 +2149,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0199",
+      "id": "DQ-0201",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2109,7 +2159,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0200",
+      "id": "DQ-0202",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2119,7 +2169,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0201",
+      "id": "DQ-0203",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2129,7 +2179,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0202",
+      "id": "DQ-0204",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2139,7 +2189,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0203",
+      "id": "DQ-0205",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2149,7 +2199,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0204",
+      "id": "DQ-0206",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2159,7 +2209,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0205",
+      "id": "DQ-0207",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2169,7 +2219,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0206",
+      "id": "DQ-0208",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2179,7 +2229,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0207",
+      "id": "DQ-0209",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2189,7 +2239,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0208",
+      "id": "DQ-0210",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2199,7 +2249,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0209",
+      "id": "DQ-0211",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2209,7 +2259,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0210",
+      "id": "DQ-0212",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2219,7 +2269,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0211",
+      "id": "DQ-0213",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2229,7 +2279,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0212",
+      "id": "DQ-0214",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2239,7 +2289,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0213",
+      "id": "DQ-0215",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2249,7 +2299,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0214",
+      "id": "DQ-0216",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2259,7 +2309,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0215",
+      "id": "DQ-0217",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2269,7 +2319,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0216",
+      "id": "DQ-0218",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2279,7 +2329,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0217",
+      "id": "DQ-0219",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2289,7 +2339,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0218",
+      "id": "DQ-0220",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2299,7 +2349,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0219",
+      "id": "DQ-0221",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2309,7 +2359,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0220",
+      "id": "DQ-0222",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2319,7 +2369,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0221",
+      "id": "DQ-0223",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2329,7 +2379,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0222",
+      "id": "DQ-0224",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2339,7 +2389,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0223",
+      "id": "DQ-0225",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2349,7 +2399,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0224",
+      "id": "DQ-0226",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2359,7 +2409,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0225",
+      "id": "DQ-0227",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2369,7 +2419,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0226",
+      "id": "DQ-0228",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2379,7 +2429,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0227",
+      "id": "DQ-0229",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2389,7 +2439,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0228",
+      "id": "DQ-0230",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2399,7 +2449,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0229",
+      "id": "DQ-0231",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2409,7 +2459,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0230",
+      "id": "DQ-0232",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2419,7 +2469,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0231",
+      "id": "DQ-0233",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2429,7 +2479,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0232",
+      "id": "DQ-0234",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2439,7 +2489,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0233",
+      "id": "DQ-0235",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2449,7 +2499,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0234",
+      "id": "DQ-0236",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2459,7 +2509,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0235",
+      "id": "DQ-0237",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2469,7 +2519,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0236",
+      "id": "DQ-0238",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2479,7 +2529,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0237",
+      "id": "DQ-0239",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2489,7 +2539,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0238",
+      "id": "DQ-0240",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2499,7 +2549,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0239",
+      "id": "DQ-0241",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2509,7 +2559,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0240",
+      "id": "DQ-0242",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2519,7 +2569,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0241",
+      "id": "DQ-0243",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2529,7 +2579,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0242",
+      "id": "DQ-0244",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2539,7 +2589,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0243",
+      "id": "DQ-0245",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2549,7 +2599,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0244",
+      "id": "DQ-0246",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2559,7 +2609,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0245",
+      "id": "DQ-0247",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2569,7 +2619,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0246",
+      "id": "DQ-0248",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2579,7 +2629,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0247",
+      "id": "DQ-0249",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2589,7 +2639,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0248",
+      "id": "DQ-0250",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2599,7 +2649,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0249",
+      "id": "DQ-0251",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2609,7 +2659,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0250",
+      "id": "DQ-0252",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2619,7 +2669,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0251",
+      "id": "DQ-0253",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2629,7 +2679,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0252",
+      "id": "DQ-0254",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2639,7 +2689,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0253",
+      "id": "DQ-0255",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2649,7 +2699,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0254",
+      "id": "DQ-0256",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2659,7 +2709,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0255",
+      "id": "DQ-0257",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2669,7 +2719,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0256",
+      "id": "DQ-0258",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2679,7 +2729,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0257",
+      "id": "DQ-0259",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2689,7 +2739,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0258",
+      "id": "DQ-0260",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2699,7 +2749,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0259",
+      "id": "DQ-0261",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2709,7 +2759,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0260",
+      "id": "DQ-0262",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2719,7 +2769,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0261",
+      "id": "DQ-0263",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2729,7 +2779,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0262",
+      "id": "DQ-0264",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2739,7 +2789,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0263",
+      "id": "DQ-0265",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2749,7 +2799,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0264",
+      "id": "DQ-0266",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2759,7 +2809,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0265",
+      "id": "DQ-0267",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2769,7 +2819,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0266",
+      "id": "DQ-0268",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2779,7 +2829,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0267",
+      "id": "DQ-0269",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2789,7 +2839,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0268",
+      "id": "DQ-0270",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2799,7 +2849,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0269",
+      "id": "DQ-0271",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2809,7 +2859,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0270",
+      "id": "DQ-0272",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2819,7 +2869,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0271",
+      "id": "DQ-0273",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2829,7 +2879,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0272",
+      "id": "DQ-0274",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2839,7 +2889,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0273",
+      "id": "DQ-0275",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2849,7 +2899,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0274",
+      "id": "DQ-0276",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2859,7 +2909,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0275",
+      "id": "DQ-0277",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2869,7 +2919,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0276",
+      "id": "DQ-0278",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2879,7 +2929,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0277",
+      "id": "DQ-0279",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2889,7 +2939,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0278",
+      "id": "DQ-0280",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2899,7 +2949,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0279",
+      "id": "DQ-0281",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2909,7 +2959,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0280",
+      "id": "DQ-0282",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2919,7 +2969,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0281",
+      "id": "DQ-0283",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2929,7 +2979,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0282",
+      "id": "DQ-0284",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2939,7 +2989,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0283",
+      "id": "DQ-0285",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2949,7 +2999,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0284",
+      "id": "DQ-0286",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2959,7 +3009,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0285",
+      "id": "DQ-0287",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2969,7 +3019,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0286",
+      "id": "DQ-0288",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2979,7 +3029,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0287",
+      "id": "DQ-0289",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -2989,7 +3039,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0288",
+      "id": "DQ-0290",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -2999,7 +3049,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0289",
+      "id": "DQ-0291",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -3009,7 +3059,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0290",
+      "id": "DQ-0292",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3019,7 +3069,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0291",
+      "id": "DQ-0293",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3029,7 +3079,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0292",
+      "id": "DQ-0294",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3039,7 +3089,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0293",
+      "id": "DQ-0295",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -3049,7 +3099,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0294",
+      "id": "DQ-0296",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -3059,7 +3109,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0295",
+      "id": "DQ-0297",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -3069,7 +3119,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0296",
+      "id": "DQ-0298",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3079,7 +3129,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0297",
+      "id": "DQ-0299",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -3089,7 +3139,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0298",
+      "id": "DQ-0300",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -3099,7 +3149,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0299",
+      "id": "DQ-0301",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3109,7 +3159,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0300",
+      "id": "DQ-0302",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -3119,7 +3169,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0301",
+      "id": "DQ-0303",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -3129,7 +3179,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0302",
+      "id": "DQ-0304",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -3139,7 +3189,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0303",
+      "id": "DQ-0305",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -3149,7 +3199,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0304",
+      "id": "DQ-0306",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3159,7 +3209,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0305",
+      "id": "DQ-0307",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3169,7 +3219,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0306",
+      "id": "DQ-0308",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3179,7 +3229,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0307",
+      "id": "DQ-0309",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -3189,7 +3239,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0308",
+      "id": "DQ-0310",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3199,7 +3249,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0309",
+      "id": "DQ-0311",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -3209,7 +3259,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0310",
+      "id": "DQ-0312",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -3219,7 +3269,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0311",
+      "id": "DQ-0313",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3229,7 +3279,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0312",
+      "id": "DQ-0314",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -3239,7 +3289,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0313",
+      "id": "DQ-0315",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -3249,7 +3299,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0314",
+      "id": "DQ-0316",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -3259,7 +3309,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0315",
+      "id": "DQ-0317",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -3269,7 +3319,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0316",
+      "id": "DQ-0318",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -3279,7 +3329,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0317",
+      "id": "DQ-0319",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3289,7 +3339,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0318",
+      "id": "DQ-0320",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3299,7 +3349,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0319",
+      "id": "DQ-0321",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -3309,7 +3359,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0320",
+      "id": "DQ-0322",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3319,7 +3369,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0321",
+      "id": "DQ-0323",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3329,7 +3379,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0322",
+      "id": "DQ-0324",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3339,7 +3389,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0323",
+      "id": "DQ-0325",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -3349,7 +3399,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0324",
+      "id": "DQ-0326",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3359,7 +3409,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0325",
+      "id": "DQ-0327",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -3369,7 +3419,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0326",
+      "id": "DQ-0328",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3379,7 +3429,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0327",
+      "id": "DQ-0329",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3389,7 +3439,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0328",
+      "id": "DQ-0330",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3399,7 +3449,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0329",
+      "id": "DQ-0331",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -3409,7 +3459,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0330",
+      "id": "DQ-0332",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3419,7 +3469,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0331",
+      "id": "DQ-0333",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3429,7 +3479,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0332",
+      "id": "DQ-0334",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3439,7 +3489,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0333",
+      "id": "DQ-0335",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -3449,7 +3499,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0334",
+      "id": "DQ-0336",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3459,7 +3509,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0335",
+      "id": "DQ-0337",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3469,7 +3519,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0336",
+      "id": "DQ-0338",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -3479,7 +3529,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0337",
+      "id": "DQ-0339",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -3489,7 +3539,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0338",
+      "id": "DQ-0340",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3499,7 +3549,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0339",
+      "id": "DQ-0341",
       "severity": "WARNING",
       "category": "UNMAPPED_ACADEMIC_PROCTOR",
       "entityType": "STUDENT",
@@ -3509,7 +3559,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0340",
+      "id": "DQ-0342",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3519,7 +3569,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0341",
+      "id": "DQ-0343",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3529,7 +3579,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0342",
+      "id": "DQ-0344",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3539,7 +3589,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0343",
+      "id": "DQ-0345",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3549,7 +3599,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0344",
+      "id": "DQ-0346",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3559,7 +3609,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0345",
+      "id": "DQ-0347",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3569,7 +3619,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0346",
+      "id": "DQ-0348",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3579,7 +3629,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0347",
+      "id": "DQ-0349",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3589,7 +3639,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0348",
+      "id": "DQ-0350",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3599,7 +3649,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0349",
+      "id": "DQ-0351",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3609,7 +3659,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0350",
+      "id": "DQ-0352",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3619,7 +3669,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0351",
+      "id": "DQ-0353",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3629,7 +3679,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0352",
+      "id": "DQ-0354",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3639,7 +3689,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0353",
+      "id": "DQ-0355",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3649,7 +3699,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0354",
+      "id": "DQ-0356",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3659,7 +3709,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0355",
+      "id": "DQ-0357",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3669,7 +3719,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0356",
+      "id": "DQ-0358",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3679,7 +3729,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0357",
+      "id": "DQ-0359",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3689,7 +3739,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0358",
+      "id": "DQ-0360",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3699,7 +3749,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0359",
+      "id": "DQ-0361",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3709,7 +3759,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0360",
+      "id": "DQ-0362",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3719,7 +3769,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0361",
+      "id": "DQ-0363",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3729,7 +3779,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0362",
+      "id": "DQ-0364",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3739,7 +3789,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0363",
+      "id": "DQ-0365",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3749,7 +3799,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0364",
+      "id": "DQ-0366",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3759,7 +3809,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0365",
+      "id": "DQ-0367",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3769,7 +3819,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0366",
+      "id": "DQ-0368",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3779,7 +3829,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0367",
+      "id": "DQ-0369",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3789,7 +3839,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0368",
+      "id": "DQ-0370",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3799,7 +3849,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0369",
+      "id": "DQ-0371",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3809,7 +3859,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0370",
+      "id": "DQ-0372",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3819,7 +3869,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0371",
+      "id": "DQ-0373",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3829,7 +3879,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0372",
+      "id": "DQ-0374",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3839,7 +3889,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0373",
+      "id": "DQ-0375",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3849,7 +3899,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0374",
+      "id": "DQ-0376",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3859,7 +3909,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0375",
+      "id": "DQ-0377",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3869,7 +3919,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0376",
+      "id": "DQ-0378",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3879,7 +3929,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0377",
+      "id": "DQ-0379",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3889,7 +3939,7 @@
       "details": {}
     },
     {
-      "id": "DQ-0378",
+      "id": "DQ-0380",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3899,7 +3949,217 @@
       "details": {}
     },
     {
-      "id": "DQ-0379",
+      "id": "DQ-0381",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI002",
+      "message": "Student 24B11AI002 (ADABALA VENKATA MANIKANTA SANTOSHKUMAR, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0382",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI011",
+      "message": "Student 24B11AI011 (AMJURI VIDYA PHANI KIRAN, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0383",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI017",
+      "message": "Student 24B11AI017 (ARAVA DEEVENA, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0384",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI026",
+      "message": "Student 24B11AI026 (BANDAPALLI ARAVIND, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0385",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI039",
+      "message": "Student 24B11AI039 (BHIMARAJU SAI SRI AKHIL, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0386",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI042",
+      "message": "Student 24B11AI042 (BODDU SRI LAKSHMI PRASANNA, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0387",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI059",
+      "message": "Student 24B11AI059 (CHAPALA VARSHITA PRAZNA, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0388",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI060",
+      "message": "Student 24B11AI060 (CHAPPIDI VENKATA MANINDRA BABU, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0389",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI063",
+      "message": "Student 24B11AI063 (CHIMALA JYOTHIKA, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0390",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI089",
+      "message": "Student 24B11AI089 (DIMMALA MANOHAR, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0391",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI096",
+      "message": "Student 24B11AI096 (DULI SHAKEENA BHANU, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0392",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI103",
+      "message": "Student 24B11AI103 (EETHA NAGARAJU, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0393",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI108",
+      "message": "Student 24B11AI108 (GEDELA RAM PRASAD, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0394",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI109",
+      "message": "Student 24B11AI109 (GADDE VARDHAN SAI, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0395",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI111",
+      "message": "Student 24B11AI111 (GAMINI LASYA PRIYA, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0396",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI118",
+      "message": "Student 24B11AI118 (GARAGA VEERA VENAKTA SUBHASH, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0397",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI146",
+      "message": "Student 24B11AI146 (JANA AKSHARA HASINI, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0398",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI149",
+      "message": "Student 24B11AI149 (JOMMALA MOUNIKA LAKSHMI PRASANNA, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0399",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI150",
+      "message": "Student 24B11AI150 (KADALI DHANALAKSHMI SAILAJA, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0400",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI158",
+      "message": "Student 24B11AI158 (KAKARLA SRI SATYA HARI VEERABHADRA, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0401",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI162",
+      "message": "Student 24B11AI162 (KANDADAI SRIVALLIKA, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0402",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3909,7 +4169,97 @@
       "details": {}
     },
     {
-      "id": "DQ-0380",
+      "id": "DQ-0403",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI173",
+      "message": "Student 24B11AI173 (KARRI VENKATA KALYANI, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0404",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI183",
+      "message": "Student 24B11AI183 (KODI YASHWANTH, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0405",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI186",
+      "message": "Student 24B11AI186 (KOKKU POOJITH RAM VENKAT, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0406",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI191",
+      "message": "Student 24B11AI191 (KOMBATTULA SUVARNA, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0407",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI192",
+      "message": "Student 24B11AI192 (KOMMOJU VINEEL SAI, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0408",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI207",
+      "message": "Student 24B11AI207 (KRISHNANDU DAS, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0409",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI230",
+      "message": "Student 24B11AI230 (MAHAMMAD SHAMIM BHANU, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0410",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI237",
+      "message": "Student 24B11AI237 (MALLISETTI GYANVI, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0411",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI246",
+      "message": "Student 24B11AI246 (MANOHAR VADAPALLI, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0412",
       "severity": "WARNING",
       "category": "MISSING_TIMETABLE_ASSIGNMENT",
       "entityType": "STUDENT",
@@ -3919,7 +4269,427 @@
       "details": {}
     },
     {
-      "id": "DQ-0381",
+      "id": "DQ-0413",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI260",
+      "message": "Student 24B11AI260 (MOHAMMAD MAHABOOB SHARIF, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0414",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI261",
+      "message": "Student 24B11AI261 (MOHAMMAD YASMEEN, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0415",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI262",
+      "message": "Student 24B11AI262 (MOHAMMED AKMAL KANNA MANGALAM, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0416",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI280",
+      "message": "Student 24B11AI280 (NADIMENTI SRI PURNA DIVYA, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0417",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI299",
+      "message": "Student 24B11AI299 (NICHENAPUDI RENUKA SRI HASINI, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0418",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI319",
+      "message": "Student 24B11AI319 (PALIPUDI VENKATA SURYANARAYANA, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0419",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI322",
+      "message": "Student 24B11AI322 (PAMMI VANISHA, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0420",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI330",
+      "message": "Student 24B11AI330 (PEDAMALLU RAMA NAGA VEERA SAI RISHITHA, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0421",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI333",
+      "message": "Student 24B11AI333 (PEDDIREDDY NAGA SATISH, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0422",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI336",
+      "message": "Student 24B11AI336 (PEMMANABOYINA HARSHA VARDHAN, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0423",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI339",
+      "message": "Student 24B11AI339 (PENTAPATI ANJALI, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0424",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI342",
+      "message": "Student 24B11AI342 (PETTA SHAMINI, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0425",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI350",
+      "message": "Student 24B11AI350 (PODILI S V N R L MANIKANTA, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0426",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI351",
+      "message": "Student 24B11AI351 (POLNATI VINAY, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0427",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI357",
+      "message": "Student 24B11AI357 (PRATYAY ANIL, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0428",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI362",
+      "message": "Student 24B11AI362 (RANJITA, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0429",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI366",
+      "message": "Student 24B11AI366 (REDDY SAI VENKATA NAVADEEP SARVAN, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0430",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI374",
+      "message": "Student 24B11AI374 (SAJIPALLI PURUSHOTHAMA NAGA SIDDARDHA, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0431",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI380",
+      "message": "Student 24B11AI380 (SAMANTHAKURTHI DEVI SOWMYA, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0432",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI382",
+      "message": "Student 24B11AI382 (SANIPINI SANJAY, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0433",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI404",
+      "message": "Student 24B11AI404 (SRIBHASHYAM DOONDE GANESH VAMSI, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0434",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI405",
+      "message": "Student 24B11AI405 (SRIYANI SINGH, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0435",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI425",
+      "message": "Student 24B11AI425 (THOTA VEERENDRA, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0436",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI429",
+      "message": "Student 24B11AI429 (TRIPURARI SAI MANIKNATA VIGNESH, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0437",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI462",
+      "message": "Student 24B11AI462 (YALLA DURGA VENKATA CHAKRADHAR, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0438",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI470",
+      "message": "Student 24B11AI470 (YARRAMSETTI DEVI SRI KRISHNA CHAITANYA, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0439",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "24B11AI482",
+      "message": "Student 24B11AI482 (KOVVURI TARUN VANKATA NAGENDRA REDDY, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0440",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI003",
+      "message": "Student 25B21AI003 (NALLAMILLI SUBHASH, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0441",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI009",
+      "message": "Student 25B21AI009 (PALIKA SUMANTH, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0442",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI010",
+      "message": "Student 25B21AI010 (MANDELA TEJA SAI DURGA BHAGAVAN, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0443",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI011",
+      "message": "Student 25B21AI011 (YALLA SAI GANESH, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0444",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI022",
+      "message": "Student 25B21AI022 (CHINTA VARA POORNA PADMAVATHI, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0445",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI037",
+      "message": "Student 25B21AI037 (KAKI RAMA SURYA CHARAN, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0446",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI042",
+      "message": "Student 25B21AI042 (VADAMODALA SIRIL HARSHITH, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0447",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI043",
+      "message": "Student 25B21AI043 (PULAGAM NITHIN SRIHARI REDDY, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0448",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI046",
+      "message": "Student 25B21AI046 (PAPPULA PAVAN KOUSHIK, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0449",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI055",
+      "message": "Student 25B21AI055 (KESANASETTI CHARAN SAI KUMAR, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0450",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI056",
+      "message": "Student 25B21AI056 (ANASURI SATYA SIVA, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0451",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI062",
+      "message": "Student 25B21AI062 (BANDARU SAI, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0452",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI063",
+      "message": "Student 25B21AI063 (SAYANA RAMA SAI SIVA NANDU, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0453",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI064",
+      "message": "Student 25B21AI064 (KUNA SAI SURYA, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0454",
+      "severity": "WARNING",
+      "category": "MISSING_TIMETABLE_ASSIGNMENT",
+      "entityType": "STUDENT",
+      "entityId": "25B21AI066",
+      "message": "Student 25B21AI066 (PERAPU SATYA, Sem VI) has no section/timetable assignment in AIML(IV&VI).xlsx",
+      "source": "2026-27_VI sem Proctoring Mapping.xlsx",
+      "details": {}
+    },
+    {
+      "id": "DQ-0455",
       "severity": "WARNING",
       "category": "INVALID_CONTACT",
       "entityType": "STAFF",
@@ -3929,233 +4699,233 @@
       "details": {}
     },
     {
-      "id": "DQ-0382",
+      "id": "DQ-0456",
       "severity": "WARNING",
       "category": "INVALID_CONTACT",
       "entityType": "STAFF",
       "entityId": "21011",
       "message": "Staff SURENDAR C (21011) has missing or non-10-digit mobile: ''",
-      "source": "AIML(IV&VI).xlsx/IV-SEM(MS)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
       "details": {}
     },
     {
-      "id": "DQ-0383",
+      "id": "DQ-0457",
       "severity": "WARNING",
       "category": "INVALID_CONTACT",
       "entityType": "STAFF",
       "entityId": "21012",
       "message": "Staff GARIMELLA EASWER CHOWDARY (21012) has missing or non-10-digit mobile: ''",
-      "source": "AIML(IV&VI).xlsx/IV-SEM(MS)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
       "details": {}
     },
     {
-      "id": "DQ-0384",
+      "id": "DQ-0458",
       "severity": "WARNING",
       "category": "INVALID_CONTACT",
       "entityType": "STAFF",
       "entityId": "21013",
       "message": "Staff MORA VEERANJANEYA REDDY (21013) has missing or non-10-digit mobile: ''",
-      "source": "AIML(IV&VI).xlsx/IV-SEM(MS)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
       "details": {}
     },
     {
-      "id": "DQ-0385",
+      "id": "DQ-0459",
       "severity": "WARNING",
       "category": "INVALID_CONTACT",
       "entityType": "STAFF",
       "entityId": "21014",
       "message": "Staff AKIL THANGAVEL (21014) has missing or non-10-digit mobile: ''",
-      "source": "AIML(IV&VI).xlsx/IV-SEM(MS)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(MS), AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
       "details": {}
     },
     {
-      "id": "DQ-0386",
+      "id": "DQ-0460",
       "severity": "WARNING",
       "category": "INVALID_CONTACT",
       "entityType": "STAFF",
       "entityId": "5054",
       "message": "Staff BULUSU KAMESWARA SARMA (5054) has missing or non-10-digit mobile: ''",
-      "source": "AIML(IV&VI).xlsx/IV-SEM(AIML)",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(AIML), AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
       "details": {}
     },
     {
-      "id": "DQ-0387",
+      "id": "DQ-0461",
+      "severity": "WARNING",
+      "category": "INVALID_CONTACT",
+      "entityType": "STAFF",
+      "entityId": "5104",
+      "message": "Staff GVS Kiran Kumar (5104) has missing or non-10-digit mobile: ''",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
+      "details": {}
+    },
+    {
+      "id": "DQ-0462",
+      "severity": "WARNING",
+      "category": "INVALID_CONTACT",
+      "entityType": "STAFF",
+      "entityId": "6365",
+      "message": "Staff K V V Sivaprasad (6365) has missing or non-10-digit mobile: ''",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
+      "details": {}
+    },
+    {
+      "id": "DQ-0463",
+      "severity": "WARNING",
+      "category": "INVALID_CONTACT",
+      "entityType": "STAFF",
+      "entityId": "6667",
+      "message": "Staff S. Tejeswar Reddy (6667) has missing or non-10-digit mobile: ''",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
+      "details": {}
+    },
+    {
+      "id": "DQ-0464",
       "severity": "WARNING",
       "category": "INVALID_CONTACT",
       "entityType": "STAFF",
       "entityId": "6697",
       "message": "Staff DASARI SEKHAR (6697) has missing or non-10-digit mobile: ''",
-      "source": "AIML(IV&VI).xlsx/IV-SEM(AIML), AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(AIML), AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
       "details": {}
     },
     {
-      "id": "DQ-0388",
+      "id": "DQ-0465",
       "severity": "WARNING",
       "category": "INVALID_CONTACT",
       "entityType": "STAFF",
       "entityId": "6721",
       "message": "Staff YADLAPALLI MANIKANTA VENKATA SAI (6721) has missing or non-10-digit mobile: ''",
-      "source": "AIML(IV&VI).xlsx/IV-SEM(AIML), AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(AIML), AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
       "details": {}
     },
     {
-      "id": "DQ-0389",
+      "id": "DQ-0466",
       "severity": "WARNING",
       "category": "INVALID_CONTACT",
       "entityType": "STAFF",
       "entityId": "6840",
       "message": "Staff P DURGA RAJA CHOUDHURI (6840) has missing or non-10-digit mobile: ''",
-      "source": "AIML(IV&VI).xlsx/IV-SEM(AIML), AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(AIML), AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
       "details": {}
     },
     {
-      "id": "DQ-0390",
+      "id": "DQ-0467",
       "severity": "WARNING",
       "category": "INVALID_CONTACT",
       "entityType": "STAFF",
       "entityId": "6847",
       "message": "Staff EEDA VAMSI (6847) has missing or non-10-digit mobile: ''",
-      "source": "AIML(IV&VI).xlsx/IV-SEM(AIML), AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(AIML), AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
       "details": {}
     },
     {
-      "id": "DQ-0391",
+      "id": "DQ-0468",
       "severity": "WARNING",
       "category": "INVALID_CONTACT",
       "entityType": "STAFF",
       "entityId": "6974",
       "message": "Staff SATYAVADA S LAKSHMI SRI HARINI (6974) has missing or non-10-digit mobile: ''",
-      "source": "AIML(IV&VI).xlsx/IV-SEM(AIML), AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(AIML), AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
       "details": {}
     },
     {
-      "id": "DQ-0392",
+      "id": "DQ-0469",
       "severity": "WARNING",
       "category": "INVALID_CONTACT",
       "entityType": "STAFF",
       "entityId": "7029",
       "message": "Staff CHEERAM VEERA VENKATA DURGA MAHESH (7029) has missing or non-10-digit mobile: ''",
-      "source": "AIML(IV&VI).xlsx/IV-SEM(AIML), AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "source": "AIML(IV&VI).xlsx/IV-SEM(AIML), AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
       "details": {}
     },
     {
-      "id": "DQ-0393",
-      "severity": "INFO",
-      "category": "UNMATCHED_FACULTY_EMPID",
-      "entityType": "STAFF",
-      "entityId": "EXT-BKAMESWARASARMA",
-      "message": "Staff 'B. Kameswara Sarma' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
-      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
-      "details": {}
-    },
-    {
-      "id": "DQ-0394",
-      "severity": "INFO",
-      "category": "UNMATCHED_FACULTY_EMPID",
-      "entityType": "STAFF",
-      "entityId": "EXT-CHAITANYAM",
-      "message": "Staff 'Chaitanya M' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
-      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
-      "details": {}
-    },
-    {
-      "id": "DQ-0395",
+      "id": "DQ-0470",
       "severity": "INFO",
       "category": "UNMATCHED_FACULTY_EMPID",
       "entityType": "STAFF",
       "entityId": "EXT-CHMANIKANTA",
       "message": "Staff 'CH.Manikanta' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
-      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
       "details": {}
     },
     {
-      "id": "DQ-0396",
-      "severity": "INFO",
-      "category": "UNMATCHED_FACULTY_EMPID",
-      "entityType": "STAFF",
-      "entityId": "EXT-EEDAVAMSI",
-      "message": "Staff 'E. Vamsi' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
-      "source": "AIML_IVSEM_TIMETABLE_07-12-26.xlsx/CA-TT3",
-      "details": {}
-    },
-    {
-      "id": "DQ-0397",
+      "id": "DQ-0471",
       "severity": "INFO",
       "category": "UNMATCHED_FACULTY_EMPID",
       "entityType": "STAFF",
       "entityId": "EXT-GPRUDHVI",
       "message": "Staff 'G. Prudhvi' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
-      "source": "AIML_IVSEM_TIMETABLE_07-12-26.xlsx/CA-TT7(THUB)",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
       "details": {}
     },
     {
-      "id": "DQ-0398",
+      "id": "DQ-0472",
       "severity": "INFO",
       "category": "UNMATCHED_FACULTY_EMPID",
       "entityType": "STAFF",
-      "entityId": "EXT-GVSKIRANKUMAR",
-      "message": "Staff 'GVS Kiran Kumar' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
-      "source": "AIML_IVSEM_TIMETABLE_07-12-26.xlsx/CA-TT8(SI)",
+      "entityId": "EXT-NIKHILMADEM",
+      "message": "Staff 'Nikhil Madem' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
       "details": {}
     },
     {
-      "id": "DQ-0399",
+      "id": "DQ-0473",
       "severity": "INFO",
       "category": "UNMATCHED_FACULTY_EMPID",
       "entityType": "STAFF",
-      "entityId": "EXT-KABILESHR",
-      "message": "Staff 'Kabilesh R' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
-      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "entityId": "EXT-NRAMBA",
+      "message": "Staff 'N.Ramba' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
       "details": {}
     },
     {
-      "id": "DQ-0400",
+      "id": "DQ-0474",
       "severity": "INFO",
       "category": "UNMATCHED_FACULTY_EMPID",
       "entityType": "STAFF",
       "entityId": "EXT-PANDU",
       "message": "Staff 'Pandu' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
-      "source": "AIML_IVSEM_TIMETABLE_07-12-26.xlsx/III-TT11(GOOGLE)",
+      "source": "AIML_IV_Sem_Room_Wise_Allocation.xlsx/T11 (GOOGLE)",
       "details": {}
     },
     {
-      "id": "DQ-0401",
-      "severity": "INFO",
-      "category": "UNMATCHED_FACULTY_EMPID",
-      "entityType": "STAFF",
-      "entityId": "EXT-PRAJASEKHARREDDY",
-      "message": "Staff 'Dr. P. Raja Sekhar Reddy' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
-      "source": "AIML_IVSEM_TIMETABLE_07-12-26.xlsx/CA-TT4",
-      "details": {}
-    },
-    {
-      "id": "DQ-0402",
+      "id": "DQ-0475",
       "severity": "INFO",
       "category": "UNMATCHED_FACULTY_EMPID",
       "entityType": "STAFF",
       "entityId": "EXT-PVIJAYKUMAR",
       "message": "Staff 'P. Vijay Kumar' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
-      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
       "details": {}
     },
     {
-      "id": "DQ-0403",
-      "severity": "INFO",
-      "category": "UNMATCHED_FACULTY_EMPID",
-      "entityType": "STAFF",
-      "entityId": "EXT-RAMYASRI",
-      "message": "Staff 'Ramya Sri' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
-      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
-      "details": {}
-    },
-    {
-      "id": "DQ-0404",
+      "id": "DQ-0476",
       "severity": "INFO",
       "category": "UNMATCHED_FACULTY_EMPID",
       "entityType": "STAFF",
       "entityId": "EXT-STEJESWARIREDDY",
       "message": "Staff 'S. Tejeswari Reddy' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
-      "source": "AIML_INDIVIDUALS.xlsx/INDIVIDUALS",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
+      "details": {}
+    },
+    {
+      "id": "DQ-0477",
+      "severity": "INFO",
+      "category": "UNMATCHED_FACULTY_EMPID",
+      "entityType": "STAFF",
+      "entityId": "EXT-TEMPFACULTY",
+      "message": "Staff 'TEMP FACULTY' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
+      "details": {}
+    },
+    {
+      "id": "DQ-0478",
+      "severity": "INFO",
+      "category": "UNMATCHED_FACULTY_EMPID",
+      "entityType": "STAFF",
+      "entityId": "EXT-VENKETRAMANA",
+      "message": "Staff 'Venket Ramana' appears in schedules/proctoring without an Emp ID in staff list.xlsx",
+      "source": "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx/Individual timetables",
       "details": {}
     }
   ]

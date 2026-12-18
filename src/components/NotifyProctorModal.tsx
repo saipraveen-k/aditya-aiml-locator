@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Student } from '@/types/institutional';
 import { X, Mail, Phone, Send, CheckCircle2, Building2, MessageCircle, MessageSquare } from 'lucide-react';
-import { formatWhatsAppUrl, formatSmsUrl } from '@/lib/messaging';
 import { useInstitutionalData } from '@/context/InstitutionalDataContext';
 
 interface NotifyProctorModalProps {
@@ -17,23 +16,13 @@ export const NotifyProctorModal: React.FC<NotifyProctorModalProps> = ({
   student,
   currentPeriodLabel,
 }) => {
-  const { requestAuthorizedContact, logAuditAction } = useInstitutionalData();
+  const { openContactChannel, logAuditAction } = useInstitutionalData();
   const { proctor } = student;
-  const proctorMobile = proctor.phone || 'Protected';
+  const proctorMobile = proctor.phone || 'No mobile on record';
   const isAbsent = student.defaultStatus === 'ABSENT' || student.discrepancy.hasDiscrepancy;
 
   const handleProctorChannel = async (channel: 'WHATSAPP' | 'SMS') => {
-    let phone = '';
-    if (proctor.empId) {
-      const res = await requestAuthorizedContact('STAFF', proctor.empId, channel);
-      phone = res?.mobile || '';
-    }
-    if (!phone) return;
-    if (channel === 'WHATSAPP') {
-      window.open(formatWhatsAppUrl(phone, message), '_blank', 'noopener,noreferrer');
-    } else {
-      window.location.href = formatSmsUrl(phone, message);
-    }
+    await openContactChannel({ entityType: 'STAFF', entityId: proctor.empId, channel, message });
   };
 
   const defaultSubject = isAbsent
@@ -41,30 +30,20 @@ export const NotifyProctorModal: React.FC<NotifyProctorModalProps> = ({
     : `[HOD Academic Review] Student ${student.name} (${student.rollNo}) - Mentorship Advisory`;
 
   const defaultMessage = isAbsent
-    ? `Dear ${proctor.name},\n\nThe Agentic AI Student Tracking system detected a presence discrepancy for ${student.name} (${student.rollNo}, ${student.year}, ${student.section}) during ${currentPeriodLabel}.\n\nScheduled Location: ${student.discrepancy.scheduledLocation}\nNetwork Triangulated Location: ${student.discrepancy.detectedLocation}\n\nPlease verify student authorization or connect with the student at the earliest.\n\nRegards,\nHOD, Department of AIML\nAditya University`
-    : `Dear ${proctor.name},\n\nPlease review the academic standing and current period presence for ${student.name} (${student.rollNo}, ${student.section}). Current overall attendance is ${student.overallAttendance}%.\n\nRegards,\nHOD, Department of AIML\nAditya University`;
+    ? `Dear ${proctor.name},\n\nThe student tracking demo (simulated telemetry) shows a presence discrepancy for ${student.name} (${student.rollNo}, ${student.year}, ${student.section}) during ${currentPeriodLabel}.\n\nScheduled Location: ${student.discrepancy.scheduledLocation}\nSimulated Location: ${student.discrepancy.detectedLocation}\n\nPlease verify student authorization or connect with the student at the earliest.\n\nRegards,\nHOD, Department of AIML\nAditya University`
+    : `Dear ${proctor.name},\n\nPlease review the academic standing and current period presence for ${student.name} (${student.rollNo}, ${student.section}). Current overall attendance (simulated) is ${student.overallAttendance}%.\n\nRegards,\nHOD, Department of AIML\nAditya University`;
 
   const [subject, setSubject] = useState(defaultSubject);
   const [message, setMessage] = useState(defaultMessage);
   const [priority, setPriority] = useState<'URGENT' | 'HIGH' | 'ROUTINE'>(isAbsent ? 'URGENT' : 'ROUTINE');
-  const [channels, setChannels] = useState({
-    erp: true,
-    email: true,
-    sms: isAbsent,
-  });
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
 
-  // Dynamically synchronize message, subject, channels, and priority when selected student or modal state changes
+  // Dynamically synchronize message, subject, and priority when selected student or modal state changes
   useEffect(() => {
     if (isOpen) {
       setSubject(defaultSubject);
       setMessage(defaultMessage);
       setPriority(isAbsent ? 'URGENT' : 'ROUTINE');
-      setChannels({
-        erp: true,
-        email: true,
-        sms: isAbsent,
-      });
       setStatus('idle');
     }
   }, [
@@ -89,7 +68,7 @@ export const NotifyProctorModal: React.FC<NotifyProctorModalProps> = ({
   const handleSend = () => {
     setStatus('sending');
     void logAuditAction(
-      'PROCTOR_NOTIFICATION_DISPATCH',
+      'PROCTOR_NOTIFICATION_RECORDED',
       `${proctor.name} -> ${student.rollNo}`,
       `Priority: ${priority}; Subject: ${subject}`
     );
@@ -113,7 +92,7 @@ export const NotifyProctorModal: React.FC<NotifyProctorModalProps> = ({
             </div>
             <div>
               <h3 className="text-sm font-bold text-[#003B73] dark:text-white">
-                Dispatch Proctor Notification
+                Contact Proctor
               </h3>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 Official HOD Academic Communications Portal
@@ -228,41 +207,10 @@ export const NotifyProctorModal: React.FC<NotifyProctorModalProps> = ({
             />
           </div>
 
-          {/* Channel Toggles */}
-          <div>
-            <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1.5 font-mono">
-              Dispatch Channels
-            </label>
-            <div className="flex flex-wrap items-center gap-3 text-xs">
-              <label className="flex items-center gap-1.5 cursor-pointer text-slate-700 dark:text-slate-300">
-                <input
-                  type="checkbox"
-                  checked={channels.erp}
-                  onChange={(e) => setChannels({ ...channels, erp: e.target.checked })}
-                  className="rounded border-slate-300 dark:border-slate-700 text-[#004B87] focus:ring-0"
-                />
-                Faculty ERP Inbox
-              </label>
-              <label className="flex items-center gap-1.5 cursor-pointer text-slate-700 dark:text-slate-300">
-                <input
-                  type="checkbox"
-                  checked={channels.email}
-                  onChange={(e) => setChannels({ ...channels, email: e.target.checked })}
-                  className="rounded border-slate-300 dark:border-slate-700 text-[#004B87] focus:ring-0"
-                />
-                Official Aditya Email ({proctor.email})
-              </label>
-              <label className="flex items-center gap-1.5 cursor-pointer text-slate-700 dark:text-slate-300">
-                <input
-                  type="checkbox"
-                  checked={channels.sms}
-                  onChange={(e) => setChannels({ ...channels, sms: e.target.checked })}
-                  className="rounded border-slate-300 dark:border-slate-700 text-[#004B87] focus:ring-0"
-                />
-                Instant SMS Ping
-              </label>
-            </div>
-          </div>
+          <p className="text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">
+            WhatsApp and SMS open a pre-filled message on your device for you to send. &ldquo;Record in Audit
+            Log&rdquo; only saves a note that you raised this; it does not message the proctor.
+          </p>
         </div>
 
         {/* Modal Footer */}
@@ -304,19 +252,19 @@ export const NotifyProctorModal: React.FC<NotifyProctorModalProps> = ({
             {status === 'idle' && (
               <>
                 <Send className="w-3.5 h-3.5" />
-                Dispatch via System
+                Record in Audit Log
               </>
             )}
             {status === 'sending' && (
               <>
                 <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                Transmitting Telemetry...
+                Recording...
               </>
             )}
             {status === 'sent' && (
               <>
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300" />
-                Dispatched Successfully!
+                Recorded
               </>
             )}
           </button>

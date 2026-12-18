@@ -1,30 +1,28 @@
 import { NextRequest, NextResponse } from 'next/server';
-import {
-  getInstitutionalStore,
-  getSanitizedBootstrapForRole,
-} from '@/lib/data-import/serverInstitutionalStore';
-import {
-  sanitizeUserAccount,
-  SESSION_COOKIE_NAME,
-  verifySessionToken,
-} from '@/lib/security/session';
+import { getSanitizedBootstrapForRole } from '@/lib/data-import/serverInstitutionalStore';
+import { getRoster } from '@/lib/data-import/rosterSource';
+import { isDatabaseConfigured } from '@/lib/db/mongodb';
+import { mapDatabaseErrorToResponse, requireAuthenticatedUser } from '@/lib/security/apiAuth';
+import { sanitizeUserAccount } from '@/lib/security/session';
+import { operationalService } from '@/lib/services/operationalService';
 
 export async function GET(req: NextRequest) {
-  const token = req.cookies.get(SESSION_COOKIE_NAME)?.value;
-  const session = verifySessionToken(token);
-  if (!session) {
-    return NextResponse.json({ error: 'Unauthorized. Please sign in.' }, { status: 401 });
-  }
+  const auth = await requireAuthenticatedUser(req);
+  if (!auth.ok) return auth.response;
 
-  const store = getInstitutionalStore();
-  const user = store.accounts.find((a) => a.id === session.userId);
-  if (!user) {
-    return NextResponse.json({ error: 'Account not found.' }, { status: 401 });
-  }
+  try {
+    const { user } = auth.ctx;
+    const payload = getSanitizedBootstrapForRole(user, await getRoster());
+    const auditLogs = isDatabaseConfigured()
+      ? (await operationalService.listAuditLogs(user, { page: 1, limit: 50 })).items
+      : payload.auditLogs;
 
-  const payload = getSanitizedBootstrapForRole(user);
-  return NextResponse.json({
-    user: sanitizeUserAccount(user),
-    ...payload,
-  });
+    return NextResponse.json({
+      user: sanitizeUserAccount(user),
+      ...payload,
+      auditLogs,
+    });
+  } catch (err) {
+    return mapDatabaseErrorToResponse(err);
+  }
 }

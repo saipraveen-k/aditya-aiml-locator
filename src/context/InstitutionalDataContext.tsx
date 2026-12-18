@@ -10,6 +10,7 @@ import {
   Student,
   UserAccount,
 } from '@/types/institutional';
+import { formatSmsUrl, formatStudentEmailUrl, formatWhatsAppUrl } from '@/lib/messaging';
 
 export interface LoginCatalogItem {
   id: string;
@@ -31,6 +32,12 @@ export interface InstitutionalBootStats {
   totalProctors: number;
 }
 
+export interface PortalNotice {
+  id: string;
+  title: string;
+  message: string;
+}
+
 interface InstitutionalDataContextValue {
   currentUser: UserAccount | null;
   loginCatalog: LoginCatalogItem[];
@@ -44,7 +51,13 @@ interface InstitutionalDataContextValue {
   isLoadingAuth: boolean;
   isLoadingData: boolean;
   dbConfigured: boolean;
+  passcodeRequired: boolean;
   authError: string | null;
+  dataError: string | null;
+  reloadData: () => Promise<boolean>;
+  notice: PortalNotice | null;
+  showNotice: (title: string, message: string) => void;
+  dismissNotice: () => void;
   login: (params: {
     accountId?: string;
     email?: string;
@@ -59,6 +72,14 @@ interface InstitutionalDataContextValue {
     entityId: string,
     channel?: 'VIEW' | 'WHATSAPP' | 'SMS' | 'EMAIL' | 'COPY'
   ) => Promise<{ mobile?: string; phone?: string; email?: string; proctorPhone?: string } | null>;
+  /** Opens WhatsApp, SMS or email for an audited contact. Resolves to the address used, or null if none could open. */
+  openContactChannel: (params: {
+    entityType: 'STAFF' | 'STUDENT';
+    entityId?: string;
+    channel: 'WHATSAPP' | 'SMS' | 'EMAIL';
+    message: string;
+    subject?: string;
+  }) => Promise<string | null>;
   logAuditAction: (action: string, target: string, details: string) => Promise<void>;
   refreshAuditLogs: () => Promise<void>;
 }
@@ -80,15 +101,28 @@ export const InstitutionalDataProvider: React.FC<{ children: React.ReactNode }> 
   const [isLoadingAuth, setIsLoadingAuth] = useState(true);
   const [isLoadingData, setIsLoadingData] = useState(false);
   const [dbConfigured, setDbConfigured] = useState(false);
+  const [passcodeRequired, setPasscodeRequired] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
+  const [dataError, setDataError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<PortalNotice | null>(null);
+
+  const showNotice = useCallback((title: string, message: string) => {
+    setNotice({ id: `notice_${Date.now()}`, title, message });
+  }, []);
+  const dismissNotice = useCallback(() => setNotice(null), []);
 
   const loadBootstrap = useCallback(async () => {
     setIsLoadingData(true);
+    setDataError(null);
     try {
       const res = await fetch('/api/institutional/bootstrap', { cache: 'no-store' });
       if (!res.ok) {
-        if (res.status === 401) {
+        const body = await res.json().catch(() => null);
+        if (res.status === 401 || res.status === 403) {
           setCurrentUser(null);
+          setAuthError(body?.error || 'Your session has ended. Please sign in again.');
+        } else {
+          setDataError(body?.error || 'Could not load institutional data.');
         }
         return false;
       }
@@ -102,6 +136,7 @@ export const InstitutionalDataProvider: React.FC<{ children: React.ReactNode }> 
       setAuditLogs(data.auditLogs || []);
       return true;
     } catch {
+      setDataError('Network error while loading institutional data.');
       return false;
     } finally {
       setIsLoadingData(false);
@@ -119,6 +154,7 @@ export const InstitutionalDataProvider: React.FC<{ children: React.ReactNode }> 
         setLoginCatalog(data.loginCatalog || []);
         setBootStats(data.stats || null);
         setDbConfigured(Boolean(data.dbConfigured));
+        setPasscodeRequired(Boolean(data.passcodeRequired));
         if (data.authenticated && data.user) {
           setCurrentUser(data.user);
           await loadBootstrap();
@@ -153,8 +189,7 @@ export const InstitutionalDataProvider: React.FC<{ children: React.ReactNode }> 
           return false;
         }
         setCurrentUser(data.user);
-        await loadBootstrap();
-        return true;
+        return await loadBootstrap();
       } catch {
         setAuthError('Network error while authenticating.');
         return false;
@@ -188,7 +223,8 @@ export const InstitutionalDataProvider: React.FC<{ children: React.ReactNode }> 
         if (!firstProctor) return false;
         return login({ accountId: firstProctor.id, isRoleSwitch: true });
       }
-      return login({ accountId: 'usr_admin', isRoleSwitch: true });
+      const admin = loginCatalog.find((a) => a.role === 'ADMIN');
+      return login({ accountId: admin?.id || 'usr_admin', isRoleSwitch: true });
     },
     [currentUser, login, loginCatalog]
   );
@@ -217,15 +253,54 @@ export const InstitutionalDataProvider: React.FC<{ children: React.ReactNode }> 
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ entityType, entityId, channel }),
         });
-        if (!res.ok) return null;
         const data = await res.json();
+        if (!res.ok) {
+          showNotice('Contact Unavailable', data.error || 'This contact could not be retrieved.');
+          return null;
+        }
         void refreshAuditLogs();
         return data;
       } catch {
+        showNotice('Contact Unavailable', 'Network error while retrieving the contact.');
         return null;
       }
     },
-    [refreshAuditLogs]
+    [refreshAuditLogs, showNotice]
+  );
+
+  const openContactChannel = useCallback<InstitutionalDataContextValue['openContactChannel']>(
+    async ({ entityType, entityId, channel, message, subject }) => {
+      if (!entityId) {
+        showNotice('No Contact on Record', 'No staff record is linked here, so there is nobody to message.');
+        return null;
+      }
+      const contact = await requestAuthorizedContact(entityType, entityId, channel);
+      if (!contact) return null;
+
+      const target =
+        channel === 'EMAIL' ? contact.email : entityType === 'STAFF' ? contact.mobile : contact.phone;
+      const isUsable =
+        channel === 'EMAIL' ? target?.includes('@') : /\d{10}/.test((target || '').replace(/\D/g, ''));
+      if (!target || !isUsable) {
+        showNotice(
+          'No Contact on Record',
+          `The institutional master has no ${channel === 'EMAIL' ? 'email address' : 'mobile number'} for this ${
+            entityType === 'STAFF' ? 'staff member' : 'student'
+          }, so nothing was opened.`
+        );
+        return null;
+      }
+
+      if (channel === 'WHATSAPP') {
+        window.open(formatWhatsAppUrl(target, message), '_blank', 'noopener,noreferrer');
+      } else if (channel === 'SMS') {
+        window.location.href = formatSmsUrl(target, message);
+      } else {
+        window.location.href = formatStudentEmailUrl(target, subject || 'Department of AIML', message);
+      }
+      return target;
+    },
+    [requestAuthorizedContact, showNotice]
   );
 
   const logAuditAction = useCallback(
@@ -259,11 +334,18 @@ export const InstitutionalDataProvider: React.FC<{ children: React.ReactNode }> 
         isLoadingAuth,
         isLoadingData,
         dbConfigured,
+        passcodeRequired,
         authError,
+        dataError,
+        reloadData: loadBootstrap,
+        notice,
+        showNotice,
+        dismissNotice,
         login,
         logout,
         switchRole,
         requestAuthorizedContact,
+        openContactChannel,
         logAuditAction,
         refreshAuditLogs,
       }}

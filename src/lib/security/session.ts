@@ -1,10 +1,21 @@
 import crypto from 'crypto';
 import { UserAccount, UserRole } from '@/types/institutional';
 
-const DEV_EPHEMERAL_SECRET = crypto.randomBytes(32).toString('hex');
+// Held on globalThis so dev hot-reloads and separately bundled routes share one secret
+const globalForSession = globalThis as unknown as { __adityaEphemeralSecret?: string };
 
 function getSessionSecret(): string {
-  return process.env.INSTITUTIONAL_SESSION_SECRET || DEV_EPHEMERAL_SECRET;
+  const configured = process.env.INSTITUTIONAL_SESSION_SECRET?.trim();
+  if (configured) return configured;
+  if (!globalForSession.__adityaEphemeralSecret) {
+    globalForSession.__adityaEphemeralSecret = crypto.randomBytes(32).toString('hex');
+    if (process.env.NODE_ENV === 'production') {
+      console.warn(
+        '[auth] INSTITUTIONAL_SESSION_SECRET is not set. Sessions end on every restart and will not work across multiple instances.'
+      );
+    }
+  }
+  return globalForSession.__adityaEphemeralSecret;
 }
 
 export const SESSION_COOKIE_NAME = 'aditya_aiml_session';

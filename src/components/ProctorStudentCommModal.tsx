@@ -1,33 +1,27 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { 
-  X, 
-  MessageCircle, 
-  MessageSquare, 
-  Mail, 
-  Phone, 
-  ShieldCheck, 
-  AlertTriangle, 
-  CheckCircle2, 
-  Copy, 
-  ExternalLink, 
-  Send, 
-  User, 
-  Clock, 
-  Building, 
-  GraduationCap, 
+import {
+  X,
+  MessageCircle,
+  MessageSquare,
+  Mail,
+  Phone,
+  ShieldCheck,
+  AlertTriangle,
+  CheckCircle2,
+  Copy,
+  ExternalLink,
+  User,
+  Building,
+  GraduationCap,
   Sparkles,
   Search,
   ChevronRight,
-  Filter
 } from 'lucide-react';
 import { Student, UserAccount } from '@/types/institutional';
 import { useInstitutionalData } from '@/context/InstitutionalDataContext';
 import {
-  formatWhatsAppUrl,
-  formatSmsUrl,
-  formatStudentEmailUrl,
   generateWardMentorshipMessage,
 } from '@/lib/messaging';
 
@@ -48,7 +42,7 @@ export default function ProctorStudentCommModal({
   currentUser,
   onSelectStudent
 }: ProctorStudentCommModalProps) {
-  const { students, requestAuthorizedContact } = useInstitutionalData();
+  const { students, openContactChannel } = useInstitutionalData();
   const [activeStudent, setActiveStudent] = useState<Student | null>(student);
   const [studentSearch, setStudentSearch] = useState('');
   const [selectedTemplate, setSelectedTemplate] = useState<TemplateType>('ATTENDANCE_DETENTION');
@@ -156,30 +150,22 @@ export default function ProctorStudentCommModal({
   };
 
   const handleDispatch = async (channel: 'whatsapp' | 'sms' | 'email') => {
-    const contact = await requestAuthorizedContact(
-      'STUDENT',
-      currentTarget.rollNo,
-      channel.toUpperCase() as 'WHATSAPP' | 'SMS' | 'EMAIL'
-    );
-    if (!contact) return;
+    const target = await openContactChannel({
+      entityType: 'STUDENT',
+      entityId: currentTarget.rollNo,
+      channel: channel.toUpperCase() as 'WHATSAPP' | 'SMS' | 'EMAIL',
+      message: customMessage,
+      subject: customSubject,
+    });
+    if (!target) return;
 
     const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-    const target = channel === 'email' ? (contact.email || studentEmail) : (contact.phone || studentPhone);
-
     setDispatchHistory(prev => [{
       channel,
       timestamp: now,
       studentName: currentTarget.name,
-      target: target || 'Authorized Contact'
+      target
     }, ...prev]);
-
-    if (channel === 'whatsapp' && contact.phone) {
-      window.open(formatWhatsAppUrl(contact.phone, customMessage), '_blank', 'noopener,noreferrer');
-    } else if (channel === 'sms' && contact.phone) {
-      window.location.href = formatSmsUrl(contact.phone, customMessage);
-    } else if (channel === 'email' && (contact.email || studentEmail)) {
-      window.location.href = formatStudentEmailUrl(contact.email || studentEmail, customSubject, customMessage);
-    }
   };
 
   const handleSelectStudentItem = (s: Student) => {
@@ -199,7 +185,7 @@ export default function ProctorStudentCommModal({
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-base sm:text-lg font-black uppercase tracking-wider">
+                <h2 className="text-base sm:text-lg font-black uppercase tracking-wider !text-white">
                   Proctor ↔ Student Direct Communication Hub
                 </h2>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">
@@ -343,7 +329,7 @@ export default function ProctorStudentCommModal({
                     Cabin: <strong>{currentTarget.proctor.cabin} (Bhaskara Bhavan)</strong>
                   </p>
                   <p className="text-[11px] font-mono text-[#004B87] dark:text-aditya-gold font-bold">
-                    Proctor Mobile: +91 {currentTarget.proctor.phone}
+                    Proctor Mobile: {currentTarget.proctor.phone || 'Not on record'}
                   </p>
                 </div>
 
@@ -379,7 +365,7 @@ export default function ProctorStudentCommModal({
                 <div className="flex items-center justify-between p-2 rounded-lg bg-white dark:bg-aditya-navy-900 border border-slate-200 dark:border-slate-800 text-xs">
                   <div className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
                     <Phone className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span className="font-mono font-bold text-slate-900 dark:text-white">+91 {studentPhone}</span>
+                    <span className="font-mono font-bold text-slate-900 dark:text-white">{studentPhone || 'Not on record'}</span>
                   </div>
                   <button
                     type="button"
@@ -537,7 +523,7 @@ export default function ProctorStudentCommModal({
                   type="button"
                   onClick={() => handleDispatch('whatsapp')}
                   className="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2 group cursor-pointer"
-                  title={`Open WhatsApp to student mobile +91 ${studentPhone}`}
+                  title={studentPhone ? `Open WhatsApp to ${studentPhone}` : 'No student mobile on record'}
                 >
                   <MessageCircle className="w-4 h-4 text-emerald-200 group-hover:scale-110 transition-transform" />
                   <span>Send WhatsApp</span>
@@ -549,7 +535,7 @@ export default function ProctorStudentCommModal({
                   type="button"
                   onClick={() => handleDispatch('sms')}
                   className="py-3 px-4 rounded-xl bg-blue-900 hover:bg-blue-800 active:scale-[0.99] text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2 group cursor-pointer"
-                  title={`Open SMS client to student mobile +91 ${studentPhone}`}
+                  title={studentPhone ? `Open SMS to ${studentPhone}` : 'No student mobile on record'}
                 >
                   <MessageSquare className="w-4 h-4 text-blue-300 group-hover:scale-110 transition-transform" />
                   <span>Send SMS</span>
@@ -575,13 +561,13 @@ export default function ProctorStudentCommModal({
               <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/50 space-y-1.5 animate-in fade-in duration-200">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-300">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                  <span>Mentorship Dispatch Audit Log (Live Session):</span>
+                  <span>Messages Opened This Session:</span>
                 </div>
                 <div className="space-y-1 max-h-24 overflow-y-auto pr-1">
                   {dispatchHistory.map((item, idx) => (
                     <div key={idx} className="flex items-center justify-between text-[11px] text-emerald-900 dark:text-emerald-200 font-mono">
                       <span>
-                        Dispatched to <strong>{item.studentName}</strong> ({item.target}) via {item.channel.toUpperCase()}
+                        Opened for <strong>{item.studentName}</strong> ({item.target}) via {item.channel.toUpperCase()}
                       </span>
                       <span className="text-slate-500 dark:text-slate-400">{item.timestamp}</span>
                     </div>

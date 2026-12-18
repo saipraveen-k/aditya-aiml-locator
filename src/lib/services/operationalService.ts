@@ -1,4 +1,5 @@
-import { getInstitutionalStore } from '@/lib/data-import/serverInstitutionalStore';
+import { appendAuditLog, getInstitutionalStore } from '@/lib/data-import/serverInstitutionalStore';
+import { getRoster } from '@/lib/data-import/rosterSource';
 import { ensureAllIndexes } from '@/lib/db/collections';
 import { isDatabaseConfigured } from '@/lib/db/mongodb';
 import { attendanceRepository } from '@/lib/repositories/attendanceRepository';
@@ -21,18 +22,13 @@ export class OperationalService {
     metadata?: Record<string, unknown>;
   }) {
     if (!isDatabaseConfigured()) {
-      const store = getInstitutionalStore();
-      const item = {
-        id: `AUD-${String(store.auditLogs.length + 1).padStart(4, '0')}`,
-        timestamp: new Date().toISOString(),
+      return appendAuditLog({
         actorName: input.actorName,
         actorRole: input.actorRole === 'SYSTEM' ? 'ADMIN' : input.actorRole,
         action: input.action,
         target: input.target,
         details: input.details,
-      };
-      store.auditLogs.unshift(item);
-      return item;
+      });
     }
 
     await ensureAllIndexes();
@@ -75,7 +71,11 @@ export class OperationalService {
       // Proctors only inspect their own actor audit logs; Admins see all
       actorId: user.role === 'ADMIN' ? query.actorId : user.id,
     });
-    return { ...res, source: 'MONGODB' };
+    return {
+      ...res,
+      items: res.items.map((log) => ({ ...log, id: log.auditId })),
+      source: 'MONGODB',
+    };
   }
 
   async recordVerifiedAttendanceBatch(
@@ -92,13 +92,13 @@ export class OperationalService {
     }>
   ) {
     await ensureAllIndexes();
-    const store = getInstitutionalStore();
-    const studentSet = new Set(store.studentsRaw.map((s) => s.rollNo));
+    const store = await getRoster();
+    const semesterByRoll = new Map(store.studentsRaw.map((s) => [s.rollNo, s.semester]));
     const wardSet = new Set(user.assignedWardRollNos || []);
 
     for (const r of records) {
       const roll = r.studentRollNo.trim().toUpperCase();
-      if (!studentSet.has(roll)) {
+      if (!semesterByRoll.has(roll)) {
         throw new InvalidTransitionError(`Student ${roll} does not exist in institutional master.`);
       }
       if (user.role === 'PROCTOR' && !wardSet.has(roll)) {
@@ -108,6 +108,7 @@ export class OperationalService {
 
     const enriched = records.map((r) => ({
       ...r,
+      semester: semesterByRoll.get(r.studentRollNo.trim().toUpperCase()) ?? r.semester,
       markedBy: user.empId || user.id,
       markedByName: user.name,
     }));
@@ -153,7 +154,7 @@ export class OperationalService {
     }
   ) {
     await ensureAllIndexes();
-    const store = getInstitutionalStore();
+    const store = await getRoster();
     const roll = input.studentRollNo.trim().toUpperCase();
     const student = store.studentsRaw.find((s) => s.rollNo === roll);
     if (!student) {
@@ -203,6 +204,12 @@ export class OperationalService {
     await ensureAllIndexes();
     if (payload.status === 'REVOKED' && user.role !== 'ADMIN') {
       throw new ForbiddenError('Only HOD/Admin can revoke an issued detention notice.');
+    }
+    if (user.role === 'PROCTOR') {
+      const existing = await detentionRepository.findByNoticeId(noticeId);
+      if (existing && !user.assignedWardRollNos?.includes(existing.studentRollNo)) {
+        throw new ForbiddenError('Proctors can only acknowledge detention notices for their assigned wards.');
+      }
     }
     const updated = await detentionRepository.updateNoticeStatus({
       noticeId,

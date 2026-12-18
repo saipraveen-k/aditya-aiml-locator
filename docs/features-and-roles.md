@@ -10,7 +10,7 @@
 | **Contact Details & Outreach** | Audited unmasked phone/email lookup for staff & any student via `/api/institutional/contact` | Audited unmasked lookup allowed for staff & **assigned wards only** (`HTTP 403 Forbidden` + logged denial if non-ward attempted) |
 | **Attendance & Detention Alerts** | Full IV + VI semester department analytics & detention notices | Scoped to assigned proctoring wards in Attendance Intelligence & Proctor Comm modal |
 | **Intensive Care Proctoring (ICP)** | Department-wide escalation monitoring & ticket creation | Dedicated Proctor Resolution Queue for assigned wards + closed-loop verification tracking |
-| **Directory & Data Quality** | Canonical 63 Proctors, **404 Data Quality findings**, and **Department-wide Audit Trail** | Canonical 63 Proctors, Data Quality Report, and own actor audit events |
+| **Directory & Data Quality** | Canonical 63 Proctors, **478 Data Quality findings**, and **Department-wide Audit Trail** | Canonical 63 Proctors, Data Quality Report, and own actor audit events |
 
 > **Security Note:** Role permissions are enforced server-side inside [`serverInstitutionalStore.ts`](../src/lib/data-import/serverInstitutionalStore.ts) and the `/api/institutional/*` route handlers. Demo role switching invokes `POST /api/auth/session` to issue a freshly signed server session cookie rather than mutating client-only state.
 
@@ -46,5 +46,5 @@ Closed-loop escalation lifecycle:
 
 ### 5. Institutional Directory (`DIRECTORY`)
 - **Canonical Proctor Matrix (`63` Proctors):** Displays separate counts for **VI Academic Wards**, **IV Academic Wards**, and **Microsoft / Google Cloud Program Wards**.
-- **Data Quality Report Inspector:** Searchable/filterable table of all **404** anomalies extracted during Excel ingestion (`ERROR`, `WARNING`, `INFO`).
+- **Data Quality Report Inspector:** Searchable/filterable table of all **478** anomalies extracted during Excel ingestion (`ERROR`, `WARNING`, `INFO`).
 - **Audited Activity Trail:** Live server log of sign-ins, contact reveals, permission denials, and ICP state changes.

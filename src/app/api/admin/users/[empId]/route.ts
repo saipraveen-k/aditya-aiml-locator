@@ -38,6 +38,16 @@ export async function PATCH(
       return NextResponse.json({ error: 'Invalid user update payload.', issues: parsed.error.issues }, { status: 400 });
     }
 
+    if (
+      params.empId === auth.ctx.user.empId &&
+      (parsed.data.isActive === false || parsed.data.role === 'PROCTOR')
+    ) {
+      return NextResponse.json(
+        { error: 'You cannot deactivate or demote the account you are signed in with.' },
+        { status: 400 }
+      );
+    }
+
     await ensureAllIndexes();
     const updated = await userRepository.updateUser(params.empId, parsed.data);
     if (!updated) {

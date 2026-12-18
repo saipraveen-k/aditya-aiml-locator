@@ -54,6 +54,18 @@ export function searchStaffMembers(
   });
 }
 
+/** Staff member whose employee ID or full name is exactly the query. */
+export function findExactStaffMember(staffList: Staff[], query: string): Staff | undefined {
+  const q = query.trim().toLowerCase();
+  if (!q) return undefined;
+  return staffList.find(
+    (s) =>
+      s.empId.toLowerCase() === q ||
+      s.name.toLowerCase() === q ||
+      s.sourceNames.some((alias) => alias.toLowerCase() === q)
+  );
+}
+
 export function findStudentInRoster(students: Student[], query: string): Student | undefined {
   if (!query || !query.trim()) return undefined;
   const cleanQuery = query.trim().toLowerCase();
@@ -66,13 +78,26 @@ export function findStudentInRoster(students: Student[], query: string): Student
   const exactName = students.find((s) => s.name.toLowerCase() === cleanQuery);
   if (exactName) return exactName;
 
-  // 3. Roll Number Suffix or Substring
+  // 3. Section such as "T3(CA1)", "IV T3(CA1)" or "VI-T5"
+  const compact = (v: string) => v.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const sectionQuery = compact(cleanQuery.replace(/^section\s+/, ''));
+  const sectionMatch =
+    sectionQuery.length >= 2
+      ? students.find((s) =>
+          [s.section, `${s.semester}${s.section}`, s.ttCode, `${s.semester}${s.ttCode}`].some(
+            (v) => Boolean(v) && compact(v) === sectionQuery
+          )
+        )
+      : undefined;
+  if (sectionMatch) return sectionMatch;
+
+  // 4. Roll Number Suffix or Substring
   const rollMatch = students.find(
     (s) => s.rollNo.toLowerCase().endsWith(cleanQuery) || s.rollNo.toLowerCase().includes(cleanQuery)
   );
   if (rollMatch) return rollMatch;
 
-  // 4. Natural Language Extraction
+  // 5. Natural Language Extraction
   const stopWords = new Set([
     'where', 'is', 'locate', 'find', 'right', 'now', 'student', 'the', 'can', 'you', 'show', 'me', 'tell', 'about', 'who',
   ]);
@@ -80,6 +105,15 @@ export function findStudentInRoster(students: Student[], query: string): Student
     .replace(/[?.,!]/g, '')
     .split(/\s+/)
     .filter((w) => w.length > 1 && !stopWords.has(w));
+
+  // Every name token must match before falling back to any single one, so "naga bhargavi" finds that person
+  if (tokens.length > 1) {
+    const matchByAllTokens = students.find((s) => {
+      const parts = s.name.toLowerCase().split(/\s+/);
+      return tokens.every((token) => parts.some((part) => part.startsWith(token)));
+    });
+    if (matchByAllTokens) return matchByAllTokens;
+  }
 
   for (const token of tokens) {
     const matchByRoll = students.find((s) => s.rollNo.toLowerCase().includes(token));
@@ -94,7 +128,7 @@ export function findStudentInRoster(students: Student[], query: string): Student
     if (matchByName) return matchByName;
   }
 
-  // 5. General Substring
+  // 6. General Substring
   return students.find((s) => s.name.toLowerCase().includes(cleanQuery));
 }
 

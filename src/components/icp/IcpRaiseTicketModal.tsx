@@ -1,25 +1,21 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { 
-  X, 
-  Send, 
-  AlertTriangle, 
-  ShieldAlert, 
-  User, 
-  GraduationCap, 
-  Building, 
-  Check, 
-  Sparkles, 
-  Phone,
-  FileText,
-  AlertCircle
+import {
+  X,
+  Send,
+  ShieldAlert,
+  User,
+  GraduationCap,
+  Check,
+  AlertCircle,
 } from 'lucide-react';
-import { Student, UserAccount } from '@/data/mockStudents';
+import { Student, UserAccount } from '@/types/institutional';
 import { 
   IcpTicketCategory, 
   IcpUrgency, 
   ICP_CATEGORIES, 
+  formatRoom,
   IcpTicket 
 } from '@/data/icpTickets';
 
@@ -89,9 +85,10 @@ export const IcpRaiseTicketModal: React.FC<IcpRaiseTicketModalProps> = ({
         studentRoll: student.rollNo,
         studentName: student.name,
         studentSection: student.section,
-        studentRoom: `Room ${student.assignedRoom}`,
+        studentRoom: formatRoom(student.assignedRoom),
         proctorName: student.proctor.name,
-        proctorCabin: `${student.proctor.cabin}, Bhaskara Bhavan`,
+        proctorEmpId: student.proctor.empId,
+        proctorCabin: student.proctor.cabin,
         proctorPhone: student.proctor.phone,
         facultyName: facultyName.trim() || currentUser.name,
         facultyDesignation: currentUser.title,
@@ -120,7 +117,7 @@ export const IcpRaiseTicketModal: React.FC<IcpRaiseTicketModalProps> = ({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-base font-black uppercase tracking-wider">
+                <h3 className="text-base font-black uppercase tracking-wider !text-white">
                   Raise Faculty Escalation Ticket
                 </h3>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-aditya-gold/20 text-aditya-gold border border-aditya-gold/30 font-bold">
@@ -162,7 +159,7 @@ export const IcpRaiseTicketModal: React.FC<IcpRaiseTicketModalProps> = ({
                 <span>•</span>
                 <span>{student.section}</span>
                 <span>•</span>
-                <span>Room {student.assignedRoom} (BB)</span>
+                <span>Room {student.assignedRoom || 'Unassigned'}</span>
               </div>
             </div>
 
@@ -178,7 +175,7 @@ export const IcpRaiseTicketModal: React.FC<IcpRaiseTicketModalProps> = ({
               <div className="flex items-center gap-2 mt-1 text-xs text-slate-600 dark:text-slate-400 flex-wrap">
                 <span>Cabin: <strong>{student.proctor.cabin}</strong></span>
                 <span>•</span>
-                <span className="font-mono">Ph: +91 {student.proctor.phone}</span>
+                <span className="font-mono">Ph: {student.proctor.phone || 'Not on record'}</span>
               </div>
             </div>
           </div>

@@ -2,8 +2,8 @@
  * Idempotent Institutional Data Migration Script for MongoDB Atlas / MongoDB Server
  *
  * Usage:
- *   node <compiled>/migrate-institutional-data.js --dry-run
- *   node <compiled>/migrate-institutional-data.js --scope=ALL --batch-size=200
+ *   npm run db:migrate -- --dry-run
+ *   npm run db:migrate -- --scope=ALL --batch-size=200
  *
  * Never prints private phone numbers, emails, or student PII into logs.
  */

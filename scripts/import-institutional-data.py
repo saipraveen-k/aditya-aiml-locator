@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """
 Aditya University - AIML Institutional Data Extraction & Normalization Pipeline
-Reads all 9 institutional Excel workbooks in src/data/ and produces normalized
+Reads the 2026-27 institutional Excel workbooks in src/data/ and produces normalized
 JSON datasets + a comprehensive Data Quality Report in src/data/institutional/.
+
+Inputs: staff list.xlsx, Course allocation (1) (3).xls, AIML(IV&VI).xlsx (timetable
+selection), the two proctoring workbooks, the combined individual/class timetable
+workbook and the IV/VI room-wise allocation workbooks.
 
 Never invents missing institutional records. Preserves original source values
 for traceability and flags all duplicates, conflicts, and unresolved records.
@@ -20,6 +24,9 @@ ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA_DIR = os.path.join(ROOT_DIR, "src", "data")
 OUT_DIR = os.path.join(DATA_DIR, "institutional")
 os.makedirs(OUT_DIR, exist_ok=True)
+
+# One workbook holds every faculty, programmer and class timetable (sheets IV-T1.., VI-T1..)
+COMBINED_TT_WB = "AIML Individuals - 4th Semester + 6th Semester 2026-27.xlsx"
 
 # ---------------------------------------------------------------------------
 # Constants & Canonical Mappings
@@ -389,16 +396,12 @@ KNOWN_ALIASES_TO_EMPID = {
     "akilthangavel": "21014",
     "akhilt": "21014",
     # External trainers (consistent aliases across sheets)
-    "bkameswarasarma": "EXT-BKAMESWARASARMA",
-    "bkameswarasharma": "EXT-BKAMESWARASARMA",
+    "bkameswarasharma": "5054",
     "stejeswarireddy": "EXT-STEJESWARIREDDY",
     "stejeswarreddy": "EXT-STEJESWARIREDDY",
     "stejeswarireedy": "EXT-STEJESWARIREDDY",
-    "evamsi": "EXT-EEDAVAMSI",
-    "eedavamsi": "EXT-EEDAVAMSI",
     "gvskirankumar": "EXT-GVSKIRANKUMAR",
-    "dprajasekharreddy": "EXT-PRAJASEKHARREDDY",
-    "prajasekharreddy": "EXT-PRAJASEKHARREDDY",
+    "dprajasekharreddy": "1003",
     "gprudhvi": "EXT-GPRUDHVI",
     "pandu": "EXT-PANDU",
 }
@@ -519,8 +522,8 @@ def register_staff(emp_id, name, designation="", mobile="", department="Departme
     if not rec["mobile"] and mob_clean:
         rec["mobile"] = mob_clean
     elif rec["mobile"] and mob_clean and rec["mobile"] != mob_clean:
-        # Sheet1 of AIML_INDIVIDUALS.xlsx has authoritative programmer mobiles when 24.11.2026 had a column shift
-        if is_programmer and "AIML_INDIVIDUALS.xlsx/Sheet1" in source:
+        # The 2026-27 timetable workbook (dated 16-12-2026) is newer than the staff list, so its number wins
+        if source.startswith(COMBINED_TT_WB):
             old_mob = rec["mobile"]
             rec["mobile"] = mob_clean
             add_issue(
@@ -528,7 +531,7 @@ def register_staff(emp_id, name, designation="", mobile="", department="Departme
                 "CONFLICTING_CONTACT",
                 "STAFF",
                 emp_id,
-                f"Conflicting mobile numbers for {rec['name']} ({emp_id}): staff list={old_mob} vs AIML_INDIVIDUALS={mob_clean} (resolved to {mob_clean})",
+                f"Conflicting mobile numbers for {rec['name']} ({emp_id}): staff list={old_mob} vs {source.split('/')[0]}={mob_clean} (resolved to {mob_clean})",
                 source,
                 {"existing": old_mob, "incoming": mob_clean, "resolvedTo": mob_clean},
             )
@@ -717,7 +720,7 @@ def get_cell_info(ws, mmap, r, c, preserve_newlines=False):
             fill_rgb = sc.rgb
     return fmt(cell.value), fill_rgb, True, 1, 1, c
 
-def parse_assignment_text(raw_text, is_shaded=False, is_programmer_sheet=False):
+def parse_assignment_text(raw_text, is_programmer_sheet=False):
     """
     Parses an individual timetable cell string such as:
       'DL-VI TT-5 THUB CA C7-306'
@@ -780,7 +783,7 @@ def parse_assignment_text(raw_text, is_shaded=False, is_programmer_sheet=False):
 
         if is_programmer_sheet or "(PROGRAMMER)" in up:
             atype = "PROGRAMMER_LAB"
-        elif is_shaded:
+        elif "(LAB SUPPORT)" in up:
             atype = "LAB_SUPPORT"
         else:
             atype = "TEACHING"
@@ -799,10 +802,8 @@ def parse_assignment_text(raw_text, is_shaded=False, is_programmer_sheet=False):
         })
     return parsed
 
-# 2A. Parse AIML_INDIVIDUALS.xlsx -> INDIVIDUALS and Sheet1 (Programmers)
-wb_ind = openpyxl.load_workbook(os.path.join(DATA_DIR, "AIML_INDIVIDUALS.xlsx"), data_only=True)
-
-def parse_individual_blocks(ws, sheet_name, is_programmer_sheet=False):
+# 2A. Individual faculty and programmer timetables (combined workbook)
+def parse_individual_blocks(ws, sheet_name, workbook_name, is_programmer_sheet=False):
     mmap = build_merged_map(ws)
     r = 1
     parsed_count = 0
@@ -815,15 +816,16 @@ def parse_individual_blocks(ws, sheet_name, is_programmer_sheet=False):
             emp_id = ""
             mobile = ""
             for p in parts[2:]:
-                m_emp = re.search(r"Emp\s*code\s*(\d+)", p, re.IGNORECASE)
+                m_emp = re.search(r"Emp\s*code\s*([A-Za-z0-9-]+)", p, re.IGNORECASE)
                 if m_emp:
                     emp_id = m_emp.group(1)
                 m_ph = re.search(r"Ph:\s*(\d+)", p, re.IGNORECASE)
                 if m_ph:
                     mobile = m_ph.group(1)
 
-            if not emp_id:
-                emp_id = resolve_staff_id(staff_name)
+            # Temporary codes (AIMLTMP..) yield to an Emp ID already known for the same person
+            if not emp_id or emp_id.upper().startswith("AIMLTMP"):
+                emp_id = resolve_staff_id(staff_name) or emp_id
             eid = register_staff(
                 emp_id or "",
                 staff_name,
@@ -831,12 +833,12 @@ def parse_individual_blocks(ws, sheet_name, is_programmer_sheet=False):
                 mobile=mobile,
                 department="Department of AIML" if not (emp_id and str(emp_id).startswith("EXT-")) else "Allied / Training Faculty",
                 is_programmer=is_programmer_sheet,
-                source=f"AIML_INDIVIDUALS.xlsx/{sheet_name}",
+                source=f"{workbook_name}/{sheet_name}",
             )
             if eid:
                 rec = staff_by_emp[eid]
                 rec["hasVerifiedTimetable"] = True
-                rec["timetableSource"] = f"AIML_INDIVIDUALS.xlsx/{sheet_name}"
+                rec["timetableSource"] = f"{workbook_name}/{sheet_name}"
                 # Look for Day \ Time header on r+1
                 if r + 1 <= ws.max_row and "Day" in clean_str(ws.cell(r + 1, 1).value):
                     for offset in range(2, 8):
@@ -855,10 +857,10 @@ def parse_individual_blocks(ws, sheet_name, is_programmer_sheet=False):
                             slot_meta = PERIOD_SLOTS[c - 2]
                             slot_id = slot_meta["id"]
                             val, fill_rgb, is_origin, cs, rs, origin_c = get_cell_info(ws, mmap, dr, c, preserve_newlines=True)
-                            is_shaded = bool(fill_rgb and fill_rgb not in ("00000000", "FFFFFFFF"))
                             if not val:
                                 continue
-                            entries = parse_assignment_text(val, is_shaded=is_shaded, is_programmer_sheet=is_programmer_sheet)
+                            # Lab support is written as "(Lab support)" in the text, so cell shading is ignored
+                            entries = parse_assignment_text(val, is_programmer_sheet=is_programmer_sheet)
                             for entry in entries:
                                 if entry["type"] == "BREAK":
                                     rec["weeklySchedule"][day_str].setdefault(slot_id, []).append({
@@ -876,7 +878,7 @@ def parse_individual_blocks(ws, sheet_name, is_programmer_sheet=False):
                                         "floor": "",
                                         "isMultiPeriod": cs > 1,
                                         "blockSpan": cs,
-                                        "source": f"AIML_INDIVIDUALS.xlsx/{sheet_name}",
+                                        "source": f"{workbook_name}/{sheet_name}",
                                         "rawText": entry["raw"],
                                     })
                                 else:
@@ -896,7 +898,7 @@ def parse_individual_blocks(ws, sheet_name, is_programmer_sheet=False):
                                         "floor": entry.get("floor", ""),
                                         "isMultiPeriod": cs > 1,
                                         "blockSpan": cs,
-                                        "source": f"AIML_INDIVIDUALS.xlsx/{sheet_name}",
+                                        "source": f"{workbook_name}/{sheet_name}",
                                         "rawText": entry["raw"],
                                     })
                                     rec["teachingSubjects"].add(entry["subjectCode"])
@@ -916,8 +918,151 @@ def parse_individual_blocks(ws, sheet_name, is_programmer_sheet=False):
         r += 1
     return parsed_count
 
-ind_fac_count = parse_individual_blocks(wb_ind["INDIVIDUALS"], "INDIVIDUALS", is_programmer_sheet=False)
-ind_prog_count = parse_individual_blocks(wb_ind["Sheet1"], "Sheet1", is_programmer_sheet=True)
+
+# ---------------------------------------------------------------------------
+# 2-PRE. Combined 2026-27 timetable workbook (16-12-2026) and room-wise allocations
+# ---------------------------------------------------------------------------
+ROOMWISE_WBS = [
+    ("IV", "AIML_IV_Sem_Room_Wise_Allocation.xlsx"),
+    ("VI", "AIML_VI_Sem_Room_Wise_Allocation.xlsx"),
+]
+
+def split_faculty_cell(raw):
+    """'Dr.M.Venkatesh\nPh: 9059735168' -> ('Dr.M.Venkatesh', '9059735168'); '—' -> ('', '')"""
+    text = clean_multiline_str(raw)
+    if not text or text in ("—", "-", "–"):
+        return "", ""
+    lines = text.split("\n")
+    name = clean_str(lines[0])
+    phone = ""
+    for ln in lines[1:]:
+        m = re.search(r"Ph:\s*(\d{10})", ln)
+        if m:
+            phone = m.group(1)
+    return name, phone
+
+def parse_lab_session(raw):
+    """'Tue  9:30 - 11:10' -> ('Tue', '9:30 - 11:10')"""
+    s = clean_str(raw)
+    if not s or s in ("—", "-"):
+        return None
+    m = re.match(r"^(Mon|Tue|Wed|Thu|Fri|Sat)\s+(.+)$", s)
+    if not m:
+        return {"day": "", "time": s}
+    return {"day": m.group(1), "time": m.group(2)}
+
+# (semester, "T<n>", roomNo) -> {"classCode", "roomLabel", "courses"}
+roomwise_by_room = {}
+course_titles_by_code = {}
+
+def resolve_roomwise_faculty(name, phone, source):
+    if not name:
+        return None
+    if re.match(r"^(to be allotted|tba|na)$", name, re.IGNORECASE):
+        return None
+    fid = resolve_staff_id(name)
+    if fid and fid not in staff_by_emp:
+        # Alias known but never registered (trainers who appear only in allocation sheets)
+        fid = register_staff(fid, name, designation="External / Softskills & Aptitude Trainer",
+                             department="Training & Placement / External", source=source)
+    elif not fid:
+        fid = register_staff("", name, designation="Faculty", source=source)
+    if fid and phone:
+        # Phones in the room-wise files come from the 13-12-2026 faculty workload: fill gaps only
+        rec = staff_by_emp.get(fid)
+        if rec and not rec["mobile"]:
+            rec["mobile"] = phone
+            if phone not in rec["rawMobiles"]:
+                rec["rawMobiles"].append(phone)
+    return fid
+
+def parse_roomwise_workbook(semester, wb_name):
+    path = os.path.join(DATA_DIR, wb_name)
+    if not os.path.exists(path):
+        return 0
+    wb = openpyxl.load_workbook(path, data_only=True)
+    rooms = 0
+    for sheet_name in wb.sheetnames:
+        if sheet_name.lower().startswith("all"):
+            continue
+        ws = wb[sheet_name]
+        tt_num = ""
+        current = None
+        course = None
+        for r in range(1, ws.max_row + 1):
+            a = clean_str(ws.cell(r, 1).value)
+            if a.startswith("Timetable:"):
+                m = re.search(r"TT-?\s*(\d+)", a, re.IGNORECASE)
+                tt_num = m.group(1) if m else tt_num
+                continue
+            if a.startswith("Class / Room No:"):
+                label = clean_str(a.split(":", 1)[1])
+                m = re.match(r"^(C\d+)-(\d{3})$", label, re.IGNORECASE)
+                if not m or not tt_num:
+                    add_issue("WARNING", "UNPARSED_ROOM_ALLOCATION", "TIMETABLE", f"{semester}-{sheet_name}",
+                              f"Could not read class/room '{label}' in {wb_name}/{sheet_name}", f"{wb_name}/{sheet_name}")
+                    current = None
+                    continue
+                current = {"classCode": m.group(1).upper(), "roomLabel": label.upper(), "courses": []}
+                roomwise_by_room[(semester, f"T{tt_num}", m.group(2))] = current
+                rooms += 1
+                course = None
+                continue
+            if current is None or a == "S.No":
+                continue
+            title = clean_str(ws.cell(r, 2).value)
+            f1_raw, f2_raw, prog_raw = ws.cell(r, 4).value, ws.cell(r, 5).value, ws.cell(r, 6).value
+            session = parse_lab_session(ws.cell(r, 7).value)
+            remarks = clean_str(ws.cell(r, 8).value)
+            src = f"{wb_name}/{sheet_name}"
+            if a and title:
+                m_code = re.search(r"\(([^()]+?)-(?:IV|VI)\)\s*$", title)
+                code = m_code.group(1).strip() if m_code else ""
+                plain_title = re.sub(r"\s*\([^()]*\)\s*$", "", title).strip()
+                if code:
+                    course_titles_by_code.setdefault(code.upper(), plain_title)
+                f1_name, f1_phone = split_faculty_cell(f1_raw)
+                course = {
+                    "courseTitle": plain_title,
+                    "courseCode": code,
+                    "hoursPerWeek": ws.cell(r, 3).value if isinstance(ws.cell(r, 3).value, (int, float)) else None,
+                    "faculty": f1_name,
+                    "facultyId": resolve_roomwise_faculty(f1_name, f1_phone, src) or "",
+                    "labSessions": [],
+                    "remarks": [],
+                }
+                current["courses"].append(course)
+            elif course is None or not (session or clean_str(f2_raw) or clean_str(prog_raw)):
+                continue
+            if remarks:
+                course["remarks"].append(remarks)
+            if session:
+                lead_name, lead_phone = split_faculty_cell(f1_raw) if not a else ("", "")
+                f2_name, f2_phone = split_faculty_cell(f2_raw)
+                p_name, p_phone = split_faculty_cell(prog_raw)
+                course["labSessions"].append({
+                    **session,
+                    "secondFaculty": f2_name,
+                    "secondFacultyId": resolve_roomwise_faculty(f2_name, f2_phone, src) or "",
+                    "programmer": p_name,
+                    "programmerId": resolve_roomwise_faculty(p_name, p_phone, src) or "",
+                })
+    return rooms
+
+wb_comb = openpyxl.load_workbook(os.path.join(DATA_DIR, COMBINED_TT_WB), data_only=True)
+ind_fac_count = parse_individual_blocks(wb_comb["Individual timetables"], "Individual timetables", COMBINED_TT_WB)
+ind_prog_count = parse_individual_blocks(wb_comb["Programmers"], "Programmers", COMBINED_TT_WB, is_programmer_sheet=True)
+
+# Room-wise files after the individual timetables, so faculty resolve to their registered Emp IDs
+roomwise_room_count = sum(parse_roomwise_workbook(sem, name) for sem, name in ROOMWISE_WBS)
+for code, title in course_titles_by_code.items():
+    SUBJECT_TITLES.setdefault(code, title)
+for rec in staff_by_emp.values():
+    for day_slots in rec["weeklySchedule"].values():
+        for entries in day_slots.values():
+            for entry in entries:
+                if entry.get("subjectName") == entry.get("subjectCode"):
+                    entry["subjectName"] = SUBJECT_TITLES.get(str(entry["subjectCode"]).upper(), entry["subjectName"])
 
 # 2B. Parse Section Timetables (VI Sem & IV Sem)
 section_timetables = []   # list of normalized section timetable objects
@@ -926,14 +1071,11 @@ classroom_allocations = {}  # (sem, tt_code, class_code) -> {roomNo, building, f
 def parse_section_timetable_sheet(ws, workbook_name, sheet_name, expected_sem):
     mmap = build_merged_map(ws)
     # Find semester & timetable title & header row ("Day\Time")
-    sem_line = ""
     tt_line = ""
     wef_line = ""
     day_header_row = None
     for r in range(1, min(20, ws.max_row + 1)):
         row_txt = " ".join(clean_str(ws.cell(r, c).value) for c in range(1, 10) if ws.cell(r, c).value)
-        if "Class/ Semester" in row_txt or "Class/" in row_txt:
-            sem_line = row_txt
         if "Time Table" in row_txt or "TimeTable" in row_txt:
             tt_line = row_txt
         m_wef = re.search(r"W\.E\.F[:\s]+([0-9-]+)", row_txt)
@@ -943,12 +1085,6 @@ def parse_section_timetable_sheet(ws, workbook_name, sheet_name, expected_sem):
         if c1.startswith("Day") and day_header_row is None:
             day_header_row = r
 
-    # Detect legacy III-sem sheets
-    if "II-B. Tech/ III" in sem_line or "29-06-2026" in wef_line:
-        add_issue("INFO", "LEGACY_TIMETABLE_SHEET", "TIMETABLE", f"{workbook_name}/{sheet_name}",
-                  f"Skipped legacy III-Semester sheet '{sheet_name}' (W.E.F {wef_line}) inside IV-Sem workbook.",
-                  workbook_name)
-        return None
 
     if day_header_row is None:
         return None
@@ -977,6 +1113,8 @@ def parse_section_timetable_sheet(ws, workbook_name, sheet_name, expected_sem):
             val_clean = clean_str(val)
             is_lunch = val_clean.upper() == "LUNCH"
             is_activity = "ACTIVITY" in val_clean.upper()
+            if val_clean.upper() in ("NO CLASSES", "NO CLASS"):
+                val_clean = ""
             slots[slot_id] = {
                 "slotId": slot_id,
                 "startTime": slot_meta["start"],
@@ -1006,7 +1144,17 @@ def parse_section_timetable_sheet(ws, workbook_name, sheet_name, expected_sem):
             room_cell = clean_str(ws.cell(rr, 1).value)
             if not room_cell or "time table in-charge" in room_cell.lower():
                 break
-            if not re.match(r"^C\d+", room_cell, re.IGNORECASE):
+            if re.match(r"^\d{3}$", room_cell):
+                # Combined workbook lists bare room numbers; class codes come from the room-wise files
+                rw = roomwise_by_room.get((expected_sem, f"T{tt_num}", room_cell))
+                if rw:
+                    room_cell = rw["roomLabel"]
+                else:
+                    add_issue("WARNING", "ROOM_WITHOUT_CLASS_CODE", "TIMETABLE", f"{canonical_code}/{room_cell}",
+                              f"Room {room_cell} of {canonical_code} has no class code in the room-wise allocation files",
+                              f"{workbook_name}/{sheet_name}")
+                    room_cell = f"R{room_cell}-{room_cell}"
+            if not re.match(r"^[CR]\d+", room_cell, re.IGNORECASE):
                 continue
             class_code = room_cell.split("-")[0].strip().upper()
             bldg, floor, room_num = infer_building_and_floor(room_cell)
@@ -1015,7 +1163,7 @@ def parse_section_timetable_sheet(ws, workbook_name, sheet_name, expected_sem):
                 if not subj_title:
                     continue
                 fac_raw = clean_str(ws.cell(rr, idx + 2).value)
-                if not fac_raw:
+                if not fac_raw or re.match(r"^to be allotted$", fac_raw, re.IGNORECASE):
                     continue
                 fac_id = resolve_staff_id(fac_raw)
                 if fac_id and fac_id not in staff_by_emp:
@@ -1038,6 +1186,7 @@ def parse_section_timetable_sheet(ws, workbook_name, sheet_name, expected_sem):
                 "building": bldg,
                 "floor": floor,
                 "facultyBySubject": fac_map,
+                "courses": (roomwise_by_room.get((expected_sem, f"T{tt_num}", room_num)) or {}).get("courses", []),
             })
             classroom_allocations[(expected_sem, f"T{tt_num}", class_code)] = classrooms[-1]
 
@@ -1054,17 +1203,11 @@ def parse_section_timetable_sheet(ws, workbook_name, sheet_name, expected_sem):
         "days": days_data,
     }
 
-wb_vi_tt = openpyxl.load_workbook(os.path.join(DATA_DIR, "AIML_VISEM_TIMETABLES_07-12-26.xlsx"), data_only=True)
-for s in wb_vi_tt.sheetnames:
-    parsed = parse_section_timetable_sheet(wb_vi_tt[s], "AIML_VISEM_TIMETABLES_07-12-26.xlsx", s, "VI")
-    if parsed:
-        section_timetables.append(parsed)
-
-wb_iv_tt = openpyxl.load_workbook(os.path.join(DATA_DIR, "AIML_IVSEM_TIMETABLE_07-12-26.xlsx"), data_only=True)
-for s in wb_iv_tt.sheetnames:
-    if s == "Sheet2":
+for s in wb_comb.sheetnames:
+    m_sheet = re.match(r"^(IV|VI)-T\d+$", s)
+    if not m_sheet:
         continue
-    parsed = parse_section_timetable_sheet(wb_iv_tt[s], "AIML_IVSEM_TIMETABLE_07-12-26.xlsx", s, "IV")
+    parsed = parse_section_timetable_sheet(wb_comb[s], COMBINED_TT_WB, s, m_sheet.group(1))
     if parsed:
         section_timetables.append(parsed)
 
@@ -1132,23 +1275,6 @@ for eid, rec in staff_by_emp.items():
 students_by_key = {}  # (semester, rollNo) -> student dict
 proctors_map = {}     # proctorKey -> proctor summary
 
-# Load legacy 538 roster and verified contacts for contact hydration & historical preservation
-with open(os.path.join(DATA_DIR, "realStudentRoster.json"), "r", encoding="utf-8") as fp:
-    legacy_roster = {r["rollNo"].strip().upper(): r for r in json.load(fp)}
-
-legacy_contacts = {}
-contacts_ts_path = os.path.join(DATA_DIR, "officialStudentContacts.ts")
-if os.path.exists(contacts_ts_path):
-    with open(contacts_ts_path, "r", encoding="utf-8") as fp:
-        txt = fp.read()
-    m_arr = re.search(r"OFFICIAL_STUDENT_CONTACTS[^=]*=\s*(\[[\s\S]*?\]);", txt)
-    if m_arr:
-        try:
-            for item in json.loads(m_arr.group(1)):
-                legacy_contacts[item["rollNo"].strip().upper()] = item
-        except Exception:
-            pass
-
 def normalize_tt_track(raw_tt, semester):
     s = clean_str(raw_tt)
     m = re.search(r"Time\s*Table\s*-?\s*(\d+)\s*(\([^)]+\))?", s, re.IGNORECASE)
@@ -1164,11 +1290,10 @@ def ensure_student(roll_no, name, semester, branch="AIML", source=""):
     roll = clean_str(roll_no).upper()
     key = (semester, roll)
     if key not in students_by_key:
-        c = legacy_contacts.get(roll, {})
         students_by_key[key] = {
             "rollNo": roll,
             "name": clean_str(name),
-            "gender": c.get("gender"),
+            "gender": None,
             "branch": branch or "AIML",
             "degree": "B.Tech",
             "semester": semester,
@@ -1179,8 +1304,8 @@ def ensure_student(roll_no, name, semester, branch="AIML", source=""):
             "assignedRoom": "",
             "building": "",
             "floor": "",
-            "phone": c.get("phone", ""),
-            "email": c.get("email", f"{roll.lower()}@adityauniversity.in"),
+            "phone": "",
+            "email": f"{roll.lower()}@adityauniversity.in",
             "academicProctor": None,
             "cloudProgramProctor": None,
             "proctorConflicts": [],
@@ -1277,16 +1402,6 @@ for r in range(8, ws_vip.max_row + 1):
     in_sel = ("VI", roll) in students_by_key
     st = ensure_student(roll, name, "VI", branch, source="2026-27_VI sem Proctoring Mapping.xlsx")
     if not in_sel:
-        # Preserve historical section from realStudentRoster.json if available, else flag
-        leg = legacy_roster.get(roll)
-        if leg:
-            st["section"] = leg.get("timetableCode", "")
-            m_t = re.search(r"T(\d+)", st["section"])
-            st["ttCode"] = f"T{m_t.group(1)}" if m_t else ""
-            st["classCode"] = leg.get("classCode", "")
-            st["assignedRoom"] = leg.get("roomNo", "")
-            st["building"] = leg.get("building", "Bhaskara Bhavan")
-            st["floor"] = leg.get("floor", "")
         add_issue("WARNING", "MISSING_TIMETABLE_SELECTION", "STUDENT", roll,
                   f"VI-Sem student {roll} ({name}) present in Proctoring Mapping but absent from AIML(IV&VI).xlsx/VI-SEM",
                   "2026-27_VI sem Proctoring Mapping.xlsx")

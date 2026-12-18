@@ -170,5 +170,9 @@ export interface DbInstitutionalTimetableDocument {
   ttCode: string;
   days: Record<string, unknown>;
   classrooms: unknown[];
+  title?: string;
+  wef?: string;
+  sourceWorkbook?: string;
+  sourceWorksheet?: string;
   updatedAt: Date;
 }

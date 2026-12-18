@@ -176,6 +176,57 @@ export interface StudentRunningPeriodResult {
   };
 }
 
+/** Timetable short codes whose faculty is listed under a longer subject title in the master workbook. */
+const SUBJECT_CODE_ALIASES: Record<string, string | string[]> = {
+  WADUMERNS: 'MERN',
+  JP: 'JAVA',
+  DM: 'DISCRETEMATHEMATICS',
+  DMI: 'DATAMINING',
+  FDS: 'DATASCIENCE',
+  FF: 'FLUTTER',
+  CSE: 'CYBERSECURITYESSENTIALS',
+  CUD: 'DEVOPS',
+  LP: 'LANGUAGEPROCESSOR',
+  DL: 'DEEPLEARNING',
+  DV: 'DATAVISUALIZATION',
+  AIC: 'CHATBOT',
+  NLPPE: 'NLP',
+  EH: 'ETHICAL',
+  SCT: 'SECURECODING',
+  SPM: 'SOFTWAREPROJECT',
+  OS: 'OPERATINGSYSTEMS',
+  // Timetable headers spell these several ways: "Softskills", "Employability SS", "Employability-APT"
+  ESS: ['SOFTSKILLS', 'EMPLOYABILITYSS'],
+  EAPT: ['APTITUDE', 'EMPLOYABILITYAPT'],
+  ESIII: ['EMPLOYABILITYSKILLSIII', 'APTITUDE'],
+};
+
+const normalizeSubject = (value: string) => value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+/**
+ * Matches from most to least specific. Substring checks are limited to strings of 4+ characters, because
+ * short codes occur inside unrelated titles ("ESS" is in "Cyber Security ESSentials").
+ */
+function matchFacultyForSubject<T>(facultyBySubject: Record<string, T>, entry: TimetableEntry): T | undefined {
+  const code = normalizeSubject(entry.subjectCode);
+  const title = normalizeSubject(entry.subjectName);
+  const aliasValue = SUBJECT_CODE_ALIASES[code];
+  const aliases = aliasValue ? (Array.isArray(aliasValue) ? aliasValue : [aliasValue]) : [];
+  const candidates = Object.entries(facultyBySubject)
+    .map(([subject, info]) => ({ key: normalizeSubject(subject), info }))
+    .filter((c) => c.key);
+  const overlaps = (x: string, y: string) =>
+    Math.min(x.length, y.length) >= 4 && (x.includes(y) || y.includes(x));
+
+  const hit =
+    candidates.find((c) => c.key === code || c.key === title) ||
+    aliases.map((a) => candidates.find((c) => c.key.includes(a))).find(Boolean) ||
+    candidates.find((c) => overlaps(c.key, title)) ||
+    candidates.find((c) => overlaps(c.key, code)) ||
+    (code === '103' ? candidates.find((c) => c.key.includes('103')) : undefined);
+  return hit?.info;
+}
+
 /**
  * Finds the best matching faculty for a given subject entry in a section's classroom.
  */
@@ -219,49 +270,19 @@ function resolveFacultyForEntry(
     };
   }
 
-  const codeNorm = entry.subjectCode.toUpperCase().replace(/[^A-Z0-9]/g, '');
-  const titleNorm = entry.subjectName.toUpperCase().replace(/[^A-Z0-9]/g, '');
-
-  for (const [subjTitle, info] of Object.entries(matchedClassroom.facultyBySubject || {})) {
-    const kNorm = subjTitle.toUpperCase().replace(/[^A-Z0-9]/g, '');
-    if (
-      kNorm.includes(codeNorm) ||
-      codeNorm.includes(kNorm) ||
-      kNorm.includes(titleNorm) ||
-      titleNorm.includes(kNorm) ||
-      (codeNorm === 'WADUMERNS' && kNorm.includes('MERN')) ||
-      (codeNorm === 'JP' && kNorm.includes('JAVA')) ||
-      (codeNorm === 'DM' && kNorm.includes('DISCRETEMATHEMATICS')) ||
-      (codeNorm === 'DMI' && kNorm.includes('DATAMINING')) ||
-      (codeNorm === 'FDS' && kNorm.includes('DATASCIENCE')) ||
-      (codeNorm === 'FF' && kNorm.includes('FLUTTER')) ||
-      (codeNorm === 'CSE' && kNorm.includes('CYBERSECURITYESSENTIALS')) ||
-      (codeNorm === 'CUD' && kNorm.includes('DEVOPS')) ||
-      (codeNorm === 'LP' && kNorm.includes('LANGUAGEPROCESSOR')) ||
-      (codeNorm === 'DL' && kNorm.includes('DEEPLEARNING')) ||
-      (codeNorm === 'DV' && kNorm.includes('DATAVISUALIZATION')) ||
-      (codeNorm === 'AIC' && kNorm.includes('CHATBOT')) ||
-      (codeNorm === 'NLPPE' && kNorm.includes('NLP')) ||
-      (codeNorm === 'EH' && kNorm.includes('ETHICAL')) ||
-      (codeNorm === 'SCT' && kNorm.includes('SECURECODING')) ||
-      (codeNorm === 'SPM' && kNorm.includes('SOFTWAREPROJECT')) ||
-      (codeNorm === 'OS' && kNorm.includes('OPERATINGSYSTEMS')) ||
-      (codeNorm === 'ESS' && kNorm.includes('SOFTSKILLS')) ||
-      ((codeNorm === 'EAPT' || codeNorm === 'ESIII') && kNorm.includes('APTITUDE')) ||
-      (codeNorm === '103' && kNorm.includes('103'))
-    ) {
-      return {
-        facultyName: info.facultyName,
-        facultyId: info.facultyId,
-        roomNo: matchedClassroom.roomNo,
-        building: matchedClassroom.building,
-        floor: matchedClassroom.floor,
-      };
-    }
+  const info = matchFacultyForSubject(matchedClassroom.facultyBySubject || {}, entry);
+  if (info) {
+    return {
+      facultyName: info.facultyName,
+      facultyId: info.facultyId,
+      roomNo: matchedClassroom.roomNo,
+      building: matchedClassroom.building,
+      floor: matchedClassroom.floor,
+    };
   }
 
   return {
-    facultyName: entry.isActivity ? 'Department Activity Mentors' : 'Assigned Faculty',
+    facultyName: entry.isActivity ? 'Department Activity Mentors' : entry.isFree ? 'No faculty scheduled' : 'Assigned Faculty',
     facultyId: '',
     roomNo: matchedClassroom.roomNo,
     building: matchedClassroom.building,
@@ -324,11 +345,55 @@ export function detectSemesterStudentPeriod(
     };
   }
 
+  // Outside 09:30-16:30 IST or on Sunday no period is running, so never present one as current
+  if (isOffDuty) {
+    const firstPeriod = INSTITUTIONAL_PERIODS[0];
+    const firstEntry = section.days[dayKey]?.[firstPeriod.id];
+    const startsLaterToday = !clock.isSunday && clock.minutesSinceMidnight < toMinutes(firstPeriod.start);
+    const first = resolveFacultyForEntry(section, firstEntry, classCode, assignedRoom);
+    return {
+      dayKey,
+      dayName: clock.dayName,
+      slotId: slotMeta.id,
+      periodLabel: 'Outside Working Hours',
+      timeRange: clock.timeFormatted,
+      isBreak: false,
+      isFree: false,
+      isOffDuty: true,
+      isTimetableMissing: false,
+      subjectCode: 'OFF HOURS',
+      subjectName: 'No class in session (classes run Mon-Sat, 9:30 AM - 4:30 PM)',
+      facultyInCharge: 'None at this time',
+      facultyId: '',
+      roomNo: first.roomNo,
+      building: first.building,
+      floor: first.floor,
+      minutesRemaining: 0,
+      progressPercent: 0,
+      isLiveRealTime: false,
+      nextSlot:
+        startsLaterToday && firstEntry && !firstEntry.isFree
+          ? {
+              periodLabel: firstPeriod.label,
+              timeRange: firstPeriod.timeRange,
+              subjectCode: firstEntry.subjectCode,
+              subjectName: firstEntry.subjectName,
+              facultyInCharge: first.facultyName,
+              roomNo: first.roomNo,
+              building: first.building,
+            }
+          : undefined,
+    };
+  }
+
   const daySchedule = section.days[dayKey] || {};
   const entry = daySchedule[slotMeta.id];
 
   // If in transition break during live mode
   if (!isSimulated && clock.isTransitionBreak && clock.transitionBreakLabel) {
+    const now = clock.minutesSinceMidnight;
+    const breakStart = Math.max(...INSTITUTIONAL_PERIODS.map((p) => toMinutes(p.end)).filter((m) => m <= now));
+    const breakEnd = Math.min(...INSTITUTIONAL_PERIODS.map((p) => toMinutes(p.start)).filter((m) => m > now));
     return {
       dayKey,
       dayName: clock.dayName,
@@ -346,8 +411,8 @@ export function detectSemesterStudentPeriod(
       roomNo: assignedRoom || section.classrooms[0]?.roomNo || 'Campus',
       building: section.classrooms[0]?.building || 'Bhaskara Bhavan',
       floor: section.classrooms[0]?.floor || '',
-      minutesRemaining: 5,
-      progressPercent: 50,
+      minutesRemaining: breakEnd - now,
+      progressPercent: Math.round(((now - breakStart) / (breakEnd - breakStart)) * 100),
       isLiveRealTime: true,
     };
   }

@@ -1,6 +1,6 @@
-import { getInstitutionalStore } from '@/lib/data-import/serverInstitutionalStore';
+import { getRoster } from '@/lib/data-import/rosterSource';
 import { ensureAllIndexes } from '@/lib/db/collections';
-import { isDatabaseConfigured, withTransactionSupport } from '@/lib/db/mongodb';
+import { isDatabaseConfigured, withDuplicateKeyRetry, withTransactionSupport } from '@/lib/db/mongodb';
 import { auditRepository } from '@/lib/repositories/auditRepository';
 import { icpTicketRepository, InvalidTransitionError } from '@/lib/repositories/icpTicketRepository';
 import { ConflictError } from '@/lib/repositories/userRepository';
@@ -42,71 +42,68 @@ export class IcpService {
     user: UserAccount,
     input: {
       studentRollNo: string;
-      studentNameSnapshot?: string;
-      studentSectionSnapshot?: string;
-      studentRoomSnapshot?: string;
-      assignedProctorEmpId?: string;
-      assignedProctorName?: string;
-      assignedProctorCabin?: string;
       categories: string[];
       description: string;
       priority: DbIcpPriority;
     }
   ): Promise<{ ticket: DbIcpTicketDocument; transactional: boolean }> {
     await ensureAllIndexes();
-    const store = getInstitutionalStore();
+    const store = await getRoster();
     const roll = input.studentRollNo.trim().toUpperCase();
     const student = store.studentsRaw.find((s) => s.rollNo === roll);
     if (!student) {
       throw new InvalidTransitionError(`Student ${roll} does not exist in institutional master.`);
     }
 
-    const ticketId = await icpTicketRepository.generateNextTicketId();
-    const proctorEmpId = input.assignedProctorEmpId || student.proctor.empId || 'UNASSIGNED';
-    const proctorName = input.assignedProctorName || student.proctor.name || 'Unassigned';
-    const proctorCabin = input.assignedProctorCabin || student.proctor.cabin || 'AIML Block';
+    // Student snapshot and proctor routing always come from the institutional master, never the client
+    const proctorEmpId = student.proctor.empId || 'UNASSIGNED';
+    const proctorName = student.proctor.name || 'Unassigned';
+    const proctorCabin = student.proctor.cabin || 'AIML Block';
 
-    const { result, transactional } = await withTransactionSupport(async (session) => {
-      const created = await icpTicketRepository.createTicket(
-        {
-          ticketId,
-          studentRollNo: student.rollNo,
-          studentNameSnapshot: input.studentNameSnapshot || student.name,
-          studentSectionSnapshot: input.studentSectionSnapshot || `${student.semester}-${student.section}`,
-          studentRoomSnapshot: input.studentRoomSnapshot || student.assignedRoom,
-          category: input.categories[0] || 'OTHER',
-          categories: input.categories,
-          description: input.description,
-          priority: input.priority,
-          assignedProctorEmpId: proctorEmpId,
-          assignedProctorName: proctorName,
-          assignedProctorCabin: proctorCabin,
-          createdBy: {
-            userId: user.id,
-            empId: user.empId,
-            name: user.name,
-            role: user.role,
+    const { result, transactional } = await withDuplicateKeyRetry(async () => {
+      const ticketId = await icpTicketRepository.generateNextTicketId();
+      return withTransactionSupport(async (session) => {
+        const created = await icpTicketRepository.createTicket(
+          {
+            ticketId,
+            studentRollNo: student.rollNo,
+            studentNameSnapshot: student.name,
+            studentSectionSnapshot: `${student.semester}-${student.section}`,
+            studentRoomSnapshot: student.assignedRoom,
+            category: input.categories[0] || 'OTHER',
+            categories: input.categories,
+            description: input.description,
+            priority: input.priority,
+            assignedProctorEmpId: proctorEmpId,
+            assignedProctorName: proctorName,
+            assignedProctorCabin: proctorCabin,
+            createdBy: {
+              userId: user.id,
+              empId: user.empId,
+              name: user.name,
+              role: user.role,
+            },
+            status: 'OPEN',
           },
-          status: 'OPEN',
-        },
-        { userId: user.id, name: user.name, role: user.role },
-        session
-      );
+          { userId: user.id, name: user.name, role: user.role },
+          session
+        );
 
-      await auditRepository.append(
-        {
-          actorId: user.id,
-          actorName: user.name,
-          actorRole: user.role,
-          action: 'ICP_TICKET_CREATED',
-          target: ticketId,
-          details: `Created escalation ticket #${ticketId} for ${student.rollNo} (${input.categories.join(', ')})`,
-          metadata: { studentRollNo: student.rollNo, priority: input.priority, proctorEmpId },
-        },
-        session
-      );
+        await auditRepository.append(
+          {
+            actorId: user.id,
+            actorName: user.name,
+            actorRole: user.role,
+            action: 'ICP_TICKET_CREATED',
+            target: ticketId,
+            details: `Created escalation ticket #${ticketId} for ${student.rollNo} (${input.categories.join(', ')})`,
+            metadata: { studentRollNo: student.rollNo, priority: input.priority, proctorEmpId },
+          },
+          session
+        );
 
-      return created;
+        return created;
+      });
     });
 
     return { ticket: result, transactional };
